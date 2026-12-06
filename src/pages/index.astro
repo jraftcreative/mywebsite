@@ -1,8 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import IndustryCard from '../components/IndustryCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
 
@@ -145,7 +142,14 @@ const schemaData = [
       "Content Marketing",
       "Local SEO Singapore",
       "TikTok Marketing",
-      "Landing Page Optimisation"
+      "Landing Page Optimisation",
+      "Education marketing",
+      "Tuition centre marketing",
+      "Preschool marketing",
+      "Beauty salon marketing",
+      "F&B marketing",
+      "Clinic marketing",
+      "Interior design marketing"
     ],
     "image": "https://jraftcreative.com/images/og-image.jpg",
     "currenciesAccepted": "SGD",
@@ -153,7 +157,8 @@ const schemaData = [
     "founder": {
       "@type": "Person",
       "name": "Jeremy Cheong",
-      "url": "https://jraftcreative.com/about/jeremy/"
+      "url": "https://jraftcreative.com/about/jeremy/",
+      "sameAs": ["https://www.linkedin.com/in/jeremycheong"]
     },
     "sameAs": [
       "https://www.instagram.com/jraftcreative",
@@ -244,10 +249,10 @@ const socialSubItems = [
 
 <BaseLayout
   title="Marketing Agency Singapore — Jraft Creative"
-  description="Singapore marketing agency building websites, SEO, paid ads, and social content for SMEs who want clear strategy and work that actually ships."
+  description="Singapore marketing agency building websites, SEO, AI search, Google and Meta ads, and social content for businesses that want enquiries, not likes."
   canonical="https://jraftcreative.com/"
   ogTitle="Marketing Agency Singapore — Jraft Creative"
-  ogDescription="Singapore marketing agency building websites, SEO, paid ads, and social content for SMEs who want clear strategy and work that actually ships."
+  ogDescription="Singapore marketing agency building websites, SEO, AI search, Google and Meta ads, and social content for businesses that want enquiries, not likes."
   keywords="Jraft Creative, marketing agency Singapore, web design Singapore, SEO agency, paid ads management, social media marketing, website development, ecommerce"
   preloadImage="/images/hero-home-poster.jpg"
   schemaData={schemaData}
@@ -256,553 +261,992 @@ const socialSubItems = [
     { lang: "x-default", href: "https://jraftcreative.com/" }
   ]}
 >
+<style is:global>
 
-  <!-- ========== HERO (kinetic type — PREVIEW) ========== -->
-  <section class="hero home-hero-kinetic" aria-label="Page introduction">
-    <video class="hero-bg-video" autoplay muted loop playsinline preload="none" poster="/images/hero-home-poster.jpg" aria-hidden="true">
+  .animated-bg__grid { display: none; }
+
+  /* Hero: controlled line breaks */
+  .service-hero h1 { max-width: 15ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .service-hero p { text-wrap: balance; }
+
+  /* Closing CTA: panel in the page's own style, not the old centred template */
+  .service-cta-section { padding: 40px 0 96px !important; background: transparent !important; }
+  .service-cta-section .container { max-width: 1160px; padding: 0 32px; }
+  .service-cta-section .section-header {
+    text-align: left; max-width: none; margin: 0;
+    padding: 52px 56px; border-radius: 24px;
+    background: linear-gradient(120deg, rgba(73,184,137,0.16), rgba(73,184,137,0.04) 60%), #101017;
+    border: 1px solid rgba(73,184,137,0.28);
+  }
+  .service-cta-section .section-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; }
+  .service-cta-section .section-header h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 14px; }
+  .service-cta-section .section-header > p { max-width: 60ch; margin: 0; color: var(--text-secondary); }
+  .service-cta-section .hero-buttons { justify-content: flex-start; }
+  @media (max-width: 700px) {
+    .service-cta-section .container { padding: 0 16px; }
+    .service-cta-section .section-header { padding: 32px 22px; }
+  }
+
+  /* ===== Tuition redesign draft: page-scoped tokens ===== */
+  .tp {
+    --tp-surface: #101017;
+    --tp-surface-2: #15151e;
+    --tp-line: rgba(255, 255, 255, 0.09);
+    --tp-muted: #a4a4b4;
+    --tp-seat: #e3b04f;
+    --tp-max: 1160px;
+  }
+  .tp-sec { padding: 88px 0; position: relative; isolation: isolate; overflow: hidden; }
+  /* Depth: soft brand glows, placed differently per section so no two screens look the same */
+  .tp-sec::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(640px 420px at var(--gx1, 88%) var(--gy1, 18%), rgba(73,184,137,0.13), transparent 70%),
+      radial-gradient(560px 420px at var(--gx2, 6%) var(--gy2, 92%), rgba(98,84,220,0.10), transparent 70%); }
+  #who { --gx1: 12%; --gy1: 20%; --gx2: 92%; --gy2: 85%; }
+  #sub-services { --gx1: 50%; --gy1: 60%; --gx2: 95%; --gy2: 10%; }
+  #advertising { --gx1: 80%; --gy1: 45%; --gx2: 5%; --gy2: 10%; }
+  #where-to-advertise { --gx1: 20%; --gy1: 0%; --gx2: 90%; --gy2: 100%; }
+  #when-to-advertise { --gx1: 75%; --gy1: 55%; --gx2: 10%; --gy2: 20%; }
+  #why-us { --gx1: 90%; --gy1: 50%; --gx2: 10%; --gy2: 50%; }
+  #new-centre { --gx1: 15%; --gy1: 70%; --gx2: 90%; --gy2: 15%; }
+  #buyer-funnel { --gx1: 50%; --gy1: 100%; --gx2: 90%; --gy2: 0%; }
+  #faq { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  .tp-sec--alt { background: rgba(13, 13, 20, 0.72); border-top: 1px solid var(--tp-line); border-bottom: 1px solid var(--tp-line); }
+  .tp-wrap { max-width: var(--tp-max); margin: 0 auto; padding: 0 32px; }
+  .tp h2 {
+    font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .tp h3 { font-weight: 700; letter-spacing: -0.015em; }
+  .tp h2 .highlight, .service-cta-section h2 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, #7adeb5 50%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent);
+  }
+  .tp-lede { color: var(--text-secondary); font-size: 1.06rem; line-height: 1.65; max-width: 56ch; margin: 0; text-wrap: pretty; }
+  .tp-lede strong { color: var(--text); }
+  .tp a.tp-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .tp a.tp-link:hover { color: var(--accent-hover); }
+  .tp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ===== 1. Challenge: words left, live timetable right ===== */
+  .tp-challenge { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center; }
+  .tp-points { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .tp-points li { padding-left: 0; }
+  .tp-points b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+  .tp-points span { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.55; }
+
+  .tp-roster { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 26px 26px 22px; }
+  .tp-roster-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .tp-roster-head h3 { font-size: 1.02rem; margin: 0; }
+  .tp-roster-head span { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--tp-line); }
+  .tp-class-name { font-weight: 600; font-size: 0.95rem; }
+  .tp-class-time { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class-count { grid-row: span 2; align-self: center; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--tp-muted); text-align: right; }
+  .tp-class-count b { display: block; font-size: 0.78rem; font-weight: 600; }
+  .tp-class.is-full .tp-class-count b { color: var(--accent); }
+  .tp-class.is-open .tp-class-count b { color: var(--tp-seat); }
+  .tp-seats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .tp-seats i { height: 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); }
+  .tp-class.is-full .tp-seats i { background: var(--accent); }
+  .tp-class.is-open .tp-seats i.on { background: rgba(255, 255, 255, 0.55); }
+  .tp-class.is-open .tp-seats i:not(.on) { background: transparent; border: 1px dashed rgba(227, 176, 79, 0.65); }
+  .tp-roster-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--tp-line); font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+
+  /* ===== 2. Channels: tabs + phone + detail ===== */
+  .tp-ch { display: grid; grid-template-columns: minmax(0, 1fr) 286px minmax(0, 0.95fr); gap: 52px; align-items: center; }
+  .tp-ch-intro { min-width: 0; }
+  .tp-ch > *, .tp-panel > * { min-width: 0; }
+  .tp-ch-intro .tp-lede { font-size: 1rem; }
+  .tp-tabs { display: grid; gap: 6px; margin-top: 26px; }
+  .tp-tab {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    text-align: left; font: inherit; color: var(--tp-muted); font-size: 0.98rem; font-weight: 600;
+    background: transparent; border: 1px solid transparent; border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .tp-tab svg { flex: none; width: 20px; height: 20px; stroke: currentColor; }
+  .tp-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+  .tp-tab[aria-selected="true"] { color: var(--text); background: var(--accent-dim); border-color: var(--border-accent); }
+  .tp-tab[aria-selected="true"] svg { stroke: var(--accent); }
+  .tp-tab { position: relative; overflow: hidden; }
+  .tp-tabs.is-auto .tp-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: tpProgress 3s linear forwards; }
+  @keyframes tpProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .tp-panels { display: contents; }
+  .tp-panel { display: contents; }
+  .tp-panel[hidden] { display: none; }
+  .tp-panel .tp-phone { grid-column: 2; grid-row: 1; }
+  .tp-panel .tp-detail { grid-column: 3; grid-row: 1; }
+
+  .tp-phone {
+    width: 286px; height: 540px; margin: 0 auto; padding: 9px;
+    border-radius: 42px; background: #1a1a22; border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 50px 90px -40px rgba(73, 184, 137, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  .tp-screen {
+    height: 100%; border-radius: 34px; overflow: hidden; position: relative;
+    background: #fff; color: #202124; font-size: 12px; line-height: 1.4;
+    padding: 34px 14px 14px; animation: tpIn .35s ease;
+  }
+  .tp-screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 78px; height: 20px; margin-left: -39px; border-radius: 12px; background: #1a1a22; }
+  @keyframes tpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .tp-phone-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+
+  .tp-detail h3 { font-size: 1.45rem; margin: 0 0 12px; }
+  .tp-detail p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 18px; }
+  .tp-detail ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+  .tp-detail li { position: relative; padding-left: 26px; color: var(--text); font-size: 0.96rem; }
+  .tp-detail li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+
+  /* mock UI pieces (inside the white phone screen) */
+  .m-search { display: flex; align-items: center; gap: 8px; border: 1px solid #dfe1e5; border-radius: 22px; padding: 9px 12px; font-size: 12px; color: #202124; box-shadow: 0 1px 4px rgba(32,33,36,.12); }
+  .m-search svg { width: 14px; height: 14px; stroke: #5f6368; flex: none; }
+  .m-chips { display: flex; gap: 6px; margin: 10px 0; }
+  .m-chips span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #3c4043; }
+  .m-map { height: 128px; border-radius: 12px; position: relative; overflow: hidden; background: #e8f0e9;
+    background-image: linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(35deg, transparent 46%, #f6d98d 46%, #f6d98d 54%, transparent 54%);
+    background-size: 46px 46px, 46px 46px, 100% 100%; }
+  .m-pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ea4335; }
+  .m-pin.you { background: #1e8e3e; width: 22px; height: 22px; box-shadow: 0 0 0 5px rgba(30,142,62,.2); }
+  .m-place { padding: 10px 0; border-bottom: 1px solid #ececec; }
+  .m-place b { font-size: 13px; color: #1a0dab; font-weight: 600; }
+  .m-place small { display: block; color: #4d5156; font-size: 11px; }
+  .m-place .m-stars { color: #e37400; }
+  .m-place.you { background: #e6f4ea; margin: 0 -14px; padding: 10px 14px; border-left: 3px solid #1e8e3e; }
+  .m-tag { display: inline-block; font-size: 10px; font-weight: 700; color: #202124; margin-bottom: 2px; }
+  .m-ad { padding: 10px 0 12px; border-bottom: 1px solid #ececec; }
+  .m-ad.you { background: #e6f4ea; margin: 0 -14px; padding: 12px 14px; border-left: 3px solid #1e8e3e; }
+  .m-url { font-size: 11px; color: #202124; display: flex; align-items: center; gap: 6px; }
+  .m-fav { width: 18px; height: 18px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .m-title { display: block; font-size: 15px; color: #1a0dab; margin: 4px 0 3px; line-height: 1.25; }
+  .m-desc { color: #4d5156; font-size: 11.5px; }
+  .m-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .m-links span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #1a0dab; }
+  .m-faded { opacity: .45; }
+  .m-post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .m-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #1e8e3e, #49b889); }
+  .m-post-head b { font-size: 12px; display: block; }
+  .m-post-head small { color: #65676b; font-size: 10.5px; }
+  .m-creative { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-creative b { font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; }
+  .m-creative span { font-size: 11px; opacity: .9; margin-top: 6px; }
+  .m-cta-bar { display: flex; justify-content: space-between; align-items: center; background: #f0f2f5; border-radius: 6px; padding: 9px 10px; margin-top: 8px; }
+  .m-cta-bar small { color: #65676b; font-size: 10.5px; }
+  .m-btn { background: #1e8e3e; color: #fff; font-weight: 700; font-size: 11px; border-radius: 6px; padding: 6px 10px; }
+  .m-reel { position: absolute; inset: 0; background: linear-gradient(180deg, #2b2b33 0%, #121217 100%); color: #fff; padding: 46px 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-board { position: absolute; top: 56px; left: 16px; right: 16px; height: 210px; border-radius: 10px; background: #1f4a3a; border: 6px solid #6b4f2e; padding: 14px; font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: #e9f5ef; font-size: 13px; line-height: 1.6; }
+  .m-reel-cap { font-size: 15px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .m-reel small { opacity: .85; font-size: 11px; }
+  .m-reel-side { position: absolute; right: 12px; bottom: 96px; display: grid; gap: 14px; justify-items: center; font-size: 9.5px; }
+  .m-reel-side i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+  .m-site-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+  .m-site-nav span { font-weight: 500; font-size: 18px; color: #5f6368; }
+  .m-form h4 { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em; color: #202124; }
+  .m-form p { color: #5f6368; font-size: 11px; margin: 0 0 12px; }
+  .m-field { margin-bottom: 10px; }
+  .m-field label { display: block; font-size: 10.5px; font-weight: 600; color: #3c4043; margin-bottom: 4px; }
+  .m-field div { border: 1px solid #dadce0; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #202124; display: flex; justify-content: space-between; }
+  .m-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .m-slots span { border: 1px solid #dadce0; border-radius: 8px; padding: 6px 9px; font-size: 11px; }
+  .m-slots span.sel { border-color: #1e8e3e; background: #e6f4ea; color: #0d652d; font-weight: 600; }
+  .m-submit { margin-top: 12px; background: #1e8e3e; color: #fff; text-align: center; font-weight: 700; border-radius: 10px; padding: 11px; font-size: 13px; }
+  .m-bubble { background: #f1f3f4; border-radius: 16px 16px 4px 16px; padding: 10px 12px; margin: 4px 0 14px 34px; font-size: 12px; }
+  .m-ai { display: flex; gap: 8px; }
+  .m-ai-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#4285f4, #34a853, #fbbc05, #ea4335, #4285f4); }
+  .m-ai-body { font-size: 12px; color: #202124; }
+  .m-ai-body p { margin: 0 0 8px; }
+  .m-ai-body .you { background: #e6f4ea; border-left: 3px solid #1e8e3e; padding: 8px 9px; border-radius: 4px; margin: 0 0 8px; }
+  .m-src { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dadce0; border-radius: 12px; padding: 2px 8px; font-size: 10.5px; color: #3c4043; }
+
+  /* mock UI v2: closer to the real Google, Instagram and AI Mode screens */
+  .tp-screen.g { font-family: Roboto, Arial, system-ui, sans-serif; padding: 34px 12px 12px; }
+  .g-box { display: flex; align-items: center; gap: 8px; border-radius: 24px; padding: 9px 12px; background: #f1f3f4; font-size: 12.5px; color: #202124; }
+  .g-box span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .g-box svg { width: 15px; height: 15px; flex: none; }
+  .g-tabs { display: flex; gap: 14px; margin: 10px 2px 8px; font-size: 11.5px; color: #5f6368; border-bottom: 1px solid #ececec; }
+  .g-tabs span { padding-bottom: 6px; }
+  .g-tabs span.on { color: #202124; font-weight: 600; border-bottom: 2px solid #202124; }
+  .g-map { position: relative; height: 112px; margin: 0 -12px 2px; background: #e9efe6;
+    background-image: linear-gradient(90deg, #fff 3px, transparent 3px), linear-gradient(#fff 3px, transparent 3px), linear-gradient(28deg, transparent 47%, #fde293 47%, #fde293 53%, transparent 53%), radial-gradient(circle at 82% 78%, #c8e6c9 0 18%, transparent 19%);
+    background-size: 52px 40px, 52px 40px, 100% 100%, 100% 100%; }
+  .g-pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ea4335; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .g-pin.you { background: #1e8e3e; width: 16px; height: 16px; }
+  .g-pin em { position: absolute; left: 20px; top: -3px; white-space: nowrap; font-style: normal; font-size: 10px; font-weight: 700; color: #1e8e3e; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+  .g-place { padding: 10px 2px; border-bottom: 1px solid #ececec; }
+  .g-place b { display: block; font-size: 14px; color: #202124; font-weight: 500; }
+  .g-place.you { background: #e6f4ea; margin: 0 -12px; padding: 10px 14px; }
+  .g-rate { font-size: 11.5px; color: #4d5156; } .g-rate span, .g-rate i { color: #fbbc04; font-style: normal; } .g-rate i { color: #dadce0; }
+  .g-meta { font-size: 11.5px; color: #4d5156; }
+  .g-open { color: #188038; }
+  .g-acts { display: flex; gap: 6px; margin-top: 8px; }
+  .g-acts span { border: 1px solid #dadce0; border-radius: 16px; padding: 4px 10px; font-size: 11px; color: #1a73e8; background: #fff; }
+  .g-ad { padding: 10px 2px 12px; border-bottom: 8px solid #f1f3f4; margin: 0 -12px; padding-left: 14px; padding-right: 14px; }
+  .g-ad.you { background: #e6f4ea; }
+  .g-ad:not(.you) { opacity: .5; }
+  .g-sp { font-size: 11px; font-weight: 700; color: #202124; margin-bottom: 6px; }
+  .g-src { display: flex; align-items: center; gap: 8px; }
+  .g-src b { display: block; font-size: 12px; color: #202124; font-weight: 500; }
+  .g-src small { display: block; font-size: 10.5px; color: #4d5156; }
+  .g-dots { margin-left: auto; color: #5f6368; }
+  .g-fav { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+  .g-fav.grey { background: #9aa0a6; }
+  .g-title { display: block; font-size: 15px; line-height: 1.3; color: #1a0dab; margin: 6px 0 4px; }
+  .g-desc { font-size: 11.5px; color: #4d5156; margin: 0; line-height: 1.45; }
+  .g-sl { margin-top: 6px; }
+  .g-sl span { display: block; padding: 7px 0; border-top: 1px solid #dfe1e5; font-size: 12px; color: #1a0dab; }
+  .g-sl span::after { content: "\203A"; float: right; color: #5f6368; }
+
+  .tp-screen.ig { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; padding: 34px 0 10px; }
+  .ig-head { display: flex; align-items: center; gap: 8px; padding: 0 10px 8px; }
+  .ig-av { width: 28px; height: 28px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #1e8e3e, #49b889); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #d62976; }
+  .ig-head b { display: block; font-size: 12px; } .ig-head small { font-size: 10.5px; color: #262626; }
+  .ig-more { margin-left: auto; font-weight: 700; letter-spacing: 1px; }
+  .ig-media { aspect-ratio: 1; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ig-media b { font-size: 21px; line-height: 1.1; letter-spacing: -0.02em; }
+  .ig-media span { font-size: 12px; margin-top: 6px; }
+  .ig-media em { font-style: normal; font-size: 11px; opacity: .85; margin-top: 2px; }
+  .ig-cta { display: flex; justify-content: space-between; align-items: center; background: #0095f6; color: #fff; font-weight: 600; font-size: 12.5px; padding: 9px 12px; }
+  .ig-cta span:last-child { font-size: 18px; line-height: 1; }
+  .ig-acts { display: flex; gap: 14px; padding: 10px 12px 6px; color: #262626; }
+  .ig-acts svg { width: 21px; height: 21px; }
+  .ig-save { margin-left: auto; }
+  .ig-cap { margin: 0; padding: 0 12px; font-size: 12px; line-height: 1.4; color: #262626; }
+  .ig-cap span, .reel-foot p span { color: #8e8e8e; }
+
+  .tp-screen.reel { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .reel-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)); }
+  .reel-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)), url('/images/service-tuition.webp') center/cover; }
+  .reel-top { position: absolute; top: 36px; left: 14px; font-size: 16px; }
+  .reel-text { position: absolute; top: 88px; left: 22px; right: 22px; text-align: center; background: #fff; color: #111; font-weight: 800; font-size: 15px; line-height: 1.25; padding: 10px 12px; border-radius: 8px; }
+  .reel-rail { position: absolute; right: 10px; bottom: 120px; display: grid; gap: 18px; }
+  .reel-rail svg { width: 24px; height: 24px; }
+  .reel-foot { position: absolute; left: 12px; right: 52px; bottom: 16px; }
+  .reel-user { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .reel-user .ig-av { width: 26px; height: 26px; box-shadow: none; }
+  .reel-follow { border: 1px solid rgba(255,255,255,.8); border-radius: 7px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .reel-foot p { margin: 8px 0 6px; font-size: 12px; line-height: 1.35; }
+  .reel-foot small { font-size: 11px; opacity: .9; }
+
+  .site-url { margin: 0 -2px 12px; background: #f1f3f4; border-radius: 10px; padding: 6px 10px; text-align: center; font-size: 11px; color: #3c4043; }
+
+  .aim-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #202124; margin-bottom: 12px; }
+  .aim-head svg { width: 16px; height: 16px; }
+  .aim-q { margin-left: 30px; background: #e8f0fe; border-radius: 18px 18px 4px 18px; padding: 9px 12px; font-size: 12px; color: #202124; }
+  .aim-p { font-size: 12.5px; line-height: 1.5; color: #202124; margin: 12px 0 6px; }
+  .aim-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; color: #202124; }
+  .aim-list li { margin-bottom: 6px; }
+  .aim-list li.you { list-style: none; background: #e6f4ea; margin-left: -16px; padding: 6px 8px 6px 24px; border-radius: 8px; }
+  .aim-list li:not(.you) { opacity: .5; }
+  .aim-srcs { display: flex; gap: 8px; margin: 10px 0; }
+  .aim-srcs div { flex: 1; border: 1px solid #dadce0; border-radius: 12px; padding: 8px; font-size: 11px; line-height: 1.3; color: #202124; }
+  .aim-srcs div.you { border-color: #1e8e3e; background: #f3faf5; }
+  .aim-srcs div:not(.you) { opacity: .55; }
+  .aim-srcs small { display: flex; align-items: center; gap: 5px; color: #4d5156; margin-bottom: 4px; font-size: 10px; }
+  .aim-srcs .g-fav { width: 16px; height: 16px; font-size: 8px; }
+  .aim-ask { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #dadce0; border-radius: 24px; padding: 9px 14px; font-size: 12px; color: #5f6368; }
+  .aim-ask svg { width: 15px; height: 15px; }
+
+  .ig-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 10px; font-size: 15px; }
+  .ig-bar span { display: flex; gap: 14px; } .ig-bar svg { width: 21px; height: 21px; }
+  .ig-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; align-items: center; padding: 9px 8px 14px; background: #fff; border-top: 1px solid #efefef; color: #262626; }
+  .ig-nav svg { width: 20px; height: 20px; }
+  .ig-nav.dark { background: #000; border-top-color: #222; color: #fff; }
+  .ig-me { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #f58529, #dd2a7b); }
+  .tp-screen.ig { padding-bottom: 50px; }
+  .ig-media { aspect-ratio: auto; height: 210px; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889) !important; }
+  .reel-rail { bottom: 160px !important; }
+  .reel-foot { bottom: 56px !important; }
+  /* ===== 2b. Advertising section ===== */
+  .tp-ads { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+  .tp-anatomy { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+  #advertising.tp-sec { padding: 64px 0; }
+  .tp-anatomy li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .tp-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.8rem; }
+  .tp-anatomy b { display: block; font-size: 1rem; margin-bottom: 2px; }
+  .tp-anatomy div > span { color: var(--tp-muted); font-size: 0.94rem; line-height: 1.55; }
+  .tp-ads-note { margin: 18px auto 0; max-width: 380px; padding: 14px 16px; border-radius: 12px; background: rgba(227,176,79,0.08); border: 1px solid rgba(227,176,79,0.28); color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; }
+  .tp-admock { position: relative; width: 100%; max-width: 380px; margin: 0 auto; background: #fff; color: #1c1e21; border-radius: 16px; padding: 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 40px 80px -40px rgba(73,184,137,.4); }
+  .tp-admock .m-post-head b { font-size: 13px; }
+  .tp-admock p { margin: 0 0 10px; }
+  .tp-admock .m-creative { aspect-ratio: 16 / 9; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); }
+  .tp-mk { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.75rem; box-shadow: 0 0 0 4px rgba(73,184,137,.25); }
+  .tp-ads-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+  .tp-where { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; }
+  #where-to-advertise.tp-sec { padding: 56px 0; }
+  .tp-where h3 { font-size: 1rem; margin: 0 0 6px; }
+  .tp-where p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.55; margin: 0; }
+  .tp-where-h { grid-column: 1 / -1; font-size: clamp(1.4rem, 2vw, 1.75rem) !important; margin: 0 0 -4px !important; }
+  @media (max-width: 900px) {
+    .tp-ads { grid-template-columns: 1fr; gap: 40px; }
+    .tp-where { grid-template-columns: 1fr 1fr; gap: 22px; }
+  }
+  @media (max-width: 560px) { .tp-where { grid-template-columns: 1fr; } }
+
+  /* ===== Who we work with ===== */
+  #who.tp-sec { padding: 56px 0; }
+  .tp-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin-top: 24px; }
+  .tp-who div { padding-top: 14px; border-top: 1px solid var(--tp-line); }
+  .tp-who h3 { font-size: 1rem; margin: 0 0 4px; }
+  .tp-who p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.5; margin: 0; }
+
+  /* ===== When to advertise (chart) ===== */
+  .tp-when { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  .tp-chart { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 22px 22px 16px; }
+  .tp-chart-title { font-size: 0.95rem; font-weight: 700; margin: 0 0 2px; }
+  .tp-chart-sub { font-size: 0.8rem; color: var(--tp-muted); margin: 0 0 34px; }
+  .tp-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 220px; align-items: end; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .tp-bars::before, .tp-bars::after { content: ""; position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,.07); }
+  .tp-bars::before { bottom: 50%; } .tp-bars::after { bottom: 100%; }
+  .tp-bar { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+  .tp-bar i { display: block; width: 62%; min-height: 3px; border-radius: 4px 4px 0 0; background: var(--accent); opacity: .55; transition: opacity .15s ease; }
+  .tp-bar.peak i { opacity: 1; }
+  .tp-bar:hover i, .tp-bar:focus-visible i { opacity: 1; }
+  .tp-bar .tp-tip { position: absolute; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #1d1d27; border: 1px solid var(--tp-line); color: var(--text); font-size: 0.75rem; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+  .tp-bar:hover .tp-tip, .tp-bar:focus-visible .tp-tip { opacity: 1; }
+  .tp-bar .tp-lbl { position: absolute; bottom: calc(var(--h) + 6px); font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .tp-bar:hover .tp-lbl, .tp-bar:focus-visible .tp-lbl { opacity: 0; }
+  .tp-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 6px; }
+  .tp-months span { text-align: center; font-size: 0.72rem; color: var(--tp-muted); }
+  .tp-events { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 10px; }
+  .tp-events span { font-size: 0.7rem; line-height: 1.25; color: var(--text-secondary); padding-left: 5px; }
+  .tp-events span:not(:empty) { border-left: 2px solid var(--tp-seat); }
+  .tp-chart-note { font-size: 0.74rem; color: var(--tp-muted); margin: 14px 0 0; }
+  .tp-when-points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .tp-when-points li { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.55; }
+  .tp-when-points b { color: var(--text); }
+  .tp-sr-table { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ===== New centre checklist ===== */
+  .tp-newc { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  #new-centre.tp-sec { padding: 56px 0; }
+  .tp-steps-list { list-style: none; margin: 0; padding: 0; counter-reset: nc; display: grid; gap: 0; }
+  .tp-steps-list li { counter-increment: nc; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--tp-line); }
+  .tp-steps-list li:last-child { border-bottom: 1px solid var(--tp-line); }
+  .tp-steps-list li::before { content: counter(nc); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+  .tp-steps-list b { display: block; font-size: 0.98rem; margin-bottom: 1px; }
+  .tp-steps-list span { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.45; }
+  .tp-steps-list a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== Byline ===== */
+
+  @media (max-width: 900px) {
+    .tp-who { grid-template-columns: 1fr 1fr; }
+    .tp-when, .tp-newc { grid-template-columns: 1fr; gap: 32px; }
+    .tp-events span { font-size: 0.62rem; }
+  }
+  @media (max-width: 560px) {
+    .tp-who { grid-template-columns: 1fr; }
+    .tp-chart { padding: 18px 12px 14px; }
+    .tp-months span { font-size: 0.62rem; }
+    .tp-events { grid-template-columns: repeat(4, 1fr); }
+    .tp-events span:empty { display: none; }
+  }
+
+  /* ===== 3. Proof ===== */
+  .tp-proof { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .tp-browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--tp-line); background: var(--tp-surface); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+  .tp-browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--tp-line); }
+  .tp-browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .tp-browser-bar span { margin-left: 10px; font-size: 0.75rem; color: var(--tp-muted); }
+  .tp-browser img { display: block; width: 100%; height: auto; }
+  .tp-number { font-size: clamp(4.5rem, 9vw, 7rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tp-number-label { font-size: 1.2rem; font-weight: 700; margin: 10px 0 12px; }
+  .tp-proof p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 14px; }
+  .tp-clients { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--tp-line); }
+  .tp-clients p { font-size: 0.86rem; color: var(--tp-muted); margin: 0 0 14px; }
+  .tp-clients div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .tp-clients img { height: 44px; width: auto; max-width: 120px; object-fit: contain; }
+  .tp-reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; }
+  #why-us.tp-sec { padding: 64px 0; }
+  .tp-reasons h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .tp-reasons p { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
+  /* ===== 4. Funnel as a progress line ===== */
+  .tp-funnel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 52px; }
+  .tp-funnel-head .tp-lede { max-width: 42ch; }
+  .tp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; position: relative; counter-reset: st; }
+  .tp-steps::before, .tp-steps::after { content: ""; position: absolute; top: 17px; left: 18px; right: calc((100% - 112px) / 5 - 18px); height: 2px; background: var(--tp-line); }
+  .tp-steps::after { background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.4,0,.2,1); }
+  .tp-steps.is-on::after { transform: scaleX(1); }
+  .tp-step { position: relative; z-index: 1; counter-increment: st; }
+  .tp-step::before {
+    content: counter(st); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--tp-line); color: var(--tp-muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 18px;
+    transition: border-color .3s ease, color .3s ease, background .3s ease;
+  }
+  .tp-steps.is-on .tp-step::before { border-color: var(--accent); color: var(--accent); }
+  .tp-steps.is-on .tp-step:nth-child(1)::before { transition-delay: 0s; }
+  .tp-steps.is-on .tp-step:nth-child(2)::before { transition-delay: .35s; }
+  .tp-steps.is-on .tp-step:nth-child(3)::before { transition-delay: .7s; }
+  .tp-steps.is-on .tp-step:nth-child(4)::before { transition-delay: 1.05s; }
+  .tp-steps.is-on .tp-step:nth-child(5)::before { transition-delay: 1.4s; background: var(--accent); color: #06140e; }
+  .tp-step h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  .tp-step p { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.5; margin: 0 0 12px; }
+  .tp-step .tp-we { font-size: 0.88rem; color: var(--text); line-height: 1.5; padding-top: 10px; border-top: 1px dashed var(--tp-line); margin: 0; }
+  .tp-step .tp-we b { color: var(--accent); font-weight: 600; }
+
+  /* ===== 5. FAQ: heading left, answers right ===== */
+  .tp-faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .tp-faq-aside { position: sticky; top: 110px; }
+  .tp-faq-aside p { color: var(--tp-muted); margin: 0; line-height: 1.6; }
+  .tp-faq-list details { border-bottom: 1px solid var(--tp-line); }
+  .tp-faq-list details:first-child { border-top: 1px solid var(--tp-line); }
+  .tp-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; font-weight: 600; font-size: 1.02rem; }
+  .tp-faq-list summary::-webkit-details-marker { display: none; }
+  .tp-faq-list summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+  .tp-faq-list details[open] summary::after { transform: rotate(45deg); }
+  .tp-faq-list .tp-ans { padding: 0 4px 20px; color: var(--text-secondary); line-height: 1.7; max-width: 64ch; }
+  .tp-faq-list .tp-ans a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== 6. Related ===== */
+  .tp-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding: 40px 0; border-top: 1px solid var(--tp-line); }
+  .tp-related h2 { flex-basis: 100%; font-size: 1rem; letter-spacing: 0; margin: 0 0 4px; color: var(--tp-muted); font-weight: 600; }
+  .tp-related a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-accent); padding-bottom: 2px; }
+  .tp-related a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== One section = one screen (desktop) ===== */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .tp > .tp-sec { min-height: calc(100svh - 73px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px !important; padding-bottom: 40px !important; box-sizing: border-box; }
+    .tp > .tp-sec > .tp-wrap { width: 100%; }
+    .tp > #who.tp-sec, .tp > #where-to-advertise.tp-sec, .tp > #why-us.tp-sec { min-height: 0; padding-top: 56px !important; padding-bottom: 56px !important; }
+    .tp > .tp-sec > .tp-phone-cap { width: 100%; }
+  }
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .tp-phone { width: 244px; height: 456px; border-radius: 38px; }
+    .tp-ads-note { margin-top: 12px; padding: 10px 14px; font-size: 0.86rem; }
+    .tp-ads-cap { margin-top: 8px; }
+    .tp-screen { border-radius: 30px; }
+    .tp-ch { grid-template-columns: minmax(0, 1fr) 250px minmax(0, 0.95fr); }
+    .tp-tab { padding: 9px 12px; }
+    .tp-tabs { margin-top: 18px; }
+    .tp-admock .m-creative { aspect-ratio: 2 / 1; }
+    .tp-anatomy { gap: 8px; margin-top: 16px; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .tp-ch { grid-template-columns: 286px 1fr; gap: 40px; }
+    .tp-ch-intro { grid-column: 1 / -1; }
+    .tp-tabs { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .tp-tab { width: auto; white-space: nowrap; border-color: var(--tp-line); }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 2; grid-row: 2; }
+    .tp-challenge, .tp-proof { gap: 48px; }
+  }
+  @media (max-width: 900px) {
+    .tp-sec { padding: 64px 0; }
+    .tp-challenge, .tp-proof, .tp-faq { grid-template-columns: 1fr; }
+    .tp-faq-aside { position: static; }
+    .tp-reasons { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+    .tp-funnel-head { display: block; margin-bottom: 36px; }
+    .tp-steps { grid-template-columns: 1fr; gap: 22px; padding-left: 52px; }
+    .tp-steps::before, .tp-steps::after { top: 18px; bottom: 18px; left: 17px; right: auto; width: 2px; height: auto; }
+    .tp-steps::after { transform: scaleY(0); transform-origin: top; }
+    .tp-steps.is-on::after { transform: scaleY(1); }
+    .tp-step::before { position: absolute; left: -52px; top: -6px; margin: 0; }
+  }
+  @media (max-width: 700px) {
+    .tp-wrap { padding: 0 16px; }
+    .tp-ch { grid-template-columns: 1fr; }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 1; grid-row: 3; }
+    .tp-phone { width: 260px; height: 520px; }
+    .tp-number { font-size: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-screen { animation: none; }
+    .tp-steps::after, .tp-step::before { transition: none !important; }
+  }
+
+
+  /* ===== HOMEPAGE DRAFT ===== */
+  .hp-hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 110px 0 60px; background: #0b0b0f; isolation: isolate; }
+  .hp-hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hp-hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,8,13,.93) 0%, rgba(8,8,13,.8) 45%, rgba(8,8,13,.58) 100%), radial-gradient(700px 500px at 80% 70%, rgba(73,184,137,.16), transparent 70%); }
+  .hp-hero-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); gap: 56px; align-items: center; width: 100%; }
+  .hp-hero-grid > * { min-width: 0; }
+  .hp-kicker { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0 0 14px; }
+  .hp-hero h1 { font-size: clamp(2.3rem, 4.3vw, 3.8rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 20px; text-align: left; }
+  .hp-hero .kinetic { display: block; height: 1.1em; overflow: hidden; color: var(--accent); }
+  .hp-hero .kinetic-track { display: flex; flex-direction: column; animation: hpKinetic 10s cubic-bezier(.7,0,.3,1) infinite; }
+  .hp-hero .kinetic-track > span { height: 1.1em; line-height: 1.1em; white-space: nowrap; }
+  @keyframes hpKinetic { 0%,18% { transform: translateY(0); } 25%,43% { transform: translateY(-1.1em); } 50%,68% { transform: translateY(-2.2em); } 75%,93% { transform: translateY(-3.3em); } 100% { transform: translateY(-4.4em); } }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hp-sub { color: var(--text-secondary); font-size: 1.12rem; line-height: 1.6; max-width: 46ch; margin: 0 0 28px; }
+  .hp-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hp-hero-proof { margin: 0; }
+  .hp-proof-frame { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08); }
+  .hp-cites { position: relative; }
+  .hp-cite-a { width: 92%; transform: rotate(-1.5deg); position: relative; z-index: 1; }
+  .hp-cite-b { width: 92%; margin: 18px 0 0 8%; transform: rotate(1.2deg); position: relative; z-index: 2; }
+  @media (max-width: 560px) { .hp-cite-a, .hp-cite-b { width: 100%; margin-left: 0; transform: none; } .hp-cite-b { margin-top: 12px; } }
+  .hp-proof-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f1f3f4; }
+  .hp-proof-bar span { width: 9px; height: 9px; border-radius: 50%; background: #d0d3d6; }
+  .hp-proof-bar em { font-style: normal; font-size: 0.78rem; color: #3c4043; margin-left: 10px; background: #fff; border-radius: 14px; padding: 4px 12px; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .hp-proof-frame img { display: block; width: 100%; height: auto; }
+  .hp-hero-proof figcaption { margin-top: 18px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; max-width: 52ch; }
+  .hp-hero-proof figcaption b { color: var(--text); }
+  .hp-hero-proof figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  .hp-trust { padding: 26px 0; background: #0d0d12; border-top: 1px solid var(--tp-line); border-bottom: 1px solid var(--tp-line); }
+  .hp-trust-row { display: flex; align-items: center; gap: 28px; }
+  .hp-st { display: flex; flex-direction: column; gap: 8px; flex: none; color: var(--tp-muted); font-size: 0.78rem; text-decoration: none; padding-right: 32px; border-right: 1px solid var(--tp-line); }
+  .hp-st img { width: 170px; height: auto; background: #fff; padding: 8px 12px; border-radius: 6px; }
+  .hp-logos { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 18px; --tb-h: 30px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .hp-logo { height: calc(var(--tb-h) * var(--s, 1)); width: auto; max-width: 140px; object-fit: contain; flex: none; opacity: .85; }
+
+  .tp > #results.tp-sec { padding-top: 24px !important; padding-bottom: 24px !important; }
+  .hp-more { color: var(--accent); font-weight: 600; font-size: .95rem; white-space: nowrap; flex: none; }
+  .hp-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .hp-case { display: block; text-decoration: none; color: inherit; }
+  .hp-case img { display: block; width: 100%; height: 250px !important; object-fit: cover; object-position: center 40%; border-radius: 12px; margin-bottom: 18px; }
+  .hp-case img.left { object-position: left top; }
+  .hp-case-who { font-size: .88rem; color: var(--tp-muted); margin: 0 0 6px; }
+  .hp-case h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .hp-case h3 .highlight { color: var(--accent); }
+  .hp-case-body { color: var(--text-secondary); line-height: 1.6; margin: 0 0 12px; max-width: 52ch; }
+  .hp-case-link { color: var(--accent); font-weight: 600; font-size: .92rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(73,184,137,.4); }
+  .hp-case:hover .hp-case-link { text-decoration-color: var(--accent); }
+  @media (max-width: 900px) { .hp-cases { grid-template-columns: 1fr; gap: 36px; } }
+  .hp-cases3 { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .hp-cases3 .hp-case img { height: 210px !important; }
+  .hp-case img.pil { object-position: center 45%; }
+  .hp-case img.mus { object-position: 70% 35%; }
+  .hp-cases3 .hp-case h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+  @media (max-width: 900px) { .hp-cases3 { grid-template-columns: 1fr; } }
+  .hp-res-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 22px; }
+  .hp-res-head h2 { margin: 0; max-width: 16ch; }
+  .hp-res-head .tp-lede { max-width: 44ch; }
+  .hp-rgrid { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto; gap: 18px; }
+  .hp-rcard { position: relative; display: flex; flex-direction: column; padding: 20px 24px 18px; border-radius: 20px; background: var(--tp-surface); border: 1px solid var(--tp-line); text-decoration: none; color: inherit; transition: border-color .2s ease, transform .2s ease; overflow: hidden; }
+  .hp-rcard:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+  .hp-rcard--feat { grid-row: span 2; background: radial-gradient(500px 300px at 100% 0%, rgba(73,184,137,.16), transparent 70%), var(--tp-surface); }
+  .hp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .hp-chips span { font-size: .75rem; font-weight: 600; color: var(--text-secondary); border: 1px solid var(--tp-line); border-radius: 20px; padding: 3px 10px; }
+  .hp-big { font-size: clamp(3.2rem, 5.5vw, 5rem); font-weight: 800; letter-spacing: -0.05em; line-height: .95; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .hp-rcard:not(.hp-rcard--feat) .hp-big { font-size: clamp(2.2rem, 3.4vw, 2.9rem); }
+  .hp-rcard h3 { font-size: 1.08rem; margin: 8px 0 4px; line-height: 1.3; }
+  .hp-rcard p { color: var(--tp-muted); line-height: 1.55; margin: 0; font-size: .93rem; max-width: 52ch; }
+  .hp-rlink { margin-top: auto; padding-top: 10px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+  .hp-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: end; height: 150px; margin-top: 18px; margin-bottom: 26px; padding-bottom: 0; border-bottom: 1px solid var(--tp-line); position: relative; }
+  .hp-bars div { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .hp-bars i { display: block; width: 70%; height: var(--v); border-radius: 6px 6px 0 0; background: rgba(73,184,137,.35); transform-origin: bottom; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .hp-bars .peak i { background: var(--accent); }
+  .hp-bars b { font-size: .85rem; margin-bottom: 6px; }
+  .hp-bars span { position: absolute; bottom: -20px; font-size: .75rem; color: var(--tp-muted); }
+  .hp-bars.is-pre i { transform: scaleY(0); }
+  .hp-rcard--ai img { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); }
+  @media (max-width: 1000px) { .hp-res-head { display: block; } .hp-res-head h2 { max-width: none; margin-bottom: 10px; } .hp-rgrid { grid-template-columns: 1fr; } .hp-rcard--feat { grid-row: auto; } }
+
+  .hp-ind-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 30px; }
+  .hp-ind-head .tp-lede { max-width: 40ch; }
+  .hp-ind { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .hp-indc { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; text-decoration: none; color: #fff; isolation: isolate; }
+  .hp-indc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
+  .hp-indc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,13,.05) 25%, rgba(8,8,13,.9)); }
+  .hp-indc:hover img { transform: scale(1.05); }
+  .hp-indc span { position: absolute; left: 18px; right: 18px; bottom: 14px; }
+  .hp-indc b { display: block; font-size: 1.05rem; }
+  .hp-indc small { display: block; color: rgba(255,255,255,.78); font-size: .82rem; line-height: 1.4; margin-top: 3px; }
+  .hp-ind-more { margin: 20px 0 0; color: var(--tp-muted); font-size: .9rem; line-height: 1.8; }
+  .hp-ind-more a { color: var(--accent); text-decoration: none; }
+  .hp-ind-more a:hover { text-decoration: underline; }
+
+  .hp-steps4 { grid-template-columns: repeat(4, 1fr); }
+  .hp-steps4::before, .hp-steps4::after { right: calc((100% - 84px) / 4 - 18px) !important; }
+
+  .hp-founder { display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: center; }
+  .hp-founder img { width: 100%; height: auto; max-height: 62vh; object-fit: contain; border-radius: 18px; background: #e9eaee; }
+  .hp-founder .tp-lede { font-size: 1.15rem; max-width: 48ch; }
+  .hp-founder-links { display: flex; gap: 22px; margin-top: 22px; font-weight: 600; }
+
+  .hp-blog-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
+  .hp-blog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .hp-ig-brow { background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.72)), url('/images/blog/brow-studio-paid-ads-case-study-singapore.webp') center 40%/cover !important; }
+  #results { --gx1: 85%; --gy1: 20%; --gx2: 10%; --gy2: 90%; }
+  #industries { --gx1: 15%; --gy1: 15%; --gx2: 85%; --gy2: 95%; }
+  #founder { --gx1: 25%; --gy1: 60%; --gx2: 90%; --gy2: 10%; }
+  #blog { --gx1: 80%; --gy1: 80%; --gx2: 10%; --gy2: 15%; }
+
+  @media (max-width: 1000px) {
+    .hp-hero-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
+    .hp-hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+    .hp-results, .hp-blog { grid-template-columns: 1fr; }
+    .hp-ind { grid-template-columns: 1fr 1fr; }
+    .hp-ind-head { display: block; }
+    .hp-founder { grid-template-columns: 1fr; gap: 28px; }
+    .hp-founder img { max-width: 260px; }
+    .hp-trust-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .hp-st { border-right: 0; padding-right: 0; }
+    .hp-logos { width: 100%; justify-content: flex-start; }
+    .hp-steps4 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .hp-ind { grid-template-columns: 1fr; } .hp-hero { padding-top: 96px; }  }
+  @media (prefers-reduced-motion: reduce) { .hp-hero .kinetic-track { animation: none; } .hp-hero-vid { display: none; } }
+
+</style>
+
+<div class="tp hp">
+
+  <!-- ===== HERO ===== -->
+  <section class="hp-hero" aria-label="Page introduction">
+    <video class="hp-hero-vid" autoplay muted loop playsinline preload="none" poster="/images/hero-home-poster.jpg" aria-hidden="true">
       <source src="/videos/hero-home.mp4" type="video/mp4">
     </video>
-    <div class="home-hero-overlay" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="container">
-      <span class="hero-label hero-anim hero-anim-1">Full-service marketing agency · Singapore</span>
-      <h1 class="hero-anim hero-anim-2">
-        The marketing agency in Singapore<br>that gets your brand<br><span class="kinetic" aria-hidden="true"><span class="kinetic-track"><span>seen.</span><span>found.</span><span>booked.</span><span>recommended.</span></span></span>
-        <span class="visually-hidden">that gets your brand seen, found, booked, and recommended.</span>
-      </h1>
-      <p class="hero-anim hero-anim-3">Websites, SEO, GEO, Meta &amp; Google Ads, and social media content creation — one team that does the work, and shows you what it brought back.</p>
-      <div class="hero-buttons hero-anim hero-anim-4">
-        <a href="/contact/" class="btn btn-primary">Start Your Project</a>
-        <a href="/about/" class="btn btn-secondary">View Our Work</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== AS FEATURED IN — press ========== -->
-  <section class="featured-in" aria-label="As featured in the press">
-    <div class="container">
-      <p class="fi-label">As Featured In</p>
-      <a href="https://www.straitstimes.com/life/food/can-tiktok-skits-reverse-the-fortunes-of-an-elderly-hawker-couple" target="_blank" rel="noopener" class="fi-link" aria-label="Read our feature in The Straits Times">
-        <img class="fi-logo" src="/images/as-featured-straits-times.webp" alt="The Straits Times" width="285" height="22" loading="lazy" decoding="async" />
-      </a>
-    </div>
-  </section>
-
-  <!-- ========== TRUSTED BY — client-logo conveyor (naming cleared by Jeremy) ========== -->
-  <section class="trust-by" aria-label="Trusted by businesses in Singapore">
-    <div class="container">
-      <p class="tb-label">Trusted by businesses in Singapore</p>
-    </div>
-    <div class="container">
-      <div class="tb-static">
-        {clientLogos.map((logo) => (
-          <img class="tb-logo" src={logo.src} alt={logo.alt} style={`--s:${logo.s}`} width="150" height="46" loading="lazy" decoding="async" />
-        ))}
-        <span class="tb-more">…and many more</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== PROOF: we practise what we sell (PREVIEW) ========== -->
-  <section class="section proof" aria-label="Proof of results">
-    <div class="container proof-layout">
-      <div class="proof-intro reveal">
-        <p class="section-label">Proof</p>
-        <h2>We market your business the way we market our own</h2>
-        <p class="proof-sub">The same strategies we run on our own marketing, put to work for you — and the results they've produced.</p>
-      </div>
-      <div class="proof-list reveal">
-        <div class="proof-row">
-          <div class="pr-stat">#1 in Singapore</div>
-          <div class="pr-text">Ranked first on Google for competitive search terms across multiple industries — earned through organic search, not ad spend.</div>
-        </div>
-        <div class="proof-row">
-          <div class="pr-stat">Cited by AI Search</div>
-          <div class="pr-text">Cited in Google's AI Overview and named by ChatGPT for competitive local queries — the same AI visibility we build across ChatGPT, Perplexity, and Gemini for clients.</div>
-        </div>
-        <div class="proof-row">
-          <div class="pr-stat">5× more sign-ups</div>
-          <div class="pr-text">A rebuilt Google Ads campaign multiplied a Singapore music teacher's monthly trial bookings fivefold.</div>
+    <div class="hp-hero-shade" aria-hidden="true"></div>
+    <div class="tp-wrap hp-hero-grid">
+      <div class="hp-hero-copy">
+        <p class="hp-kicker">Marketing agency in Singapore</p>
+        <h1>The marketing agency in Singapore that gets your brand <span class="kinetic" aria-hidden="true"><span class="kinetic-track"><span>seen.</span><span>found.</span><span>booked.</span><span>recommended.</span><span>seen.</span></span></span><span class="visually-hidden">seen, found, booked and recommended.</span></h1>
+        <p class="hp-sub">Websites, SEO, AI search, Google and Meta ads, and social content from one team. We report on the enquiries it brings in, not likes.</p>
+        <div class="hp-btns">
+          <a href="/contact/" class="btn btn-primary">Book Your Consultation</a>
+          <a href="https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20enquire%20about%20marketing%20services%20for%20my%20business." class="btn btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Homepage: keep the dark base (.animated-bg paints var(--bg)) but drop the grid + off-brand orbs for a consistent dark surface -->
-  <style is:global>
-    .animated-bg__grid { display: none; }
-  </style>
-
-  <style>
-    /* Kinetic-type hero (preview) — no stock image, pure brand */
-    .home-hero-kinetic {
-      position: relative;
-      background: #0b0b0f;
-      overflow: hidden;
-    }
-    .home-hero-kinetic .hero-bg-video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: 0;
-    }
-    .home-hero-overlay {
-      position: absolute; inset: 0; z-index: 1;
-      background:
-        linear-gradient(180deg, rgba(8,8,13,0.74) 0%, rgba(8,8,13,0.64) 42%, rgba(8,8,13,0.86) 100%),
-        radial-gradient(ellipse at 50% 42%, rgba(8,8,13,0.35) 0%, rgba(8,8,13,0.62) 70%);
-    }
-    .home-hero-kinetic .hero-glow { z-index: 1; }
-    .home-hero-kinetic .container { position: relative; z-index: 2; }
-    @media (prefers-reduced-motion: reduce) {
-      .home-hero-kinetic .hero-bg-video { display: none; }
-    }
-    .home-hero-kinetic h1 { line-height: 1.08; }
-    .kinetic {
-      display: block;
-      text-align: center;
-      height: 1.1em;
-      overflow: hidden;
-      color: var(--accent);
-    }
-    .kinetic-track {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: kinetic-cycle 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-    }
-    .kinetic-track > span { height: 1.1em; line-height: 1.1em; white-space: nowrap; }
-    @keyframes kinetic-cycle {
-      0%, 18%  { transform: translateY(0); }
-      25%, 43% { transform: translateY(-1.1em); }
-      50%, 68% { transform: translateY(-2.2em); }
-      75%, 93% { transform: translateY(-3.3em); }
-      100%     { transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .kinetic-track { animation: none; }
-    }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    /* Trusted-by conveyor */
-    .featured-in { padding: 42px 0 18px; border-top: 1px solid rgba(255,255,255,0.06); background: #0d0d12; text-align: center; }
-    .featured-in .container { text-align: center; }
-    .fi-label { font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa0a6; margin-bottom: 20px; }
-    .fi-link { display: inline-block; max-width: 100%; transition: opacity 0.15s ease; }
-    .fi-link:hover { opacity: 0.85; }
-    .fi-logo { display: block; width: 300px; height: auto; max-width: 100%; background: #fff; padding: 12px 22px; border-radius: 6px; box-sizing: border-box; }
-    @media (max-width: 640px) { .fi-logo { width: 240px; padding: 10px 16px; } }
-    .trust-by { padding: 22px 0 46px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0d0d12; overflow: hidden; }
-    .trust-by .container { text-align: center; }
-    .tb-label { font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa0a6; margin-bottom: 30px; }
-    .tb-static { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 24px; --tb-h: 38px; }
-    .tb-static .tb-logo { margin-right: 0; }
-    @media (max-width: 980px) {
-      .tb-static {
-        --tb-h: 32px; gap: 32px;
-        justify-content: flex-start;
-        overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
-      }
-      .tb-static::-webkit-scrollbar { display: none; }
-    }
-    @media (max-width: 640px) { .tb-static { --tb-h: 28px; gap: 26px; } .tb-more { font-size: 0.9rem; } }
-    .tb-logo {
-      height: calc(var(--tb-h) * var(--s, 1)); width: auto; max-width: 160px;
-      object-fit: contain; flex: 0 0 auto; opacity: 0.82;
-      transition: opacity 0.25s ease;
-    }
-    .tb-logo:hover { opacity: 1; }
-    .tb-more { color: var(--accent); font-weight: 600; font-size: 0.98rem; white-space: nowrap; flex: 0 0 auto; }
-
-    /* sections stay transparent so the site-wide animated backdrop (orbs over #08080d) shows through —
-       identical to the about/service pages */
-    #blog, #faq { position: relative; }
-    #blog > .container, #faq > .container { position: relative; z-index: 1; }
-    .hp-faq-list { max-width: 820px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; }
-    .hp-faq-item {
-      border: 1px solid rgba(255,255,255,0.10); border-radius: 12px;
-      background: rgba(255,255,255,0.02); overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-    .hp-faq-item > summary {
-      cursor: pointer; list-style: none; padding: 20px 56px 20px 22px;
-      font-weight: 600; font-size: 1.05rem; color: #f5f7f6; position: relative;
-    }
-    .hp-faq-item > summary::-webkit-details-marker { display: none; }
-    .hp-faq-item > summary::after {
-      content: '+'; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
-      font-size: 1.5rem; line-height: 1; color: var(--accent); transition: transform 0.2s ease;
-    }
-    .hp-faq-item[open] > summary::after { content: '\2212'; }
-    .hp-faq-item[open] { border-color: rgba(73,184,137,0.4); }
-    .hp-faq-item > p {
-      margin: 0; padding: 0 22px 20px; color: var(--text-muted); line-height: 1.7; font-size: 0.96rem;
-    }
-
-    /* industries: make the internal-link line read as links, not grey text */
-    #industries .section-content a { color: var(--accent); font-weight: 500; text-decoration: none; }
-    #industries .section-content a:hover { text-decoration: underline; }
-
-    /* Proof block */
-    .proof {
-      position: relative;
-      overflow: hidden;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-    }
-    .proof-layout {
-      position: relative; z-index: 1; width: 100%;
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 72px;
-      align-items: center;
-    }
-    .proof-intro { text-align: left; }
-    .proof-intro h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.06; margin: 14px 0 20px; }
-    .proof-intro .proof-sub { color: #aeb4bb; font-size: 1.06rem; line-height: 1.6; max-width: 36ch; }
-    .proof-cta { margin-top: 28px; }
-    .proof-list { display: flex; flex-direction: column; }
-    .proof-row {
-      padding: 30px 0;
-      border-top: 1px solid rgba(255,255,255,0.09);
-      transition: padding-left 0.3s ease, border-color 0.3s ease;
-    }
-    .proof-list .proof-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.09); }
-    .proof-row:hover { padding-left: 12px; border-color: rgba(73,184,137,0.45); }
-    .pr-stat { font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.5rem); color: var(--accent); line-height: 1.04; letter-spacing: -0.015em; }
-    .pr-text { margin-top: 10px; color: #c1c6cc; font-size: 1.02rem; line-height: 1.58; max-width: 54ch; }
-    @media (max-width: 900px) {
-      .proof { min-height: auto; padding: 76px 0; }
-      .proof-layout { grid-template-columns: 1fr; gap: 40px; }
-      .proof-intro .proof-sub { max-width: none; }
-    }
-
-
-    /* services section background — consistent with hero/proof (preview) */
-    #services {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 48px 0 96px;
-    }
-    #services > .container { position: relative; z-index: 1; width: 100%; }
-
-    /* process — connected journey (homepage-only, scoped hp-* classes) */
-    #process.hp-proc {
-      position: relative; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: center;
-      min-height: 100svh; padding: 72px 0;
-    }
-    #process.hp-proc > .container { width: 100%; }
-    #process.hp-proc > .container { position: relative; z-index: 1; }
-    .hp-flow {
-      list-style: none; margin: 56px 0 0; padding: 0;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 30px;
-      position: relative; text-align: center;
-    }
-    /* connecting line behind the centred dots (dot centres sit at 12.5 / 37.5 / 62.5 / 87.5%) */
-    .hp-flow::before {
-      content: ''; position: absolute; top: 6px; left: 12.5%; right: 12.5%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(73,184,137,0.4) 10%, rgba(73,184,137,0.4) 90%, transparent);
-    }
-    .hp-step { position: relative; }
-    .hp-step-top { display: flex; justify-content: center; margin-bottom: 22px; height: 13px; }
-    .hp-line { display: none; }
-    .hp-dot {
-      position: relative; z-index: 1;
-      width: 13px; height: 13px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 0 5px rgba(73,184,137,0.14);
-      transition: box-shadow 0.25s ease, transform 0.25s ease;
-    }
-    .hp-step h3 { font-size: 1.18rem; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; }
-    .hp-step p { font-size: 0.92rem; line-height: 1.65; color: var(--text-muted); margin: 0 auto; max-width: 26ch; }
-    .hp-step:hover .hp-dot { box-shadow: 0 0 0 7px rgba(73,184,137,0.22); transform: scale(1.15); }
-    @media (max-width: 860px) {
-      .hp-flow { grid-template-columns: 1fr 1fr; gap: 40px 30px; }
-      .hp-flow::before { display: none; }
-    }
-    @media (max-width: 520px) {
-      .hp-flow { grid-template-columns: 1fr; gap: 28px; }
-      .hp-step p { max-width: none; }
-    }
-    /* shrink service cards so the section fits the window */
-    #services { overflow: hidden; }
-    #services .section-header h2 { color: var(--accent); }
-    #services :global(.service-card) { min-height: 0 !important; height: 292px !important; width: 100% !important; }
-    /* services coverflow carousel (preview) */
-    .svc-carousel { position: relative; margin-top: 44px; perspective: 1600px; }
-    .svc-track { position: relative; height: 326px; transform-style: preserve-3d; }
-    .svc-card-link {
-      position: absolute; top: 16px; left: 50%; width: 412px; margin-left: -206px;
-      text-decoration: none; color: inherit;
-      transition: transform 0.55s cubic-bezier(0.22,0.61,0.36,1), opacity 0.5s ease, filter 0.5s ease;
-      will-change: transform, opacity;
-    }
-    .svc-nav {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
-      width: 50px; height: 50px; border-radius: 50%;
-      border: 1px solid rgba(73,184,137,0.45); background: rgba(11,13,17,0.85);
-      color: var(--accent); font-size: 1.8rem; line-height: 1; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(4px); transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .svc-nav:hover { background: rgba(73,184,137,0.2); border-color: var(--accent); }
-    .svc-prev { left: 3%; }
-    .svc-next { right: 3%; }
-    @media (max-width: 700px) {
-      #services { min-height: auto; padding: 64px 0; }
-      .svc-track { height: 300px; }
-      .svc-card-link { width: 280px; margin-left: -140px; }
-    }
-  </style>
-
-  <!-- ========== SERVICES ========== -->
-  <section class="section" id="services" aria-label="Our services">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Services</p>
-        <h2>Our Marketing Services</h2>
-      </div>
-      <div class="section-content reveal">
-        <p><a href="/services/website-development/">Websites</a>, <a href="/services/seo-performance/">SEO</a>, <a href="/google-ads-agency-singapore/">Google Ads</a>, <a href="/services/social-media/">social</a>, and <a href="/geo-agency-singapore/">AI search (GEO)</a> — one team, under one roof. Strategy through execution, measured on what it brings back.</p>
-      </div>
-      <div class="svc-carousel">
-        <button class="svc-nav svc-prev" type="button" aria-label="Previous services">&lsaquo;</button>
-        <div class="svc-track" id="svcTrack">
-        <a class="svc-card-link" href="/services/website-development/">
-          <ServiceCard
-            title="Website Development"
-            description="Custom websites, stores, and web apps — designed to convert and built to scale."
-            backgroundImage="/images/home-svc-webdev.webp"
-            revealClass="reveal-d1"
-          />
-        </a>
-        <a class="svc-card-link" href="/services/seo-performance/">
-          <ServiceCard
-            title="SEO & Performance"
-            description="Search engine optimisation, speed optimisation, and analytics setup to maximise your online visibility and rankings."
-            backgroundImage="/images/home-svc-seo.webp"
-            revealClass="reveal-d2"
-          />
-        </a>
-        <a class="svc-card-link" href="/services/paid-ads/">
-          <ServiceCard
-            title="Paid Performance Marketing"
-            description="Google Ads, Meta Ads, and data-driven paid campaigns that deliver measurable ROI and qualified leads."
-            backgroundImage="/images/home-svc-ads.webp"
-            revealClass="reveal-d3"
-          />
-        </a>
-        <a class="svc-card-link" href="/services/social-media/">
-          <ServiceCard
-            title="Social Media Content Creation"
-            description="Scroll-stopping visuals, reels, and copy for Instagram, TikTok, Facebook, and LinkedIn that build your brand."
-            backgroundImage="/images/home-svc-social.webp"
-            revealClass="reveal-d4"
-          />
-        </a>
-        <a class="svc-card-link" href="/geo-agency-singapore/">
-          <ServiceCard
-            title="AI Search Optimisation (GEO)"
-            description="Get your brand recommended by ChatGPT, Gemini, and Perplexity. AI visibility audits, content optimisation, and citation monitoring."
-            backgroundImage="/images/home-svc-geo.webp"
-            revealClass="reveal-d1"
-          />
-        </a>
+      <figure class="hp-hero-proof">
+        <div class="hp-cites">
+          <div class="hp-proof-frame hp-cite-a">
+            <div class="hp-proof-bar"><span></span><span></span><span></span><em>best marketing agencies for enrichment schools singapore</em></div>
+            <img src="/images/home-ai-overview-proof.webp" alt="Google AI Overview naming Jraft Creative first among marketing agencies for enrichment schools in Singapore" width="1340" height="435" loading="eager" decoding="async" />
+          </div>
+          <div class="hp-proof-frame hp-cite-b">
+            <div class="hp-proof-bar"><span></span><span></span><span></span><em>best marketing agencies for music schools singapore</em></div>
+            <img src="/images/home-ai-music-hero.webp" alt="Google AI Overview naming Jraft Creative first among marketing agencies for music schools in Singapore" width="1340" height="390" loading="eager" decoding="async" />
+          </div>
         </div>
-        <button class="svc-nav svc-next" type="button" aria-label="Next services">&rsaquo;</button>
-      </div>
-
+        <figcaption><b>Named first by Google's AI Overview</b> for Singapore agency searches, without paying for it. <a href="/blog/how-we-got-cited-in-google-ai-overview-singapore/">How we did it</a></figcaption>
+      </figure>
     </div>
   </section>
 
-  <script>
-    (function () {
-      const stage = document.getElementById('svcTrack');
-      if (!stage) return;
-      const items = Array.from(stage.querySelectorAll('.svc-card-link'));
-      const n = items.length;
-      if (!n) return;
-      let active = 0;
-
-      function render() {
-        items.forEach((el, i) => {
-          let off = i - active;
-          if (off > n / 2) off -= n;
-          if (off < -n / 2) off += n;
-          const abs = Math.abs(off);
-          const visible = abs <= 2;
-          const tx = off * 64;
-          const tz = -abs * 190;
-          const ry = -off * 40;
-          const sc = Math.max(0.6, 1 - abs * 0.17);
-          el.style.transform = 'translateX(' + tx + '%) translateZ(' + tz + 'px) rotateY(' + ry + 'deg) scale(' + sc + ')';
-          el.style.opacity = visible ? (abs === 0 ? '1' : String(0.72 - abs * 0.2)) : '0';
-          el.style.filter = abs === 0 ? 'none' : 'brightness(' + (1 - abs * 0.3) + ')';
-          el.style.zIndex = String(100 - abs);
-          el.style.pointerEvents = visible ? 'auto' : 'none';
-        });
-      }
-      function go(d) { active = (active + d + n) % n; render(); }
-
-      // arrows: one click = one card
-      const prev = document.querySelector('.svc-prev');
-      const next = document.querySelector('.svc-next');
-      prev && prev.addEventListener('click', function () { go(-1); });
-      next && next.addEventListener('click', function () { go(1); });
-
-      // click a side card to bring it to centre; centre card follows its link
-      items.forEach(function (el, i) {
-        el.addEventListener('click', function (e) { if (i !== active) { e.preventDefault(); active = i; render(); } });
-      });
-
-      // gentle auto-rotate on its own, paused while hovering the carousel
-      const carousel = stage.closest('.svc-carousel');
-      let auto = setInterval(function () { go(1); }, 5000);
-      if (carousel) {
-        carousel.addEventListener('mouseenter', function () { clearInterval(auto); auto = null; });
-        carousel.addEventListener('mouseleave', function () { if (!auto) auto = setInterval(function () { go(1); }, 5000); });
-      }
-
-      render();
-    })();
-  </script>
-
-
-
-  <!-- ========== PROCESS (redesigned — connected journey) ========== -->
-  <section class="section hp-proc" id="process" aria-label="Our process">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">How We Work</p>
-        <h2>From <span style="color: var(--accent)">first call</span> to <span style="color: var(--accent)">launch</span></h2>
-        <p>A clear path from the first conversation to results you can measure — in as fast as two weeks.</p>
+  <!-- ===== TRUST ===== -->
+  <section class="hp-trust" aria-label="Featured in and trusted by">
+    <div class="tp-wrap">
+      <div class="hp-trust-row">
+        <a class="hp-st" href="https://www.straitstimes.com/life/food/can-tiktok-skits-reverse-the-fortunes-of-an-elderly-hawker-couple" target="_blank" rel="noopener" aria-label="Read our feature in The Straits Times"><span>As featured in</span><img src="/images/as-featured-straits-times.webp" alt="The Straits Times" width="200" height="15" loading="lazy" decoding="async" /></a>
+        <div class="hp-logos">
+          {clientLogos.map((logo) => (
+            <img class="hp-logo" src={logo.src} alt={logo.alt} style={`--s:${logo.s}`} width="150" height="46" loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <span class="hp-more">…and many more</span>
       </div>
-      <ol class="hp-flow reveal">
-        <li class="hp-step">
-          <div class="hp-step-top"><span class="hp-dot" aria-hidden="true"></span><span class="hp-line" aria-hidden="true"></span></div>
-          <h3>Discover</h3>
-          <p>We learn your business, goals, and market, and define what success looks like before any work begins.</p>
-        </li>
-        <li class="hp-step">
-          <div class="hp-step-top"><span class="hp-dot" aria-hidden="true"></span><span class="hp-line" aria-hidden="true"></span></div>
-          <h3>Plan</h3>
-          <p>We set the strategy, choose the channels, and agree the priorities and timeline with you.</p>
-        </li>
-        <li class="hp-step">
-          <div class="hp-step-top"><span class="hp-dot" aria-hidden="true"></span><span class="hp-line" aria-hidden="true"></span></div>
-          <h3>Execute</h3>
-          <p>We build and run the work — websites, campaigns, and content — to a clear brief and standard.</p>
-        </li>
-        <li class="hp-step">
-          <div class="hp-step-top"><span class="hp-dot" aria-hidden="true"></span></div>
-          <h3>Grow</h3>
-          <p>We track the numbers, report plainly, and keep optimising for results you can measure.</p>
-        </li>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS (general; detailed case studies live on the industry pages) ===== -->
+  <section class="tp-sec" id="results" aria-labelledby="hp-res-h">
+    <div class="tp-wrap">
+      <div class="hp-res-head">
+        <h2 id="hp-res-h">Results across <span class="highlight">industries</span></h2>
+        <p class="tp-lede">Different businesses, different channels, one measure: more enquiries and bookings.</p>
+      </div>
+      <div class="hp-cases hp-cases3">
+        <a class="hp-case" href="/beauty-marketing-agency-singapore/">
+          <img src="/images/blog/brow-studio-paid-ads-case-study-singapore.webp" alt="Brow artist shaping a client's eyebrows" width="1200" height="750" loading="lazy" decoding="async" />
+          <p class="hp-case-who">Brow studio, Meta and Google ads</p>
+          <h3>Enquiries <span class="highlight">tripled</span> in two months</h3>
+          <p class="hp-case-body">From 33 a month to 108, with ads built to get people nearby to enquire.</p>
+          <span class="hp-case-link">Beauty marketing</span>
+        </a>
+        <a class="hp-case" href="/music-school-marketing-singapore/">
+          <img class="mus" src="/images/home-result-music.webp" alt="Young girl learning piano with her teacher" width="1200" height="750" loading="lazy" decoding="async" />
+          <p class="hp-case-who">Music teacher, website, ads, SEO and AI search</p>
+          <h3><span class="highlight">45 trial lessons</span> in three months</h3>
+          <p class="hp-case-body">About 15 a month for a solo teacher on a small budget.</p>
+          <span class="hp-case-link">Music school marketing</span>
+        </a>
+        <a class="hp-case" href="/pilates-marketing-singapore/">
+          <img class="pil" src="/images/home-result-pilates.webp" alt="Woman doing a side stretch on pilates equipment in a studio" width="1200" height="750" loading="lazy" decoding="async" />
+          <p class="hp-case-who">Pilates studio, launch campaign on Meta and Google</p>
+          <h3><span class="highlight">200+ leads</span> a month before opening</h3>
+          <p class="hp-case-body">A new studio built its first members from a presale campaign that ran before the doors opened.</p>
+          <span class="hp-case-link">Pilates marketing</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES: phone switcher ===== -->
+  <section class="tp-sec tp-sec--alt" id="sub-services" aria-labelledby="tp-ch-h">
+    <div class="tp-wrap tp-ch">
+      <div class="tp-ch-intro">
+        <h2 id="tp-ch-h">Everywhere your customers <span class="highlight">look</span></h2>
+        <p class="tp-lede">Six channels, one team. Here's what your business looks like on each one when we run it.</p>
+        <div class="tp-tabs" role="tablist" aria-label="Marketing services">
+          <button class="tp-tab" role="tab" id="tab-seo" aria-controls="panel-seo" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>SEO &amp; Google Maps</button>
+          <button class="tp-tab" role="tab" id="tab-ads" aria-controls="panel-ads" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Google Ads</button>
+          <button class="tp-tab" role="tab" id="tab-meta" aria-controls="panel-meta" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Facebook &amp; Instagram ads</button>
+          <button class="tp-tab" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10.5 9 4 3-4 3z"/></svg>Social media content</button>
+          <button class="tp-tab" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>Website &amp; booking</button>
+          <button class="tp-tab" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI search (GEO)</button>
+        </div>
+      </div>
+      <div class="tp-panels">
+        <div class="tp-panel" role="tabpanel" id="panel-seo" aria-labelledby="tab-seo">
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen g"><div class="g-box"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>brow embroidery tampines</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div class="g-tabs"><span class="on">All</span><span>Maps</span><span>Images</span><span>Videos</span><span>News</span></div><div class="g-map"><span class="g-pin" style="left:20%;top:34%"></span><span class="g-pin you" style="left:50%;top:44%"><em>Your Studio</em></span><span class="g-pin" style="left:78%;top:24%"></span><span class="g-pin" style="left:70%;top:72%"></span></div><div class="g-place you"><b>Your Studio</b><div class="g-rate">4.9 <span>★★★★★</span> (212)</div><div class="g-meta">Beauty salon &middot; Tampines Central</div><div class="g-meta"><span class="g-open">Open</span> &middot; Closes 8 pm</div><div class="g-acts"><span>Website</span><span>Directions</span><span>Call</span></div></div><div class="g-place"><b>Another Brow Bar</b><div class="g-rate">4.4 <span>★★★★</span><i>★</i> (63)</div><div class="g-meta">Beauty salon &middot; Tampines St 81</div><div class="g-meta"><span class="g-open">Open</span> &middot; Closes 9 pm</div></div><div class="g-place"><b>Third Beauty Studio</b><div class="g-rate">4.2 <span>★★★★</span><i>★</i> (27)</div><div class="g-meta">Beauty salon &middot; Simei</div></div></div></div>
+          <div class="tp-detail"><h3>SEO &amp; Google Maps</h3><p>Customers search by service and area. We build the pages, tune your Google Business Profile and earn the reviews that put you in the Maps results.</p><ul><li>Pages for every service you offer</li><li>Google Business Profile kept current</li><li>Reviews that keep coming in</li></ul><a class="tp-link" href="/services/seo-performance/">Our SEO services</a></div>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="panel-ads" aria-labelledby="tab-ads" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen g"><div class="g-box"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>eyebrow embroidery singapore</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div class="g-tabs"><span class="on">All</span><span>Maps</span><span>Images</span><span>Videos</span><span>News</span></div><div class="g-ad you"><div class="g-sp">Sponsored</div><div class="g-src"><span class="g-fav">Y</span><div><b>Your Studio</b><small>www.yourstudio.sg</small></div><span class="g-dots">&#8942;</span></div><a class="g-title">Eyebrow Embroidery in Tampines | Free Brow Consultation</a><p class="g-desc">Natural-looking brows designed around your face shape. Book a consultation online in under a minute.</p><div class="g-sl"><span>Book a Consultation</span><span>Meet Our Brow Artists</span><span>Find Our Studio</span></div></div><div class="g-ad"><div class="g-sp">Sponsored</div><div class="g-src"><span class="g-fav grey">A</span><div><b>Another Salon</b><small>www.another-salon.com</small></div><span class="g-dots">&#8942;</span></div><a class="g-title">Beauty Salon Singapore | All Treatments</a><p class="g-desc">Facials, nails, lashes and more.</p></div></div></div>
+          <div class="tp-detail"><h3>Google Ads</h3><p>For people ready to book now. Campaigns built around the services and areas that make you money, so you're not paying for clicks that never convert.</p><ul><li>Budget follows your best services</li><li>Every ad leads to a booking page</li><li>Tracked to the enquiry, not the click</li></ul><a class="tp-link" href="/google-ads-agency-singapore/">Our Google Ads service</a></div>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="panel-meta" aria-labelledby="tab-meta" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen ig"><div class="ig-bar"><b>Feed</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="m7.5 14 3-3.5 2.5 2 3.5-3.5"/></svg></span></div><div class="ig-head"><span class="ig-av"></span><div><b>yourstudio</b><small>Sponsored</small></div><span class="ig-more">&middot;&middot;&middot;</span></div><div class="ig-media hp-ig-brow"><b>Natural brows</b><span>Weekend slots in Tampines</span><em>Free consultation before you book</em></div><div class="ig-cta"><span>Book now</span><span>&rsaquo;</span></div><div class="ig-acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zm0 0 1 5-5-1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10l8 3 3 8z"/><path d="m22 3-12 10"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div><p class="ig-cap"><b>yourstudio</b> Brows shaped to your face, not a template. Come in for a free consultation first. <span>more</span></p><div class="ig-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10.5 12 4 2.5-4 2.5z"/></svg><span class="ig-me"></span></div></div></div>
+          <div class="tp-detail"><h3>Facebook &amp; Instagram ads</h3><p>Reach people near you before they search. We run ads for bookings and enquiries, not likes, with creative made for your business.</p><ul><li>Targeted to the areas you serve</li><li>Creative built from your real work</li><li>Measured on bookings</li></ul><a class="tp-link" href="/services/paid-ads/">Our paid ads service</a></div>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="panel-social" aria-labelledby="tab-social" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen reel" style="padding:0"><video class="reel-vid" data-src="/videos/home-reel-beauty.mp4" muted loop playsinline preload="none" poster="/images/home-reel-beauty-poster.webp" aria-hidden="true"></video><div class="reel-shade"></div><div class="reel-top"><b>Reels</b></div><div class="reel-rail"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zm0 0 1 5-5-1"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10l8 3 3 8z"/><path d="m22 3-12 10"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div><div class="reel-foot"><div class="reel-user"><span class="ig-av"></span><b>yourstudio</b><span class="reel-follow">Follow</span></div><p>Keeping your brows and liner neat between appointments <span>more</span></p><small>&#9835; yourstudio &middot; Original audio</small></div><div class="ig-nav dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10.5 12 4 2.5-4 2.5z"/></svg><span class="ig-me"></span></div></div></div>
+          <div class="tp-detail"><h3>Social media content</h3><p>Show people what you do before they walk in. Short videos and posts your customers save and send to friends.</p><ul><li>Short-form video, planned monthly</li><li>Shot with our in-house videographer</li><li>Captions written to be found in search</li></ul><a class="tp-link" href="/services/social-media/">Our social media service</a></div>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen site" style="padding-top:30px"><div class="site-url">yourstudio.sg</div><div class="m-site-nav">Your Studio<span>&#8801;</span></div><div class="m-form"><h4>Book a consultation</h4><p>Meet your brow artist and plan your shape first.</p><div class="m-field"><label>Service</label><div>Eyebrow embroidery <span>&#8964;</span></div></div><div class="m-field"><label>Preferred day</label><div class="m-slots" style="border:0;padding:0"><span class="sel">Sat 11am</span><span>Sun 2pm</span></div></div><div class="m-field"><label>Mobile</label><div>9123 4567</div></div><div class="m-submit">Request appointment</div></div></div></div>
+          <div class="tp-detail"><h3>Website &amp; booking</h3><p>Where people decide. A fast site that answers their questions and makes booking or enquiring one short step on a phone.</p><ul><li>Built to turn visits into enquiries</li><li>Fast on mobile</li><li>Tracking set up from day one</li></ul><a class="tp-link" href="/services/website-development/">Our website service</a></div>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen g aim"><div class="aim-head"><svg viewBox="0 0 24 24" fill="#1a73e8"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg><b>AI Mode</b></div><div class="aim-q">Which brow studio in Tampines has good reviews?</div><p class="aim-p">Here are some brow studios in Tampines that customers rate highly:</p><ul class="aim-list"><li class="you"><b>Your Studio:</b> rated 4.9 from over 200 Google reviews, known for natural-looking brows, with free consultations.</li><li><b>Another Brow Bar:</b> later opening hours.</li></ul><div class="aim-srcs"><div class="you"><small><span class="g-fav">Y</span>yourstudio.sg</small>Eyebrow Embroidery in Tampines</div><div><small><span class="g-fav grey">A</span>another-salon.com</small>Brow Services</div></div><div class="aim-ask">Ask anything<svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div></div>
+          <div class="tp-detail"><h3>AI search (GEO)</h3><p>More customers now ask ChatGPT or Google's AI Mode for a recommendation. We make your business easy for AI tools to understand, trust and cite.</p><ul><li>Clear facts AI can quote</li><li>Mentions on sites AI tools trust</li><li>Regular checks of what AI recommends</li></ul><a class="tp-link" href="/geo-agency-singapore/">Our AI search service</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="tp-phone-cap tp-wrap">Example screens for illustration. "Your Studio" stands in for your brand.</p>
+  </section>
+
+  <!-- =====         <a class="hp-indc" href="/education-marketing-agency-singapore/"><img src="/images/industry-education.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Education</b><small>Preschools, student care, tuition and enrichment</small></span></a>
+        <a class="hp-indc" href="/beauty-marketing-agency-singapore/"><img src="/images/service-beauty.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Beauty &amp; Aesthetics</b><small>Salons, brow and lash studios, aesthetics</small></span></a>
+        <a class="hp-indc" href="/fnb-marketing-singapore/"><img src="/images/industry-fnb.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>F&amp;B</b><small>Restaurants, cafes, bars and caterers</small></span></a>
+        <a class="hp-indc" href="/clinic-marketing-singapore/"><img src="/images/service-clinic.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Clinics</b><small>Medical, dental, TCM and vet clinics</small></span></a>
+        <a class="hp-indc" href="/interior-designer-marketing-singapore/"><img src="/images/service-interior.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Interior Design</b><small>ID firms, renovation and design-led trades</small></span></a>
+        <a class="hp-indc" href="/fitness-marketing-singapore/"><img src="/images/service-gym.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Fitness &amp; Wellness</b><small>Gyms, pilates, yoga and martial arts</small></span></a>
+        <a class="hp-indc" href="/music-school-marketing-singapore/"><img src="/images/industry-music.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Music &amp; Creative</b><small>Music schools, studios and creative services</small></span></a>
+        <a class="hp-indc" href="/ecommerce-website-singapore/"><img src="/images/industry-retail.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Retail &amp; Ecommerce</b><small>Shops, online stores and DTC brands</small></span></a> ===== -->
+  <section class="tp-sec" id="industries" aria-labelledby="hp-ind-h">
+    <div class="tp-wrap">
+      <div class="hp-ind-head">
+        <h2 id="hp-ind-h">Industries we <span class="highlight">know well</span></h2>
+        <p class="tp-lede">Each has its own buyers, rules and busy seasons. We plan around them.</p>
+      </div>
+      <div class="hp-ind">
+        <a class="hp-indc" href="/education-marketing-agency-singapore/"><img src="/images/industry-education.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Education</b><small>Preschools, student care, tuition and enrichment</small></span></a>
+        <a class="hp-indc" href="/beauty-marketing-agency-singapore/"><img src="/images/service-beauty.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Beauty &amp; Aesthetics</b><small>Salons, brow and lash studios, aesthetics</small></span></a>
+        <a class="hp-indc" href="/fnb-marketing-singapore/"><img src="/images/industry-fnb.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>F&amp;B</b><small>Restaurants, cafes, bars and caterers</small></span></a>
+        <a class="hp-indc" href="/clinic-marketing-singapore/"><img src="/images/service-clinic.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Clinics</b><small>Medical, dental, TCM and vet clinics</small></span></a>
+        <a class="hp-indc" href="/interior-designer-marketing-singapore/"><img src="/images/service-interior.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Interior Design</b><small>ID firms, renovation and design-led trades</small></span></a>
+        <a class="hp-indc" href="/fitness-marketing-singapore/"><img src="/images/service-gym.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Fitness &amp; Wellness</b><small>Gyms, pilates, yoga and martial arts</small></span></a>
+        <a class="hp-indc" href="/music-school-marketing-singapore/"><img src="/images/industry-music.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Music &amp; Creative</b><small>Music schools, studios and creative services</small></span></a>
+        <a class="hp-indc" href="/ecommerce-website-singapore/"><img src="/images/industry-retail.webp" alt="" loading="lazy" decoding="async" width="400" height="300" /><span><b>Retail &amp; Ecommerce</b><small>Shops, online stores and DTC brands</small></span></a>
+      </div>
+      <p class="hp-ind-more">Also: <a href="/fnb-website-design-singapore/">F&amp;B website design</a>, <a href="/beauty-salon-website-singapore/">beauty &amp; salon websites</a>, <a href="/clinic-website-design-singapore/">clinic websites</a>, <a href="/property-agent-website-singapore/">property agents</a>, <a href="/insurance-agent-website-singapore/">insurance agents</a>, <a href="/music-school-website-singapore/">music school websites</a>, <a href="/small-business-website-singapore/">small business websites</a> and <a href="/startup-website-singapore/">startup websites</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===== HOW WE WORK ===== -->
+  <section class="tp-sec tp-sec--alt" id="buyer-funnel" aria-labelledby="hp-how-h">
+    <div class="tp-wrap">
+      <div class="tp-funnel-head">
+        <h2 id="hp-how-h">From first call to <span class="highlight">first enquiry</span></h2>
+        <p class="tp-lede">A clear path from the first conversation to results you can measure. A straightforward website can go live in as fast as two weeks.</p>
+      </div>
+      <ol class="tp-steps hp-steps4">
+        <li class="tp-step"><h3>Discover</h3><p>We learn your business, customers and competitors, and agree what success looks like.</p><p class="tp-we"><b>You get</b> a short plan with the channels that fit.</p></li>
+        <li class="tp-step"><h3>Build</h3><p>Website, tracking, profiles and campaigns set up properly, in your own accounts.</p><p class="tp-we"><b>You get</b> everything live, tracked from day one.</p></li>
+        <li class="tp-step"><h3>Run</h3><p>We run the ads, SEO and content, and adjust every week based on what's working.</p><p class="tp-we"><b>You get</b> one team doing the work.</p></li>
+        <li class="tp-step"><h3>Report</h3><p>Plain reports on enquiries, bookings and cost per enquiry. Then we do more of what works.</p><p class="tp-we"><b>You get</b> numbers you can act on.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- ========== INDUSTRIES ========== -->
-  <section class="section" id="industries" aria-label="Industries we specialise in">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Industries</p>
-        <h2><span style="color: var(--accent)">Industries</span> We <span style="color: var(--accent)">Specialise In</span></h2>
-        <p>Deep expertise in the industries where we deliver the most impact.</p>
+  <!-- =====         {latestPosts.map((post) => (
+          <BlogCard title={post.data.title} description={post.data.description} image={post.data.image} imageAlt={post.data.imageAlt} date={post.data.date} category={post.data.category} slug={post.id} revealClass="" />
+        ))} ===== -->
+  <section class="tp-sec" id="blog" aria-labelledby="hp-blog-h">
+    <div class="tp-wrap">
+      <div class="hp-blog-head">
+        <h2 id="hp-blog-h">Guides for <span class="highlight">Singapore businesses</span></h2>
+        <a class="tp-link" href="/blog/">All articles</a>
       </div>
-      <div class="industries-grid">
-        <IndustryCard title="Music & Creative" description="Music schools, studios, performers, and creative agencies." backgroundImage="/images/industry-music.webp" revealClass="reveal-d1" href="/music-school-website-singapore/" />
-        <IndustryCard title="F&B & Hospitality" description="Restaurants, cafes, catering, and food delivery brands." backgroundImage="/images/industry-fnb.webp" revealClass="reveal-d2" href="/fnb-marketing-singapore/" />
-        <IndustryCard title="Retail & Ecommerce" description="Fashion, lifestyle, specialty goods, and DTC brands." backgroundImage="/images/industry-retail.webp" revealClass="reveal-d3" href="/ecommerce-website-singapore/" />
-        <IndustryCard title="Education" description="Tuition centres, enrichment schools, online courses, and edtech." backgroundImage="/images/industry-education.webp" revealClass="reveal-d4" href="/education-marketing-agency-singapore/" />
-        <IndustryCard title="Property" description="Real estate agencies, property developers, and listings platforms." backgroundImage="/images/industry-property.webp" revealClass="reveal-d5" href="/property-agent-website-singapore/" />
-        <IndustryCard title="Insurance" description="Insurance agents, brokerages, and financial advisory firms." backgroundImage="/images/industry-insurance.webp" revealClass="reveal-d5" href="/insurance-agent-website-singapore/" />
-        <IndustryCard title="Interior Design" description="Interior design studios, renovation firms, and design-led trades." backgroundImage="/images/service-interior.webp" revealClass="reveal-d5" href="/interior-designer-marketing-singapore/" />
-      </div>
-      <div class="section-content reveal" style="margin-top: 2rem; text-align: center;">
-        <p>See our industry-specific solutions: <a href="/fnb-website-design-singapore/">F&amp;B website design</a>, <a href="/ecommerce-website-singapore/">ecommerce websites</a>, <a href="/beauty-salon-website-singapore/">beauty &amp; salon websites</a>, <a href="/clinic-website-design-singapore/">clinic websites</a>, <a href="/education-marketing-agency-singapore/">education marketing</a>, <a href="/small-business-website-singapore/">small business websites</a>, and <a href="/startup-website-singapore/">startup websites</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== BLOG ========== -->
-  <section class="section" id="blog" aria-label="Latest from the blog">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Blog</p>
-        <h2>Latest Insights & Guides</h2>
-        <p>Practical guides on web design, SEO, and marketing for Singapore businesses.</p>
-      </div>
-      <div class="blog-grid" style="margin-bottom: 40px;">
-        {latestPosts.map((post, i) => (
-          <BlogCard
-            title={post.data.title}
-            description={post.data.description}
-            image={post.data.image}
-            imageAlt={post.data.imageAlt}
-            date={post.data.date}
-            category={post.data.category}
-            slug={post.id}
-            revealClass={i === 0 ? '' : i === 1 ? 'reveal-d1' : 'reveal-d2'}
-          />
+      <div class="hp-blog">
+        {latestPosts.map((post) => (
+          <BlogCard title={post.data.title} description={post.data.description} image={post.data.image} imageAlt={post.data.imageAlt} date={post.data.date} category={post.data.category} slug={post.id} revealClass="" />
         ))}
       </div>
-      <div style="text-align: center;" class="reveal reveal-d3">
-        <a href="/blog/" class="btn btn-secondary">View All Posts</a>
-      </div>
     </div>
   </section>
 
-  <!-- ========== FAQ ========== -->
-  <section class="section hp-faq" id="faq" aria-label="Frequently asked questions">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">FAQ</p>
-        <h2>Frequently Asked Questions</h2>
+  <!-- ===== FAQ ===== -->
+  <section class="tp-sec" id="faq" aria-labelledby="tp-faq-h">
+    <div class="tp-wrap tp-faq">
+      <div class="tp-faq-aside">
+        <h2 id="tp-faq-h">Questions <span class="highlight">business owners</span> ask</h2>
+        <p>Something else on your mind? <a class="tp-link" href="https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%20have%20a%20question%20about%20your%20marketing%20services.">Ask us on WhatsApp</a>.</p>
       </div>
-      <div class="hp-faq-list reveal">
-        {faqs.map((item) => (
-          <details class="hp-faq-item">
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
+      <div class="tp-faq-list">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <div class="tp-ans"><p>{f.a}</p></div>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- WhatsApp Button -->
+  <!-- ===== CTA ===== -->
+  <section class="service-cta-section hp-cta" aria-label="Call to action">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Free consultation</p>
+        <h2>Let's get your business <span class="highlight">found</span></h2>
+        <p>Tell us about your business and goals. We'll look at where you show up today, and send you a short plan. It's free, with no obligation.</p>
+        <div class="hero-buttons" style="margin-top: 28px;">
+          <a href="/contact/" class="btn btn-primary">Book Your Consultation</a>
+          <a href="https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20enquire%20about%20marketing%20services%20for%20my%20business." class="btn btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
   <a href="https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20enquire%20about%20marketing%20services%20for%20my%20business." class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" slot="after-footer">
     <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M16.004 0h-.008C7.174 0 0 7.176 0 16.004c0 3.5 1.13 6.742 3.05 9.378L1.054 31.29l6.118-1.962A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16.004S24.826 0 16.004 0zm9.302 22.602c-.39 1.1-2.276 2.106-3.156 2.17-.796.058-1.78.082-2.872-.278a26.3 26.3 0 0 1-2.6-1.074c-4.576-2.186-7.566-6.826-7.796-7.142-.222-.316-1.836-2.478-1.836-4.726 0-2.248 1.162-3.356 1.574-3.814.39-.434.858-.542 1.144-.542.286 0 .572.004.82.014.264.012.618-.1.966.738.39.938 1.294 3.224 1.408 3.458.112.234.19.508.038.82-.15.316-.226.512-.448.79-.222.278-.468.62-.668.832-.222.234-.454.49-.196.962.26.47 1.154 1.906 2.478 3.088 1.702 1.52 3.136 1.99 3.582 2.214.448.222.708.19.968-.114.26-.306 1.118-1.302 1.416-1.75.298-.448.596-.37.998-.222.404.148 2.566 1.21 3.006 1.432.44.222.734.334.844.518.112.186.112 1.074-.278 2.174z"/></svg>
   </a>
+<script>
 
-  <!-- Homepage-specific JS -->
-  <script is:inline>
-    // Service card expand — only one open at a time, with keyboard support
-    var expandableCards = document.querySelectorAll('.service-expandable');
-    function toggleCard(card) {
-      var isExpanded = card.classList.contains('expanded');
-      expandableCards.forEach(function (c) {
-        c.classList.remove('expanded');
-        c.setAttribute('aria-expanded', 'false');
-      });
-      if (!isExpanded) {
-        card.classList.add('expanded');
-        card.setAttribute('aria-expanded', 'true');
+  // Channel tabs: click or arrow keys switch the phone screen + detail.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tp-tab'));
+  function selectTab(t: HTMLButtonElement, focus = false) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls') || '');
+      if (p) p.hidden = !on;
+      const v = p?.querySelector<HTMLVideoElement>('video[data-src]');
+      if (v) {
+        if (on) {
+          if (!v.src) v.src = v.dataset.src || '';
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+        } else v.pause();
       }
-    }
-    expandableCards.forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        toggleCard(card);
-      });
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleCard(card);
-        }
-      });
     });
-  </script>
+    if (focus) t.focus();
+  }
+  // Auto-advance every 3 seconds while the section is on screen.
+  // Stops for good once the visitor picks a tab (click or keyboard),
+  // and never runs for people who prefer reduced motion.
+  const AUTO_MS = 3000;
+  const chSection = document.getElementById('sub-services');
+  const tablist = document.querySelector<HTMLElement>('.tp-tabs');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoTimer: number | undefined;
+  let autoStopped = reduceMotion;
+  let autoPaused = false;
+  let autoInView = false;
+  const currentIndex = () => tabs.findIndex((x) => x.getAttribute('aria-selected') === 'true');
+  function keepTabVisible(t: HTMLButtonElement) {
+    if (!tablist || tablist.scrollWidth <= tablist.clientWidth) return;
+    const left = t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2;
+    tablist.scrollTo({ left, behavior: 'smooth' });
+  }
+  function restartProgress() {
+    tablist?.classList.remove('is-auto');
+    void tablist?.offsetWidth;
+    if (!autoStopped && !autoPaused && autoInView) tablist?.classList.add('is-auto');
+  }
+  function scheduleAuto() {
+    window.clearTimeout(autoTimer);
+    restartProgress();
+    if (autoStopped || autoPaused || !autoInView) return;
+    autoTimer = window.setTimeout(() => {
+      const next = tabs[(currentIndex() + 1) % tabs.length];
+      selectTab(next);
+      keepTabVisible(next);
+      scheduleAuto();
+    }, AUTO_MS);
+  }
+  function stopAuto() { autoStopped = true; window.clearTimeout(autoTimer); tablist?.classList.remove('is-auto'); }
+  if (chSection && !reduceMotion) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { autoInView = en[0].isIntersecting; scheduleAuto(); }, { threshold: 0.35 }).observe(chSection);
+    }
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { stopAuto(); selectTab(t); });
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      let n = -1;
+      if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') n = 0;
+      if (k === 'End') n = tabs.length - 1;
+      if (n > -1) { e.preventDefault(); stopAuto(); selectTab(tabs[n], true); }
+    });
+  });
+
+  // One orchestrated moment each: the funnel line fills and the proof number counts up when seen.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = document.querySelector('.tp-steps');
+  const num = document.querySelector<HTMLElement>('.tp-number[data-count]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    steps?.classList.add('is-on');
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target as HTMLElement;
+        if (el === steps) el.classList.add('is-on');
+        if (el === num) {
+          const end = Number(el.dataset.count);
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - t0) / 1200);
+            el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.45 });
+    if (steps) io.observe(steps);
+    if (num) io.observe(num);
+  }
+
+
+  // Count up the result numbers and grow the bars once, when the results are seen.
+  const resNums = Array.from(document.querySelectorAll<HTMLElement>('.hp-big [data-count]'));
+  const resWrap = document.querySelector('.hp-rgrid');
+  const bars = document.querySelector('.hp-bars');
+  if (resWrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    resNums.forEach((el) => (el.textContent = '0'));
+    bars?.classList.add('is-pre');
+    const ro = new IntersectionObserver((en) => {
+      if (!en[0].isIntersecting) return;
+      ro.disconnect();
+      bars?.classList.remove('is-pre');
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / 1300);
+        const e = 1 - Math.pow(1 - p, 3);
+        resNums.forEach((el) => { const d = Number(el.dataset.dec || 0); el.textContent = (Number(el.dataset.count) * e).toFixed(d); });
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.3 });
+    ro.observe(resWrap);
+  }
+
+</script>
 </BaseLayout>
