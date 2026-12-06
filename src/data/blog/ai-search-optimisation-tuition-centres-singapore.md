@@ -209,4 +209,4 @@ This isn't about gaming a system. It's about presenting your centre's genuine st
 
 The same approach works across sectors — here it is applied to [home services and renovation firms](/blog/ai-search-optimisation-home-services-renovation-singapore/).
 
-If you'd like help making your tuition centre visible in AI search, explore our [Tuition Centre AI Search Optimisation](/tuition-centre-ai-search-optimisation-singapore/) service. We also offer broader [tuition centre marketing](/tuition-centre-marketing-singapore/) and can work with you on a complete AI visibility strategy through our [GEO agency](/geo-agency-singapore/) services. [Reach out](/contact/) to discuss what would work best for your centre.
+If you'd like help making your tuition centre visible in AI search, explore our [Tuition Centre AI Search Optimisation](/tuition-centre-marketing-singapore/) service. We also offer broader [tuition centre marketing](/tuition-centre-marketing-singapore/) and can work with you on a complete AI visibility strategy through our [GEO agency](/geo-agency-singapore/) services. [Reach out](/contact/) to discuss what would work best for your centre.

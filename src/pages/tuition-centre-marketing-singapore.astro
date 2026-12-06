@@ -28,12 +28,21 @@ const schemaData = [
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "How much should a tuition centre spend on marketing in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Pricing depends on your goals, your market, and the scope of work — there's no one-size package. Book a quick consultation and we'll scope exactly what you need and give you a transparent quote." } },
-      { "@type": "Question", "name": "How long before marketing generates enrolments for my tuition centre?", "acceptedAnswer": { "@type": "Answer", "text": "Paid channels like Google Ads can generate parent enquiries within the first week. SEO typically takes 3–6 months to build sustainable organic traffic. Social media builds brand awareness over 2–3 months. Most clients see a meaningful increase in trial lesson bookings within the first 60 days of a full-service campaign." } },
-      { "@type": "Question", "name": "What marketing channels work best for tuition centres in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Google Search (both organic and ads) is the highest-intent channel — parents actively searching for tuition are ready to enrol. Facebook and Instagram work well for awareness and retargeting. WhatsApp is increasingly important for parent communication. A well-designed website ties everything together as your conversion hub." } },
-      { "@type": "Question", "name": "Do you handle all marketing or just specific services?", "acceptedAnswer": { "@type": "Answer", "text": "We are a full-service agency — website design, SEO, Google Ads, Facebook Ads, social media content, and email marketing all handled by one team. You can start with specific services and expand over time, or go all-in with an integrated strategy from day one. Every channel is managed in-house with no outsourcing." } },
-      { "@type": "Question", "name": "Can you help during peak enrolment seasons like year-end and January?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We plan seasonal campaigns around Singapore's key enrolment periods — year-end registration, January intake, mid-year transfers, and exam result release dates. This includes ramping up ad budgets, launching targeted landing pages, scheduling open house promotions, and running lead nurturing sequences timed to parent decision cycles." } }
+      {"@type": "Question", "name": "How do I promote my tuition centre in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Whether you run a tuition or tutorial centre, start where parents look: Google search and Maps for the subject, level and estate you teach, a website that lets them book a trial in one step, and Facebook and Instagram to stay in front of families while they decide. Back it with proof parents can check, like real reviews, tutor profiles and results shown in context."}},
+      {"@type": "Question", "name": "What is a good marketing strategy for a tuition centre?", "acceptedAnswer": {"@type": "Answer", "text": "Fill the classes you actually have seats in. Pick the subjects, levels and timeslots that need students, then point every channel at them: search for parents already looking, social content for parents still deciding, and one clear next step, usually a trial lesson. Review enquiries every week and move effort to what's working."}},
+      {"@type": "Question", "name": "Are there advertising rules for tuition centres in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. As of December 2026 there's no tuition-specific code, but every ad in Singapore falls under the Singapore Code of Advertising Practice: legal, decent, honest and truthful. MOE has said tuition ads should not capitalise on parents' anxieties. Our guide to tuition centre advertising rules covers what that means in practice."}},
+      {"@type": "Question", "name": "What should a tuition centre advertisement include?", "acceptedAnswer": {"@type": "Answer", "text": "The class, level and location; who teaches it; proof parents can check, such as Google reviews or exam results with their context; and one easy next step, usually a trial lesson. Leave out fear-based lines: MOE has said tuition ads should not capitalise on parents' anxieties, and every ad must be honest and truthful under the Singapore Code of Advertising Practice."}},
+      {"@type": "Question", "name": "How long before marketing brings in enrolments?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the channel. Paid search and social ads can bring enquiries within weeks of going live. SEO usually takes several months to build. Most centres run both: ads for enquiries now, SEO for steadier, lower-cost enquiries later."}},
+      {"@type": "Question", "name": "How much does tuition centre marketing cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many channels you need, how many branches and subjects you're filling, and your ad budget, which is paid to Google or Meta directly. Book a consultation and we'll scope it around your enrolment goals and give you a clear quote."}},
+      {"@type": "Question", "name": "Do you handle all marketing or just specific services?", "acceptedAnswer": {"@type": "Answer", "text": "Either. We handle websites, SEO, Google Ads, Facebook and Instagram ads, social media content and AI search optimisation in-house. You can start with one channel and add more, or run everything together."}}
     ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Tuition Centre Marketing Singapore",
+    "url": "https://jraftcreative.com/tuition-centre-marketing-singapore/",
+    "dateModified": "2026-12-05"
   },
   {
     "@context": "https://schema.org",
@@ -47,335 +56,1026 @@ const schemaData = [
 ---
 
 <style is:global>
-  /* Hide the global background grid pattern on this page only */
   .animated-bg__grid { display: none; }
 
-  /* More-prominent related-service pills — match challenge-card-v2 green treatment */
-  #related-services .related-service-link {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.35);
-    color: var(--text);
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  /* Hero: controlled line breaks */
+  .service-hero h1 { max-width: 15ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .service-hero p { text-wrap: balance; }
+
+  /* Closing CTA: panel in the page's own style, not the old centred template */
+  .service-cta-section { padding: 40px 0 96px !important; background: transparent !important; }
+  .service-cta-section .container { max-width: 1160px; padding: 0 32px; }
+  .service-cta-section .section-header {
+    text-align: left; max-width: none; margin: 0;
+    padding: 52px 56px; border-radius: 24px;
+    background: linear-gradient(120deg, rgba(73,184,137,0.16), rgba(73,184,137,0.04) 60%), #101017;
+    border: 1px solid rgba(73,184,137,0.28);
   }
-  #related-services .related-service-link:hover {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.22) 0%, rgba(73, 184, 137, 0.1) 100%), rgba(20, 28, 32, 0.7);
-    border-color: rgba(73, 184, 137, 0.6);
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -8px rgba(73, 184, 137, 0.3);
+  .service-cta-section .section-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; }
+  .service-cta-section .section-header h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 14px; }
+  .service-cta-section .section-header > p { max-width: 60ch; margin: 0; color: var(--text-secondary); }
+  .service-cta-section .hero-buttons { justify-content: flex-start; }
+  @media (max-width: 700px) {
+    .service-cta-section .container { padding: 0 16px; }
+    .service-cta-section .section-header { padding: 32px 22px; }
   }
 
-  /* Separate the CTA section from related-services with bg-alt */
-  .service-cta-section {
-    background: var(--bg-alt) !important;
+  /* ===== Tuition redesign draft: page-scoped tokens ===== */
+  .tp {
+    --tp-surface: #101017;
+    --tp-surface-2: #15151e;
+    --tp-line: rgba(255, 255, 255, 0.09);
+    --tp-muted: #a4a4b4;
+    --tp-seat: #e3b04f;
+    --tp-max: 1160px;
+  }
+  .tp-sec { padding: 88px 0; position: relative; isolation: isolate; overflow: hidden; }
+  /* Depth: soft brand glows, placed differently per section so no two screens look the same */
+  .tp-sec::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(640px 420px at var(--gx1, 88%) var(--gy1, 18%), rgba(73,184,137,0.13), transparent 70%),
+      radial-gradient(560px 420px at var(--gx2, 6%) var(--gy2, 92%), rgba(98,84,220,0.10), transparent 70%); }
+  #who { --gx1: 12%; --gy1: 20%; --gx2: 92%; --gy2: 85%; }
+  #sub-services { --gx1: 50%; --gy1: 60%; --gx2: 95%; --gy2: 10%; }
+  #advertising { --gx1: 80%; --gy1: 45%; --gx2: 5%; --gy2: 10%; }
+  #where-to-advertise { --gx1: 20%; --gy1: 0%; --gx2: 90%; --gy2: 100%; }
+  #when-to-advertise { --gx1: 75%; --gy1: 55%; --gx2: 10%; --gy2: 20%; }
+  #why-us { --gx1: 90%; --gy1: 50%; --gx2: 10%; --gy2: 50%; }
+  #new-centre { --gx1: 15%; --gy1: 70%; --gx2: 90%; --gy2: 15%; }
+  #buyer-funnel { --gx1: 50%; --gy1: 100%; --gx2: 90%; --gy2: 0%; }
+  #faq { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  .tp-sec--alt { background: rgba(13, 13, 20, 0.72); border-top: 1px solid var(--tp-line); border-bottom: 1px solid var(--tp-line); }
+  .tp-wrap { max-width: var(--tp-max); margin: 0 auto; padding: 0 32px; }
+  .tp h2 {
+    font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .tp h3 { font-weight: 700; letter-spacing: -0.015em; }
+  .tp h2 .highlight, .service-cta-section h2 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, #7adeb5 50%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent);
+  }
+  .tp-lede { color: var(--text-secondary); font-size: 1.06rem; line-height: 1.65; max-width: 56ch; margin: 0; text-wrap: pretty; }
+  .tp-lede strong { color: var(--text); }
+  .tp a.tp-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .tp a.tp-link:hover { color: var(--accent-hover); }
+  .tp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ===== 1. Challenge: words left, live timetable right ===== */
+  .tp-challenge { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center; }
+  .tp-points { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .tp-points li { padding-left: 0; }
+  .tp-points b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+  .tp-points span { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.55; }
+
+  .tp-roster { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 26px 26px 22px; }
+  .tp-roster-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .tp-roster-head h3 { font-size: 1.02rem; margin: 0; }
+  .tp-roster-head span { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--tp-line); }
+  .tp-class-name { font-weight: 600; font-size: 0.95rem; }
+  .tp-class-time { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class-count { grid-row: span 2; align-self: center; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--tp-muted); text-align: right; }
+  .tp-class-count b { display: block; font-size: 0.78rem; font-weight: 600; }
+  .tp-class.is-full .tp-class-count b { color: var(--accent); }
+  .tp-class.is-open .tp-class-count b { color: var(--tp-seat); }
+  .tp-seats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .tp-seats i { height: 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); }
+  .tp-class.is-full .tp-seats i { background: var(--accent); }
+  .tp-class.is-open .tp-seats i.on { background: rgba(255, 255, 255, 0.55); }
+  .tp-class.is-open .tp-seats i:not(.on) { background: transparent; border: 1px dashed rgba(227, 176, 79, 0.65); }
+  .tp-roster-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--tp-line); font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+
+  /* ===== 2. Channels: tabs + phone + detail ===== */
+  .tp-ch { display: grid; grid-template-columns: minmax(0, 1fr) 286px minmax(0, 0.95fr); gap: 52px; align-items: center; }
+  .tp-ch-intro { min-width: 0; }
+  .tp-ch > *, .tp-panel > * { min-width: 0; }
+  .tp-ch-intro .tp-lede { font-size: 1rem; }
+  .tp-tabs { display: grid; gap: 6px; margin-top: 26px; }
+  .tp-tab {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    text-align: left; font: inherit; color: var(--tp-muted); font-size: 0.98rem; font-weight: 600;
+    background: transparent; border: 1px solid transparent; border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .tp-tab svg { flex: none; width: 20px; height: 20px; stroke: currentColor; }
+  .tp-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+  .tp-tab[aria-selected="true"] { color: var(--text); background: var(--accent-dim); border-color: var(--border-accent); }
+  .tp-tab[aria-selected="true"] svg { stroke: var(--accent); }
+  .tp-tab { position: relative; overflow: hidden; }
+  .tp-tabs.is-auto .tp-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: tpProgress 3s linear forwards; }
+  @keyframes tpProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .tp-panels { display: contents; }
+  .tp-panel { display: contents; }
+  .tp-panel[hidden] { display: none; }
+  .tp-panel .tp-phone { grid-column: 2; grid-row: 1; }
+  .tp-panel .tp-detail { grid-column: 3; grid-row: 1; }
+
+  .tp-phone {
+    width: 286px; height: 540px; margin: 0 auto; padding: 9px;
+    border-radius: 42px; background: #1a1a22; border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 50px 90px -40px rgba(73, 184, 137, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  .tp-screen {
+    height: 100%; border-radius: 34px; overflow: hidden; position: relative;
+    background: #fff; color: #202124; font-size: 12px; line-height: 1.4;
+    padding: 34px 14px 14px; animation: tpIn .35s ease;
+  }
+  .tp-screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 78px; height: 20px; margin-left: -39px; border-radius: 12px; background: #1a1a22; }
+  @keyframes tpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .tp-phone-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+
+  .tp-detail h3 { font-size: 1.45rem; margin: 0 0 12px; }
+  .tp-detail p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 18px; }
+  .tp-detail ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+  .tp-detail li { position: relative; padding-left: 26px; color: var(--text); font-size: 0.96rem; }
+  .tp-detail li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+
+  /* mock UI pieces (inside the white phone screen) */
+  .m-search { display: flex; align-items: center; gap: 8px; border: 1px solid #dfe1e5; border-radius: 22px; padding: 9px 12px; font-size: 12px; color: #202124; box-shadow: 0 1px 4px rgba(32,33,36,.12); }
+  .m-search svg { width: 14px; height: 14px; stroke: #5f6368; flex: none; }
+  .m-chips { display: flex; gap: 6px; margin: 10px 0; }
+  .m-chips span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #3c4043; }
+  .m-map { height: 128px; border-radius: 12px; position: relative; overflow: hidden; background: #e8f0e9;
+    background-image: linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(35deg, transparent 46%, #f6d98d 46%, #f6d98d 54%, transparent 54%);
+    background-size: 46px 46px, 46px 46px, 100% 100%; }
+  .m-pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ea4335; }
+  .m-pin.you { background: #1e8e3e; width: 22px; height: 22px; box-shadow: 0 0 0 5px rgba(30,142,62,.2); }
+  .m-place { padding: 10px 0; border-bottom: 1px solid #ececec; }
+  .m-place b { font-size: 13px; color: #1a0dab; font-weight: 600; }
+  .m-place small { display: block; color: #4d5156; font-size: 11px; }
+  .m-place .m-stars { color: #e37400; }
+  .m-place.you { background: #e6f4ea; margin: 0 -14px; padding: 10px 14px; border-left: 3px solid #1e8e3e; }
+  .m-tag { display: inline-block; font-size: 10px; font-weight: 700; color: #202124; margin-bottom: 2px; }
+  .m-ad { padding: 10px 0 12px; border-bottom: 1px solid #ececec; }
+  .m-ad.you { background: #e6f4ea; margin: 0 -14px; padding: 12px 14px; border-left: 3px solid #1e8e3e; }
+  .m-url { font-size: 11px; color: #202124; display: flex; align-items: center; gap: 6px; }
+  .m-fav { width: 18px; height: 18px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .m-title { display: block; font-size: 15px; color: #1a0dab; margin: 4px 0 3px; line-height: 1.25; }
+  .m-desc { color: #4d5156; font-size: 11.5px; }
+  .m-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .m-links span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #1a0dab; }
+  .m-faded { opacity: .45; }
+  .m-post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .m-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #1e8e3e, #49b889); }
+  .m-post-head b { font-size: 12px; display: block; }
+  .m-post-head small { color: #65676b; font-size: 10.5px; }
+  .m-creative { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-creative b { font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; }
+  .m-creative span { font-size: 11px; opacity: .9; margin-top: 6px; }
+  .m-cta-bar { display: flex; justify-content: space-between; align-items: center; background: #f0f2f5; border-radius: 6px; padding: 9px 10px; margin-top: 8px; }
+  .m-cta-bar small { color: #65676b; font-size: 10.5px; }
+  .m-btn { background: #1e8e3e; color: #fff; font-weight: 700; font-size: 11px; border-radius: 6px; padding: 6px 10px; }
+  .m-reel { position: absolute; inset: 0; background: linear-gradient(180deg, #2b2b33 0%, #121217 100%); color: #fff; padding: 46px 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-board { position: absolute; top: 56px; left: 16px; right: 16px; height: 210px; border-radius: 10px; background: #1f4a3a; border: 6px solid #6b4f2e; padding: 14px; font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: #e9f5ef; font-size: 13px; line-height: 1.6; }
+  .m-reel-cap { font-size: 15px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .m-reel small { opacity: .85; font-size: 11px; }
+  .m-reel-side { position: absolute; right: 12px; bottom: 96px; display: grid; gap: 14px; justify-items: center; font-size: 9.5px; }
+  .m-reel-side i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+  .m-site-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+  .m-site-nav span { font-weight: 500; font-size: 18px; color: #5f6368; }
+  .m-form h4 { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em; color: #202124; }
+  .m-form p { color: #5f6368; font-size: 11px; margin: 0 0 12px; }
+  .m-field { margin-bottom: 10px; }
+  .m-field label { display: block; font-size: 10.5px; font-weight: 600; color: #3c4043; margin-bottom: 4px; }
+  .m-field div { border: 1px solid #dadce0; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #202124; display: flex; justify-content: space-between; }
+  .m-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .m-slots span { border: 1px solid #dadce0; border-radius: 8px; padding: 6px 9px; font-size: 11px; }
+  .m-slots span.sel { border-color: #1e8e3e; background: #e6f4ea; color: #0d652d; font-weight: 600; }
+  .m-submit { margin-top: 12px; background: #1e8e3e; color: #fff; text-align: center; font-weight: 700; border-radius: 10px; padding: 11px; font-size: 13px; }
+  .m-bubble { background: #f1f3f4; border-radius: 16px 16px 4px 16px; padding: 10px 12px; margin: 4px 0 14px 34px; font-size: 12px; }
+  .m-ai { display: flex; gap: 8px; }
+  .m-ai-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#4285f4, #34a853, #fbbc05, #ea4335, #4285f4); }
+  .m-ai-body { font-size: 12px; color: #202124; }
+  .m-ai-body p { margin: 0 0 8px; }
+  .m-ai-body .you { background: #e6f4ea; border-left: 3px solid #1e8e3e; padding: 8px 9px; border-radius: 4px; margin: 0 0 8px; }
+  .m-src { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dadce0; border-radius: 12px; padding: 2px 8px; font-size: 10.5px; color: #3c4043; }
+
+  /* mock UI v2: closer to the real Google, Instagram and AI Mode screens */
+  .tp-screen.g { font-family: Roboto, Arial, system-ui, sans-serif; padding: 34px 12px 12px; }
+  .g-box { display: flex; align-items: center; gap: 8px; border-radius: 24px; padding: 9px 12px; background: #f1f3f4; font-size: 12.5px; color: #202124; }
+  .g-box span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .g-box svg { width: 15px; height: 15px; flex: none; }
+  .g-tabs { display: flex; gap: 14px; margin: 10px 2px 8px; font-size: 11.5px; color: #5f6368; border-bottom: 1px solid #ececec; }
+  .g-tabs span { padding-bottom: 6px; }
+  .g-tabs span.on { color: #202124; font-weight: 600; border-bottom: 2px solid #202124; }
+  .g-map { position: relative; height: 112px; margin: 0 -12px 2px; background: #e9efe6;
+    background-image: linear-gradient(90deg, #fff 3px, transparent 3px), linear-gradient(#fff 3px, transparent 3px), linear-gradient(28deg, transparent 47%, #fde293 47%, #fde293 53%, transparent 53%), radial-gradient(circle at 82% 78%, #c8e6c9 0 18%, transparent 19%);
+    background-size: 52px 40px, 52px 40px, 100% 100%, 100% 100%; }
+  .g-pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ea4335; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .g-pin.you { background: #1e8e3e; width: 16px; height: 16px; }
+  .g-pin em { position: absolute; left: 20px; top: -3px; white-space: nowrap; font-style: normal; font-size: 10px; font-weight: 700; color: #1e8e3e; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+  .g-place { padding: 10px 2px; border-bottom: 1px solid #ececec; }
+  .g-place b { display: block; font-size: 14px; color: #202124; font-weight: 500; }
+  .g-place.you { background: #e6f4ea; margin: 0 -12px; padding: 10px 14px; }
+  .g-rate { font-size: 11.5px; color: #4d5156; } .g-rate span, .g-rate i { color: #fbbc04; font-style: normal; } .g-rate i { color: #dadce0; }
+  .g-meta { font-size: 11.5px; color: #4d5156; }
+  .g-open { color: #188038; }
+  .g-acts { display: flex; gap: 6px; margin-top: 8px; }
+  .g-acts span { border: 1px solid #dadce0; border-radius: 16px; padding: 4px 10px; font-size: 11px; color: #1a73e8; background: #fff; }
+  .g-ad { padding: 10px 2px 12px; border-bottom: 8px solid #f1f3f4; margin: 0 -12px; padding-left: 14px; padding-right: 14px; }
+  .g-ad.you { background: #e6f4ea; }
+  .g-ad:not(.you) { opacity: .5; }
+  .g-sp { font-size: 11px; font-weight: 700; color: #202124; margin-bottom: 6px; }
+  .g-src { display: flex; align-items: center; gap: 8px; }
+  .g-src b { display: block; font-size: 12px; color: #202124; font-weight: 500; }
+  .g-src small { display: block; font-size: 10.5px; color: #4d5156; }
+  .g-dots { margin-left: auto; color: #5f6368; }
+  .g-fav { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+  .g-fav.grey { background: #9aa0a6; }
+  .g-title { display: block; font-size: 15px; line-height: 1.3; color: #1a0dab; margin: 6px 0 4px; }
+  .g-desc { font-size: 11.5px; color: #4d5156; margin: 0; line-height: 1.45; }
+  .g-sl { margin-top: 6px; }
+  .g-sl span { display: block; padding: 7px 0; border-top: 1px solid #dfe1e5; font-size: 12px; color: #1a0dab; }
+  .g-sl span::after { content: "\203A"; float: right; color: #5f6368; }
+
+  .tp-screen.ig { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; padding: 34px 0 10px; }
+  .ig-head { display: flex; align-items: center; gap: 8px; padding: 0 10px 8px; }
+  .ig-av { width: 28px; height: 28px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #1e8e3e, #49b889); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #d62976; }
+  .ig-head b { display: block; font-size: 12px; } .ig-head small { font-size: 10.5px; color: #262626; }
+  .ig-more { margin-left: auto; font-weight: 700; letter-spacing: 1px; }
+  .ig-media { aspect-ratio: 1; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ig-media b { font-size: 21px; line-height: 1.1; letter-spacing: -0.02em; }
+  .ig-media span { font-size: 12px; margin-top: 6px; }
+  .ig-media em { font-style: normal; font-size: 11px; opacity: .85; margin-top: 2px; }
+  .ig-cta { display: flex; justify-content: space-between; align-items: center; background: #0095f6; color: #fff; font-weight: 600; font-size: 12.5px; padding: 9px 12px; }
+  .ig-cta span:last-child { font-size: 18px; line-height: 1; }
+  .ig-acts { display: flex; gap: 14px; padding: 10px 12px 6px; color: #262626; }
+  .ig-acts svg { width: 21px; height: 21px; }
+  .ig-save { margin-left: auto; }
+  .ig-cap { margin: 0; padding: 0 12px; font-size: 12px; line-height: 1.4; color: #262626; }
+  .ig-cap span, .reel-foot p span { color: #8e8e8e; }
+
+  .tp-screen.reel { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .reel-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)); }
+  .reel-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)), url('/images/service-tuition.webp') center/cover; }
+  .reel-top { position: absolute; top: 36px; left: 14px; font-size: 16px; }
+  .reel-text { position: absolute; top: 88px; left: 22px; right: 22px; text-align: center; background: #fff; color: #111; font-weight: 800; font-size: 15px; line-height: 1.25; padding: 10px 12px; border-radius: 8px; }
+  .reel-rail { position: absolute; right: 10px; bottom: 120px; display: grid; gap: 18px; }
+  .reel-rail svg { width: 24px; height: 24px; }
+  .reel-foot { position: absolute; left: 12px; right: 52px; bottom: 16px; }
+  .reel-user { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .reel-user .ig-av { width: 26px; height: 26px; box-shadow: none; }
+  .reel-follow { border: 1px solid rgba(255,255,255,.8); border-radius: 7px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .reel-foot p { margin: 8px 0 6px; font-size: 12px; line-height: 1.35; }
+  .reel-foot small { font-size: 11px; opacity: .9; }
+
+  .site-url { margin: 0 -2px 12px; background: #f1f3f4; border-radius: 10px; padding: 6px 10px; text-align: center; font-size: 11px; color: #3c4043; }
+
+  .aim-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #202124; margin-bottom: 12px; }
+  .aim-head svg { width: 16px; height: 16px; }
+  .aim-q { margin-left: 30px; background: #e8f0fe; border-radius: 18px 18px 4px 18px; padding: 9px 12px; font-size: 12px; color: #202124; }
+  .aim-p { font-size: 12.5px; line-height: 1.5; color: #202124; margin: 12px 0 6px; }
+  .aim-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; color: #202124; }
+  .aim-list li { margin-bottom: 6px; }
+  .aim-list li.you { list-style: none; background: #e6f4ea; margin-left: -16px; padding: 6px 8px 6px 24px; border-radius: 8px; }
+  .aim-list li:not(.you) { opacity: .5; }
+  .aim-srcs { display: flex; gap: 8px; margin: 10px 0; }
+  .aim-srcs div { flex: 1; border: 1px solid #dadce0; border-radius: 12px; padding: 8px; font-size: 11px; line-height: 1.3; color: #202124; }
+  .aim-srcs div.you { border-color: #1e8e3e; background: #f3faf5; }
+  .aim-srcs div:not(.you) { opacity: .55; }
+  .aim-srcs small { display: flex; align-items: center; gap: 5px; color: #4d5156; margin-bottom: 4px; font-size: 10px; }
+  .aim-srcs .g-fav { width: 16px; height: 16px; font-size: 8px; }
+  .aim-ask { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #dadce0; border-radius: 24px; padding: 9px 14px; font-size: 12px; color: #5f6368; }
+  .aim-ask svg { width: 15px; height: 15px; }
+
+  .ig-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 10px; font-size: 15px; }
+  .ig-bar span { display: flex; gap: 14px; } .ig-bar svg { width: 21px; height: 21px; }
+  .ig-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; align-items: center; padding: 9px 8px 14px; background: #fff; border-top: 1px solid #efefef; color: #262626; }
+  .ig-nav svg { width: 20px; height: 20px; }
+  .ig-nav.dark { background: #000; border-top-color: #222; color: #fff; }
+  .ig-me { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #f58529, #dd2a7b); }
+  .tp-screen.ig { padding-bottom: 50px; }
+  .ig-media { aspect-ratio: auto; height: 210px; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889) !important; }
+  .reel-rail { bottom: 160px !important; }
+  .reel-foot { bottom: 56px !important; }
+  /* ===== 2b. Advertising section ===== */
+  .tp-ads { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+  .tp-anatomy { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+  #advertising.tp-sec { padding: 64px 0; }
+  .tp-anatomy li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .tp-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.8rem; }
+  .tp-anatomy b { display: block; font-size: 1rem; margin-bottom: 2px; }
+  .tp-anatomy div > span { color: var(--tp-muted); font-size: 0.94rem; line-height: 1.55; }
+  .tp-ads-note { margin: 18px auto 0; max-width: 380px; padding: 14px 16px; border-radius: 12px; background: rgba(227,176,79,0.08); border: 1px solid rgba(227,176,79,0.28); color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; }
+  .tp-admock { position: relative; width: 100%; max-width: 380px; margin: 0 auto; background: #fff; color: #1c1e21; border-radius: 16px; padding: 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 40px 80px -40px rgba(73,184,137,.4); }
+  .tp-admock .m-post-head b { font-size: 13px; }
+  .tp-admock p { margin: 0 0 10px; }
+  .tp-admock .m-creative { aspect-ratio: 16 / 9; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); }
+  .tp-mk { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.75rem; box-shadow: 0 0 0 4px rgba(73,184,137,.25); }
+  .tp-ads-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+  .tp-where { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; }
+  #where-to-advertise.tp-sec { padding: 56px 0; }
+  .tp-where h3 { font-size: 1rem; margin: 0 0 6px; }
+  .tp-where p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.55; margin: 0; }
+  .tp-where-h { grid-column: 1 / -1; font-size: clamp(1.4rem, 2vw, 1.75rem) !important; margin: 0 0 -4px !important; }
+  @media (max-width: 900px) {
+    .tp-ads { grid-template-columns: 1fr; gap: 40px; }
+    .tp-where { grid-template-columns: 1fr 1fr; gap: 22px; }
+  }
+  @media (max-width: 560px) { .tp-where { grid-template-columns: 1fr; } }
+
+  /* ===== Who we work with ===== */
+  #who.tp-sec { padding: 56px 0; }
+  .tp-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin-top: 24px; }
+  .tp-who div { padding-top: 14px; border-top: 1px solid var(--tp-line); }
+  .tp-who h3 { font-size: 1rem; margin: 0 0 4px; }
+  .tp-who p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.5; margin: 0; }
+
+  /* ===== When to advertise (chart) ===== */
+  .tp-when { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  .tp-chart { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 22px 22px 16px; }
+  .tp-chart-title { font-size: 0.95rem; font-weight: 700; margin: 0 0 2px; }
+  .tp-chart-sub { font-size: 0.8rem; color: var(--tp-muted); margin: 0 0 34px; }
+  .tp-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 220px; align-items: end; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .tp-bars::before, .tp-bars::after { content: ""; position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,.07); }
+  .tp-bars::before { bottom: 50%; } .tp-bars::after { bottom: 100%; }
+  .tp-bar { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+  .tp-bar i { display: block; width: 62%; min-height: 3px; border-radius: 4px 4px 0 0; background: var(--accent); opacity: .55; transition: opacity .15s ease; }
+  .tp-bar.peak i { opacity: 1; }
+  .tp-bar:hover i, .tp-bar:focus-visible i { opacity: 1; }
+  .tp-bar .tp-tip { position: absolute; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #1d1d27; border: 1px solid var(--tp-line); color: var(--text); font-size: 0.75rem; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+  .tp-bar:hover .tp-tip, .tp-bar:focus-visible .tp-tip { opacity: 1; }
+  .tp-bar .tp-lbl { position: absolute; bottom: calc(var(--h) + 6px); font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .tp-bar:hover .tp-lbl, .tp-bar:focus-visible .tp-lbl { opacity: 0; }
+  .tp-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 6px; }
+  .tp-months span { text-align: center; font-size: 0.72rem; color: var(--tp-muted); }
+  .tp-events { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 10px; }
+  .tp-events span { font-size: 0.7rem; line-height: 1.25; color: var(--text-secondary); padding-left: 5px; }
+  .tp-events span:not(:empty) { border-left: 2px solid var(--tp-seat); }
+  .tp-chart-note { font-size: 0.74rem; color: var(--tp-muted); margin: 14px 0 0; }
+  .tp-when-points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .tp-when-points li { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.55; }
+  .tp-when-points b { color: var(--text); }
+  .tp-sr-table { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ===== New centre checklist ===== */
+  .tp-newc { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  #new-centre.tp-sec { padding: 56px 0; }
+  .tp-steps-list { list-style: none; margin: 0; padding: 0; counter-reset: nc; display: grid; gap: 0; }
+  .tp-steps-list li { counter-increment: nc; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--tp-line); }
+  .tp-steps-list li:last-child { border-bottom: 1px solid var(--tp-line); }
+  .tp-steps-list li::before { content: counter(nc); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+  .tp-steps-list b { display: block; font-size: 0.98rem; margin-bottom: 1px; }
+  .tp-steps-list span { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.45; }
+  .tp-steps-list a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== Byline ===== */
+
+  @media (max-width: 900px) {
+    .tp-who { grid-template-columns: 1fr 1fr; }
+    .tp-when, .tp-newc { grid-template-columns: 1fr; gap: 32px; }
+    .tp-events span { font-size: 0.62rem; }
+  }
+  @media (max-width: 560px) {
+    .tp-who { grid-template-columns: 1fr; }
+    .tp-chart { padding: 18px 12px 14px; }
+    .tp-months span { font-size: 0.62rem; }
+    .tp-events { grid-template-columns: repeat(4, 1fr); }
+    .tp-events span:empty { display: none; }
   }
 
-  /* Enrolment Funnel — 5-stage horizontal flow with green accents */
-  .renovation-funnel {
-    list-style: none;
-    padding: 0;
-    margin: 56px 0 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 48px;
-    counter-reset: funnel;
+  /* ===== 3. Proof ===== */
+  .tp-proof { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .tp-browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--tp-line); background: var(--tp-surface); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+  .tp-browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--tp-line); }
+  .tp-browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .tp-browser-bar span { margin-left: 10px; font-size: 0.75rem; color: var(--tp-muted); }
+  .tp-browser img { display: block; width: 100%; height: auto; }
+  .tp-number { font-size: clamp(4.5rem, 9vw, 7rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tp-number-label { font-size: 1.2rem; font-weight: 700; margin: 10px 0 12px; }
+  .tp-proof p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 14px; }
+  .tp-clients { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--tp-line); }
+  .tp-clients p { font-size: 0.86rem; color: var(--tp-muted); margin: 0 0 14px; }
+  .tp-clients div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .tp-clients img { height: 44px; width: auto; max-width: 120px; object-fit: contain; }
+  .tp-reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; }
+  #why-us.tp-sec { padding: 64px 0; }
+  .tp-reasons h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .tp-reasons p { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
+  /* ===== 4. Funnel as a progress line ===== */
+  .tp-funnel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 52px; }
+  .tp-funnel-head .tp-lede { max-width: 42ch; }
+  .tp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; position: relative; counter-reset: st; }
+  .tp-steps::before, .tp-steps::after { content: ""; position: absolute; top: 17px; left: 18px; right: calc((100% - 112px) / 5 - 18px); height: 2px; background: var(--tp-line); }
+  .tp-steps::after { background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.4,0,.2,1); }
+  .tp-steps.is-on::after { transform: scaleX(1); }
+  .tp-step { position: relative; z-index: 1; counter-increment: st; }
+  .tp-step::before {
+    content: counter(st); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--tp-line); color: var(--tp-muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 18px;
+    transition: border-color .3s ease, color .3s ease, background .3s ease;
   }
-  .funnel-stage {
-    position: relative;
-    text-align: center;
-    padding: 28px 20px;
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.28);
-    border-radius: 12px;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  .tp-steps.is-on .tp-step::before { border-color: var(--accent); color: var(--accent); }
+  .tp-steps.is-on .tp-step:nth-child(1)::before { transition-delay: 0s; }
+  .tp-steps.is-on .tp-step:nth-child(2)::before { transition-delay: .35s; }
+  .tp-steps.is-on .tp-step:nth-child(3)::before { transition-delay: .7s; }
+  .tp-steps.is-on .tp-step:nth-child(4)::before { transition-delay: 1.05s; }
+  .tp-steps.is-on .tp-step:nth-child(5)::before { transition-delay: 1.4s; background: var(--accent); color: #06140e; }
+  .tp-step h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  .tp-step p { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.5; margin: 0 0 12px; }
+  .tp-step .tp-we { font-size: 0.88rem; color: var(--text); line-height: 1.5; padding-top: 10px; border-top: 1px dashed var(--tp-line); margin: 0; }
+  .tp-step .tp-we b { color: var(--accent); font-weight: 600; }
+
+  /* ===== 5. FAQ: heading left, answers right ===== */
+  .tp-faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .tp-faq-aside { position: sticky; top: 110px; }
+  .tp-faq-aside p { color: var(--tp-muted); margin: 0; line-height: 1.6; }
+  .tp-faq-list details { border-bottom: 1px solid var(--tp-line); }
+  .tp-faq-list details:first-child { border-top: 1px solid var(--tp-line); }
+  .tp-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; font-weight: 600; font-size: 1.02rem; }
+  .tp-faq-list summary::-webkit-details-marker { display: none; }
+  .tp-faq-list summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+  .tp-faq-list details[open] summary::after { transform: rotate(45deg); }
+  .tp-faq-list .tp-ans { padding: 0 4px 20px; color: var(--text-secondary); line-height: 1.7; max-width: 64ch; }
+  .tp-faq-list .tp-ans a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== 6. Related ===== */
+  .tp-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding: 40px 0; border-top: 1px solid var(--tp-line); }
+  .tp-related h2 { flex-basis: 100%; font-size: 1rem; letter-spacing: 0; margin: 0 0 4px; color: var(--tp-muted); font-weight: 600; }
+  .tp-related a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-accent); padding-bottom: 2px; }
+  .tp-related a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== One section = one screen (desktop) ===== */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .tp > .tp-sec { min-height: calc(100svh - 73px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px !important; padding-bottom: 40px !important; box-sizing: border-box; }
+    .tp > .tp-sec > .tp-wrap { width: 100%; }
+    .tp > #who.tp-sec, .tp > #where-to-advertise.tp-sec, .tp > #why-us.tp-sec { min-height: 0; padding-top: 56px !important; padding-bottom: 56px !important; }
+    .tp > .tp-sec > .tp-phone-cap { width: 100%; }
   }
-  .funnel-stage:hover {
-    transform: translateY(-4px);
-    border-color: rgba(73, 184, 137, 0.55);
-    box-shadow: 0 16px 40px -16px rgba(73, 184, 137, 0.3);
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .tp-phone { width: 244px; height: 456px; border-radius: 38px; }
+    .tp-ads-note { margin-top: 12px; padding: 10px 14px; font-size: 0.86rem; }
+    .tp-ads-cap { margin-top: 8px; }
+    .tp-screen { border-radius: 30px; }
+    .tp-ch { grid-template-columns: minmax(0, 1fr) 250px minmax(0, 0.95fr); }
+    .tp-tab { padding: 9px 12px; }
+    .tp-tabs { margin-top: 18px; }
+    .tp-admock .m-creative { aspect-ratio: 2 / 1; }
+    .tp-anatomy { gap: 8px; margin-top: 16px; }
   }
-  .funnel-stage h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 0 0 8px 0;
-    letter-spacing: -0.01em;
-  }
-  .funnel-stage p {
-    font-size: 0.82rem;
-    color: var(--text);
-    line-height: 1.5;
-    margin: 0;
-  }
-  .funnel-stage:not(:last-child)::after {
-    content: '→';
-    position: absolute;
-    right: -34px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent);
-    font-size: 1.6rem;
-    font-weight: 500;
-    z-index: 2;
-    line-height: 1;
-    opacity: 0.7;
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .tp-ch { grid-template-columns: 286px 1fr; gap: 40px; }
+    .tp-ch-intro { grid-column: 1 / -1; }
+    .tp-tabs { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .tp-tab { width: auto; white-space: nowrap; border-color: var(--tp-line); }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 2; grid-row: 2; }
+    .tp-challenge, .tp-proof { gap: 48px; }
   }
   @media (max-width: 900px) {
-    .renovation-funnel {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-    .funnel-stage:nth-child(2n)::after,
-    .funnel-stage:last-child::after {
-      display: none;
-    }
-    .funnel-stage:nth-child(2n-1)::after {
-      right: -22px;
-    }
+    .tp-sec { padding: 64px 0; }
+    .tp-challenge, .tp-proof, .tp-faq { grid-template-columns: 1fr; }
+    .tp-faq-aside { position: static; }
+    .tp-reasons { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+    .tp-funnel-head { display: block; margin-bottom: 36px; }
+    .tp-steps { grid-template-columns: 1fr; gap: 22px; padding-left: 52px; }
+    .tp-steps::before, .tp-steps::after { top: 18px; bottom: 18px; left: 17px; right: auto; width: 2px; height: auto; }
+    .tp-steps::after { transform: scaleY(0); transform-origin: top; }
+    .tp-steps.is-on::after { transform: scaleY(1); }
+    .tp-step::before { position: absolute; left: -52px; top: -6px; margin: 0; }
   }
-  @media (max-width: 600px) {
-    .renovation-funnel {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .funnel-stage::after {
-      display: none;
-    }
+  @media (max-width: 700px) {
+    .tp-wrap { padding: 0 16px; }
+    .tp-ch { grid-template-columns: 1fr; }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 1; grid-row: 3; }
+    .tp-phone { width: 260px; height: 520px; }
+    .tp-number { font-size: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-screen { animation: none; }
+    .tp-steps::after, .tp-step::before { transition: none !important; }
   }
 </style>
 
 <ServiceLayout
   title="Tuition Centre Marketing Singapore — Jraft Creative"
-  description="Full-service digital marketing for tuition centres in Singapore — website, SEO, Google Ads, social media, and content marketing."
+  description="Tuition centre marketing and advertising in Singapore: website, SEO, Google Ads, Facebook and Instagram ads, social media and AI search from one team."
   canonical="https://jraftcreative.com/tuition-centre-marketing-singapore/"
   ogTitle="Tuition Centre Marketing Singapore — Jraft Creative"
   ogDescription="Full-service marketing for tuition centres in Singapore. Website, SEO, Google Ads, social media — one agency, one strategy, more enrolments."
   ogImage="https://jraftcreative.com/images/og-webdev.jpg"
-  keywords="tuition centre marketing singapore, tuition marketing agency, tuition centre advertising singapore, tuition centre digital marketing, tuition centre promotion singapore, Jraft Creative"
+  keywords="tuition centre marketing singapore, tuition marketing agency, tuition centre advertisement, tuition centre advertising singapore, tuition centre ads, tuition centre digital marketing, tuition centre promotion singapore, Jraft Creative"
   schemaData={schemaData}
   heroLabel="Tuition Centre Marketing Singapore"
   heroTitle='Full-Service Marketing for <span class="highlight">Tuition Centres in Singapore</span>'
-  heroSubtitle="Website, SEO, Google Ads, social media, and content — managed by one agency with one goal: filling your classrooms. Stop piecing together freelancers and start running a unified enrolment strategy."
+  heroSubtitle="Website, SEO, Google Ads, social media and AI search from one team, with one goal: filling the classes where you have seats."
   heroImage="/images/service-tuition.webp"
   heroImageAlt="Singapore tuition classroom — tuition centre marketing agency"
   heroButtons={[
-    { text: "Get a Free Marketing Audit", href: "/contact/", class: "btn btn-primary" },
+    { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
     { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%20need%20marketing%20for%20my%20tuition%20centre%20in%20Singapore.", class: "btn btn-secondary" }
   ]}
   whatsappText="Hi Jraft Creative, I need marketing for my tuition centre in Singapore."
-  ctaLabel="Ready to Fill Your Classrooms?"
-  ctaTitle="Get Your Free Tuition Centre Marketing Audit"
-  ctaDescription="Book a free consultation and we'll review your current marketing, identify gaps, and recommend a strategy tailored to your centre's enrolment goals. No obligations."
+  ctaLabel="Free consultation for tuition centres"
+  ctaTitle='See how your centre <span class="highlight">shows up</span> when parents search'
+  ctaDescription="In the consultation we'll check where you appear for your subjects, levels and estate, review how easy it is to book a trial on your site, and send you a short plan. It's free, with no obligation."
   ctaButtons={[
-    { text: "Book a Free Consultation", href: "/contact/", class: "btn btn-primary" },
+    { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
     { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%20need%20marketing%20for%20my%20tuition%20centre%20in%20Singapore.", class: "btn btn-secondary" }
   ]}
-  hideDefaultCta={false}
 >
 
-  <!-- ========== THE CHALLENGE ========== -->
-  <section class="section" id="challenge" aria-label="Why tuition centres need full-service marketing in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Challenge</p>
-        <h2>Word-of-Mouth Alone <span class="highlight">Won't Fill</span> Your <span class="highlight">Classrooms</span></h2>
+<div class="tp">
+
+  <!-- ===== THE CHALLENGE ===== -->
+  <section class="tp-sec" id="challenge" aria-labelledby="tp-challenge-h">
+    <div class="tp-wrap tp-challenge">
+      <div>
+        <h2 id="tp-challenge-h">Word of mouth fills some classes. <span class="highlight">Rarely the right ones.</span></h2>
+        <p class="tp-lede">Referrals are great, but you can't choose which class they land in. Parents who don't know you yet find, check and shortlist the centres that show up for their exact subject, level and estate.</p>
+        <ul class="tp-points">
+          <li><b>Parents search by subject, level and estate</b><span>If you don't show up for "P6 maths tuition Tampines", you're not on the shortlist.</span></li>
+          <li><b>They check before they call</b><span>Google reviews, your Instagram and other parents come first. The trial booking comes after.</span></li>
+          <li><b>Enquiries land in the wrong classes</b><span>Without steering, marketing fills the classes that were already full.</span></li>
+        </ul>
       </div>
-      <div class="section-content reveal">
-        <p>Singapore has over 800 registered tuition centres, plus thousands of freelance tutors, all chasing the same parent shortlist. The centres filling their classrooms aren't always the strongest teachers — they're the ones parents actually find, trust, and shortlist first.</p>
-      </div>
-      <div class="service-details-grid challenge-grid-v2" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>A Saturated PSLE &amp; O-Level Market</h3>
-            <p>From PSLE maths to O-Level chemistry and A-Level econs, every subject and level is crowded with brand chains and independent centres. If you're not visible for the exact subject, level, and neighbourhood parents are searching, you're invisible at the moment they choose.</p>
-          </div>
+      <figure class="tp-roster" aria-label="Example timetable showing full and half-empty classes">
+        <div class="tp-roster-head"><h3>Term 1 timetable</h3><span>Example centre</span></div>
+        <div class="tp-class is-full">
+          <span class="tp-class-name">P5 English</span><span class="tp-class-count">12 of 12<b>Full</b></span>
+          <span class="tp-class-time">Saturday, 9am</span>
+          <span class="tp-seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Parents Validate Before They Enquire</h3>
-            <p>Parents don't enrol on a flyer. They cross-check Google reviews, scan your Instagram and Facebook, look for exam-result proof, and ask other parents — all before booking a trial. Centres without those trust signals lose the booking even when their teaching is stronger.</p>
-          </div>
+        <div class="tp-class is-full">
+          <span class="tp-class-name">P6 Maths</span><span class="tp-class-count">12 of 12<b>Full</b></span>
+          <span class="tp-class-time">Saturday, 11am</span>
+          <span class="tp-seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>The "Tuition Near Me" Search Wins</h3>
-            <p>A parent searching "PSLE maths tuition Tampines" or "tuition near me" won't reach you through word-of-mouth — they enrol with whoever ranks on page one and owns the Maps pack. Referrals stay valuable, but they don't scale predictably the way local search does.</p>
-          </div>
+        <div class="tp-class is-open">
+          <span class="tp-class-name">Sec 3 Pure Chemistry</span><span class="tp-class-count">5 of 12<b>7 seats open</b></span>
+          <span class="tp-class-time">Tuesday, 7pm</span>
+          <span class="tp-seats" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
+        <div class="tp-class is-open">
+          <span class="tp-class-name">Sec 4 A-Math</span><span class="tp-class-count">4 of 12<b>8 seats open</b></span>
+          <span class="tp-class-time">Thursday, 7pm</span>
+          <span class="tp-seats" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <figcaption class="tp-roster-note">We point your ads, pages and posts at the classes with open seats, and pull back from the ones that are full.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== WHO WE WORK WITH ===== -->
+  <section class="tp-sec tp-sec--alt" id="who" aria-labelledby="tp-who-h">
+    <div class="tp-wrap">
+      <h2 id="tp-who-h"><span class="highlight">Tuition centres</span> we market</h2>
+      <div class="tp-who">
+        <div><h3>Primary and PSLE</h3><p>Maths, English, Science and Chinese for P1 to P6, with the PSLE year as the big decision.</p></div>
+        <div><h3>Secondary and O-Level</h3><p>A-Math, E-Math and the pure sciences, where parents shop by subject and grade.</p></div>
+        <div><h3>JC and A-Level</h3><p>H1 and H2 subjects, where students often choose for themselves.</p></div>
+        <div><h3>Single-subject specialists</h3><p>Centres known for one subject, like chemistry or writing, that need to own that search.</p></div>
+        <div><h3>Multi-branch centres</h3><p>A page and a Maps listing for every branch, with ads kept to each branch's estates.</p></div>
+        <div><h3>Tutors opening a centre</h3><p>Moving from home tuition to your own space, and filling it from the first term.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ========== WHAT WE DELIVER ========== -->
-  <section class="section" id="sub-services" style="background: var(--bg-alt);" aria-label="Marketing services for tuition centres in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">What We Deliver</p>
-        <h2>Six <span class="highlight">Marketing Channels</span> Every Tuition Centre <span class="highlight">Needs</span></h2>
+  <!-- ===== CHANNELS ===== -->
+  <section class="tp-sec tp-sec--alt" id="sub-services" aria-labelledby="tp-ch-h">
+    <div class="tp-wrap tp-ch">
+      <div class="tp-ch-intro">
+        <h2 id="tp-ch-h">Where parents <span class="highlight">find you</span></h2>
+        <p class="tp-lede"><strong>How do you market a tuition centre in Singapore?</strong> Show up where parents look for the subject, level and estate you teach, give them proof they can check, and make a trial lesson easy to book.</p>
+        <div class="tp-tabs" role="tablist" aria-label="Marketing channels">
+          <button class="tp-tab" role="tab" id="tab-seo" aria-controls="panel-seo" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>SEO &amp; Google Maps</button>
+          <button class="tp-tab" role="tab" id="tab-ads" aria-controls="panel-ads" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Google Ads</button>
+          <button class="tp-tab" role="tab" id="tab-meta" aria-controls="panel-meta" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Facebook &amp; Instagram ads</button>
+          <button class="tp-tab" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10.5 9 4 3-4 3z"/></svg>Social media content</button>
+          <button class="tp-tab" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>Website &amp; trial booking</button>
+          <button class="tp-tab" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI search (GEO)</button>
+        </div>
       </div>
-      <div class="section-content reveal">
-        <p>We build marketing strategies specifically for tuition centres — combining catchment-area SEO, AI search optimisation (GEO), high-intent paid search, parent-focused social content, brand positioning, and enrolment-focused web design.</p>
-      </div>
-      <div class="service-details-grid deliver-grid">
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-local-seo.webp');">
-          <div class="service-detail-card__content">
-            <h3><a href="/tuition-centre-seo-singapore/">SEO for Tuition Centres</a></h3>
-            <p>Rank for parent searches like "PSLE maths tuition Tampines" and "O-Level chemistry tuition near me." Subject-, level-, and neighbourhood-specific landing pages plus Google Business Profile optimisation to win the local Maps pack.</p>
+
+      <div class="tp-panels">
+        <!-- SEO -->
+        <div class="tp-panel" role="tabpanel" id="panel-seo" aria-labelledby="tab-seo">
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen g">
+              <div class="g-box"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>p6 maths tuition tampines</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+              <div class="g-tabs"><span class="on">All</span><span class="">Maps</span><span class="">Images</span><span class="">Videos</span><span class="">News</span></div>
+              <div class="g-map"><span class="g-pin" style="left:20%;top:34%"></span><span class="g-pin you" style="left:50%;top:44%"><em>Your Centre</em></span><span class="g-pin" style="left:78%;top:24%"></span><span class="g-pin" style="left:70%;top:72%"></span></div>
+              <div class="g-place you">
+                <b>Your Centre</b>
+                <div class="g-rate">4.9 <span>★★★★★</span> (126)</div>
+                <div class="g-meta">Tuition centre &middot; Tampines Central</div>
+                <div class="g-meta"><span class="g-open">Open</span> &middot; Closes 9 pm</div>
+                <div class="g-acts"><span>Website</span><span>Directions</span><span>Call</span></div>
+              </div>
+              <div class="g-place">
+                <b>Another Learning Hub</b>
+                <div class="g-rate">4.3 <span>★★★★</span><i>★</i> (41)</div>
+                <div class="g-meta">Tuition centre &middot; Tampines St 81</div>
+                <div class="g-meta"><span class="g-open">Open</span> &middot; Closes 8 pm</div>
+              </div>
+              <div class="g-place">
+                <b>Third Tuition Centre</b>
+                <div class="g-rate">4.1 <span>★★★★</span><i>★</i> (18)</div>
+                <div class="g-meta">Tuition centre &middot; Tampines Ave 5</div>
+              </div>
+            </div></div>
+          <div class="tp-detail">
+            <h3>SEO &amp; Google Maps</h3>
+            <p>Parents type the subject, level and estate. We build a page for each subject and level you teach, and tune your Google Business Profile so you show up in the Maps results near each branch.</p>
+            <ul><li>A page for every subject and level</li><li>Google Business Profile set up and kept current</li><li>Parent guides that keep bringing in searches</li></ul>
           </div>
         </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-ai.webp');">
-          <div class="service-detail-card__content">
-            <h3><a href="/tuition-centre-ai-search-optimisation-singapore/">GEO (AI Search Optimisation)</a></h3>
-            <p>Get cited when parents ask ChatGPT, Gemini, Perplexity, or Google AI Mode for "best PSLE maths tuition near Bishan" or "good A-Level econs tutor Singapore." The same citation playbook we've used for our own agency.</p>
+        <!-- Ads -->
+        <div class="tp-panel" role="tabpanel" id="panel-ads" aria-labelledby="tab-ads" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen g">
+              <div class="g-box"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>sec 4 a math tuition near me</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+              <div class="g-tabs"><span class="on">All</span><span class="">Maps</span><span class="">Images</span><span class="">Videos</span><span class="">News</span></div>
+              <div class="g-ad you">
+                <div class="g-sp">Sponsored</div>
+                <div class="g-src"><span class="g-fav">Y</span><div><b>Your Centre</b><small>www.yourcentre.sg</small></div><span class="g-dots">&#8942;</span></div>
+                <a class="g-title">Sec 4 A-Math Tuition in Tampines | Small Classes of 12</a>
+                <p class="g-desc">Thursday evening class with an experienced tutor. Book a trial lesson online in under a minute.</p>
+                <div class="g-sl"><span>Book a Trial Lesson</span><span>Secondary Timetable</span><span>Meet Our Tutors</span></div>
+              </div>
+              <div class="g-ad">
+                <div class="g-sp">Sponsored</div>
+                <div class="g-src"><span class="g-fav grey">A</span><div><b>Another Centre</b><small>www.another-centre.com</small></div><span class="g-dots">&#8942;</span></div>
+                <a class="g-title">Tuition Centre Singapore | All Subjects, All Levels</a>
+                <p class="g-desc">Primary to JC. Enrol now for 2027.</p>
+              </div>
+            </div></div>
+          <div class="tp-detail">
+            <h3>Google Ads</h3>
+            <p>For parents ready to book now. Campaigns are split by subject and level and kept to the area each branch serves, so you're not paying for clicks from across the island.</p>
+            <ul><li>Budget follows the classes with open seats</li><li>Scaled up for January intake and results weeks</li><li>Every ad leads to a trial booking page</li></ul>
           </div>
         </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-google-ads.webp');">
-          <div class="service-detail-card__content">
-            <h3><a href="/tuition-centre-google-ads-singapore/">Google Ads for Tuition Centres</a></h3>
-            <p>High-intent campaigns timed to year-end registration, January intake, and post-exam result windows. GCLID tracking from click to signed enrolment, with budgets managed to a healthy cost-per-enquiry.</p>
+        <!-- Meta -->
+        <div class="tp-panel" role="tabpanel" id="panel-meta" aria-labelledby="tab-meta" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen ig">
+              <div class="ig-bar"><b>Feed</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="m7.5 14 3-3.5 2.5 2 3.5-3.5"/></svg></span></div>
+              <div class="ig-head"><span class="ig-av"></span><div><b>yourcentre</b><small>Sponsored</small></div><span class="ig-more">&middot;&middot;&middot;</span></div>
+              <div class="ig-media"><b>P5 Science</b><span>Saturdays, 10am, near Tampines MRT</span><em>Hands-on experiments in every lesson</em></div>
+              <div class="ig-cta"><span>Book now</span><span>&rsaquo;</span></div>
+              <div class="ig-acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zm0 0 1 5-5-1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 2 10l8 3 3 8z"/><path d="m22 3-12 10"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div>
+              <p class="ig-cap"><b>yourcentre</b> New P5 Science class on Saturday mornings. Your child learns by doing the experiments. Book a trial lesson first. <span>more</span></p>
+              <div class="ig-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10.5 12 4 2.5-4 2.5z"/></svg><span class="ig-me"></span></div>
+            </div></div>
+          <div class="tp-detail">
+            <h3>Facebook &amp; Instagram ads</h3>
+            <p>Reach parents near your branch before they start searching. We run ads for trial bookings, not likes, using your real classes and tutors.</p>
+            <ul><li>Targeted to the estates around each branch</li><li>Shot in your classrooms, not stock photos</li><li>Measured on trial bookings</li></ul>
+            <a class="tp-link" href="/tuition-centre-facebook-ads-singapore/">How we run Facebook ads for tuition centres</a>
           </div>
         </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-reels-video.webp');">
-          <div class="service-detail-card__content">
-            <h3><a href="/tuition-centre-social-media-singapore/">Social Media for Tuition Centres</a></h3>
-            <p>Teacher-led Reels, student achievement stories, exam tips, and classroom culture on Instagram, Facebook, and TikTok. The parent-trust content that keeps your centre top-of-mind through the enrolment decision.</p>
+        <!-- Social -->
+        <div class="tp-panel" role="tabpanel" id="panel-social" aria-labelledby="tab-social" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen reel" style="padding:0">
+              <video class="reel-vid" data-src="/videos/tuition-reel-teacher.mp4" muted loop playsinline preload="none" poster="/images/tuition/reel-teacher-poster.webp" aria-hidden="true"></video><div class="reel-shade"></div>
+              <div class="reel-top"><b>Reels</b></div>
+              <div class="reel-text">3 mistakes that cost marks in PSLE Science</div>
+              <div class="reel-rail"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zm0 0 1 5-5-1"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 2 10l8 3 3 8z"/><path d="m22 3-12 10"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div>
+              <div class="reel-foot">
+                <div class="reel-user"><span class="ig-av"></span><b>yourcentre</b><span class="reel-follow">Follow</span></div>
+                <p>Ms Lim on the one habit that loses marks in open-ended answers <span>more</span></p>
+                <small>&#9835; yourcentre &middot; Original audio</small>
+              </div>
+              <div class="ig-nav dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10.5 12 4 2.5-4 2.5z"/></svg><span class="ig-me"></span></div>
+            </div></div>
+          <div class="tp-detail">
+            <h3>Social media content</h3>
+            <p>Show parents you can teach before they meet you. Exam tips, subject explainers and tutor introductions are the posts parents save and send to each other.</p>
+            <ul><li>Short videos with your own tutors</li><li>Planned around the exam calendar</li><li>Student milestones only with the family's written consent</li></ul>
           </div>
         </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-graphic-design.webp');">
-          <div class="service-detail-card__content">
-            <h3>Branding for Tuition Centres</h3>
-            <p>The brand system that lifts you above the dozens of centres in your catchment. Logo, palette, parent-pack template, and teacher photo direction — positioned by subject niche and teaching approach, not price alone.</p>
+        <!-- Website -->
+        <div class="tp-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen site" style="padding-top:30px">
+              <div class="site-url">yourcentre.sg</div>
+              <div class="m-site-nav">Your Centre<span>&#8801;</span></div>
+              <div class="m-form">
+                <h4>Book a trial lesson</h4>
+                <p>Meet the tutor and see the class before you sign up.</p>
+                <div class="m-field"><label>Level</label><div>Secondary 3 <span>&#8964;</span></div></div>
+                <div class="m-field"><label>Subject</label><div>Pure Chemistry <span>&#8964;</span></div></div>
+                <div class="m-field"><label>Preferred slot</label><div class="m-slots" style="border:0;padding:0"><span class="sel">Tue 7pm</span><span>Sat 2pm</span></div></div>
+                <div class="m-field"><label>Parent's mobile</label><div>9123 4567</div></div>
+                <div class="m-submit">Request trial lesson</div>
+              </div>
+            </div></div>
+          <div class="tp-detail">
+            <h3>Website &amp; trial booking</h3>
+            <p>This is where parents decide. Programme pages, tutor profiles, a timetable they can read against school hours, and a short trial form that works on a phone.</p>
+            <ul><li>A page for each programme and branch</li><li>Trial booking in one short form</li><li>Fast on mobile, branded to stand apart</li></ul>
           </div>
         </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-business-website.webp');">
-          <div class="service-detail-card__content">
-            <h3><a href="/tuition-centre-website-singapore/">Websites for Tuition Centres</a></h3>
-            <p>The site that closes the trial booking. Subject and level pages, tutor profiles, transparent fees, branch locations, and a single-field enquiry form — fast on mobile for parents shortlisting on their phone.</p>
+        <!-- AI -->
+        <div class="tp-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen g aim">
+              <div class="aim-head"><svg viewBox="0 0 24 24" fill="#1a73e8"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg><b>AI Mode</b></div>
+              <div class="aim-q">Recommend a P6 maths tuition centre in Tampines with small classes</div>
+              <p class="aim-p">Here are some P6 maths tuition options in Tampines that parents mention for small classes:</p>
+              <ul class="aim-list">
+                <li class="you"><b>Your Centre:</b> classes of up to 12, P6 maths on Saturdays, and trial lessons you can book online.</li>
+                <li><b>Another Learning Hub:</b> larger weekday evening classes.</li>
+              </ul>
+              <div class="aim-srcs"><div class="you"><small><span class="g-fav">Y</span>yourcentre.sg</small>P6 Maths Tuition in Tampines</div><div><small><span class="g-fav grey">A</span>another-centre.com</small>Primary Tuition Classes</div></div>
+              <div class="aim-ask">Ask anything<svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+            </div></div>
+          <div class="tp-detail">
+            <h3>AI search (GEO)</h3>
+            <p>More parents now ask ChatGPT or Google's AI Mode to recommend a centre. We structure your site so AI tools can understand and cite it, then check what they recommend.</p>
+            <ul><li>Clear facts AI can quote: what, where, for whom</li><li>Mentions on sites AI tools trust</li><li>Regular checks of the questions parents ask</li></ul>
           </div>
         </div>
       </div>
     </div>
+    <p class="tp-phone-cap tp-wrap">Example screens for illustration. "Your Centre" stands in for your brand.</p>
   </section>
 
-  <!-- ========== WHY CHOOSE US ========== -->
-  <section class="section" id="why-us" aria-label="Why choose Jraft Creative for tuition centre marketing">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Why Jraft Creative</p>
-        <h2>A Marketing Partner That <span class="highlight">Understands</span> Singapore <span class="highlight">Tuition</span></h2>
-      </div>
-      <div class="section-content reveal">
-        <p>We work with tuition centres, enrichment programmes, and education businesses across Singapore. We understand the enrolment cycle, the parent decision-making process, and the competitive dynamics of the local tuition market — MOE curriculum levels, PSLE/O-Level/A-Level exam cycles, and seasonal intake peaks. Your strategy is built on that industry knowledge, not a generic template.</p>
-      </div>
-      <div class="service-details-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Education Sector Expertise</h3>
-            <p>We know the Singapore tuition market — MOE curriculum levels, PSLE/O-Level/A-Level exam cycles, parent search behaviour, and enrolment seasonality. Every campaign is built around how parents actually shortlist a centre for their child.</p>
-          </div>
+  <!-- ===== ADVERTISING (targets: tuition centre advertisement / advertising / ads) ===== -->
+  <section class="tp-sec" id="advertising" aria-labelledby="tp-ads-h">
+    <div class="tp-wrap">
+      <div class="tp-ads">
+        <div>
+          <h2 id="tp-ads-h">What makes a good <span class="highlight">tuition centre advertisement</span>?</h2>
+          <p class="tp-lede">One class, one level, one reason to trust you, and an easy first step. Parents scroll past ads that could be for any centre.</p>
+          <ol class="tp-anatomy">
+            <li><span class="tp-pin">1</span><div><b>Name the class, level and place</b><span>"P5 Science, Saturdays 10am, near Tampines MRT" beats "All subjects, all levels".</span></div></li>
+            <li><span class="tp-pin">2</span><div><b>Show who teaches</b><span>A real tutor's name and experience. Parents are choosing a person as much as a centre.</span></div></li>
+            <li><span class="tp-pin">3</span><div><b>Give proof with its context</b><span>If you quote results, say which exam, which year and how many students. Otherwise, lead with reviews.</span></div></li>
+            <li><span class="tp-pin">4</span><div><b>Offer a low-pressure first step</b><span>A trial lesson or a short call, booked in one tap.</span></div></li>
+          </ol>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>One Agency, All Channels</h3>
-            <p>Website, SEO, GEO, Google Ads, IG, TikTok, Facebook, and branding — all under one roof. No coordinating between separate vendors. Every channel reinforces the same positioning and parent-trust signals for the same audience.</p>
+        <figure style="margin:0">
+          <div class="tp-admock" aria-label="Example of a well-built tuition centre Facebook ad">
+            <div class="m-post-head"><span class="m-avatar"></span><div><b>Your Centre</b><small>Sponsored</small></div></div>
+            <p>New P5 Science class on Saturday mornings, 5 minutes from Tampines MRT. Meet Mr Tan at a trial lesson before you decide.</p>
+            <div class="m-creative"><b>P5 Science<br>Saturdays, 10am</b><span>Taught by Mr Tan, 8 years teaching PSLE Science</span></div>
+            <p style="margin:10px 0 0;color:#65676b;font-size:12px">4.9 on Google from 126 parent reviews</p>
+            <div class="m-cta-bar"><small>yourcentre.sg<br>Trial lessons this month</small><span class="m-btn">Book a trial</span></div>
+            <span class="tp-mk" style="left:-12px;top:62px">1</span>
+            <span class="tp-mk" style="right:-12px;top:236px">2</span>
+            <span class="tp-mk" style="left:-12px;bottom:76px">3</span>
+            <span class="tp-mk" style="right:-12px;bottom:22px">4</span>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Enrolment-Focused Reporting</h3>
-            <p>We measure enquiries, trial bookings, cost per lead, and channel performance — not vanity metrics. GCLID offline tracking ties each ad click to the enquiry and trial it produced, so spend connects to classroom occupancy.</p>
-          </div>
-        </div>
+          <figcaption class="tp-ads-cap">Example ad for illustration. "Your Centre" stands in for your brand.</figcaption>
+          <p class="tp-ads-note">And leave fear out. MOE has said tuition ads shouldn't play on parents' anxieties, and every ad in Singapore must be honest and truthful. <a class="tp-link" href="/blog/tuition-centre-advertising-rules-singapore/">Read our guide to tuition centre advertising rules</a>.</p>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ========== ENROLMENT FUNNEL ========== -->
-  <section class="section" id="buyer-funnel" style="background: var(--bg-alt);" aria-label="The Enrolment Funnel — how Singapore parents decide on a tuition centre">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Enrolment Funnel</p>
-        <h2>How <span class="highlight">Singapore Parents</span> Actually <span class="highlight">Decide</span></h2>
+  <section class="tp-sec tp-sec--alt" id="where-to-advertise" aria-labelledby="tp-where-h">
+    <div class="tp-wrap">
+      <div class="tp-where">
+        <h2 class="tp-where-h" id="tp-where-h">Where to <span class="highlight">advertise</span> a tuition centre in Singapore</h2>
+        <div><h3>Google Search</h3><p>Parents typing a subject, level and estate are ready to book. Ads here catch them first.</p></div>
+        <div><h3>Google Maps</h3><p>"Tuition near me" searches show the Maps results. A strong Business Profile with reviews wins these.</p></div>
+        <div><h3>Facebook &amp; Instagram</h3><p>Reach parents around your branch before they search, with ads built for trial bookings.</p></div>
+        <div><h3>Your own channels</h3><p>Your website, Google reviews and social content are where every ad sends parents to check you out.</p></div>
       </div>
-      <div class="section-content reveal" style="margin-bottom: 24px;">
-        <p>From the first Google search to a signed term, every parent enrolling a child in tuition moves through the same five stages. We build marketing campaigns that show up at each one — from discovery scrolling through to a confirmed enrolment.</p>
+    </div>
+  </section>
+
+  <!-- ===== WHEN TO ADVERTISE (Keyword Planner data) ===== -->
+  <section class="tp-sec" id="when-to-advertise" aria-labelledby="tp-when-h">
+    <div class="tp-wrap tp-when">
+      <div>
+        <h2 id="tp-when-h"><span class="highlight">When</span> should a tuition centre advertise?</h2>
+        <p class="tp-lede">When parents are looking. Searches for tuition in Singapore are highest from August to October, pick up again from January to March, and are lowest in the June holidays.</p>
+        <ul class="tp-when-points">
+          <li><b>August to October:</b> spend hardest. Parents look for help before PSLE and O-Levels, and start planning for next year.</li>
+          <li><b>November to March:</b> stay visible while families settle next year's classes and the new school year starts.</li>
+          <li><b>April to July:</b> the quietest stretch. Fill the seats you still have, and build SEO and content so you're ready for August.</li>
+        </ul>
       </div>
-      <ol class="renovation-funnel reveal">
-        <li class="funnel-stage">
-          <h3>Discover</h3>
-          <p>Google, IG, TikTok, parent Facebook groups, AI tools</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Validate</h3>
-          <p>Reviews, exam results, teacher credibility</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Compare</h3>
-          <p>Shortlist 3–5 centres on fit, fees &amp; location</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Enquire</h3>
-          <p>WhatsApp, call, or trial-lesson booking</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Enrol</h3>
-          <p>Sign for the term &amp; secure the slot</p>
-        </li>
+      <figure class="tp-chart" style="margin:0">
+        <p class="tp-chart-title">Monthly Google searches for tuition in Singapore</p>
+        <p class="tp-chart-sub">32 parent searches combined, like "tuition centre near me" and "p6 math tuition". Nov 2025 to Oct 2026.</p>
+        <div class="tp-bars" role="img" aria-label="Bar chart: parent searches for tuition are highest in August at about 21,800, stay high to October, and are lowest in June at about 8,500."><span class="tp-bar" tabindex="0" style="--h:72.3%"><i style="height:72.3%"></i><span class="tp-tip">Nov 2025: about 15,800 searches</span></span><span class="tp-bar" tabindex="0" style="--h:72.1%"><i style="height:72.1%"></i><span class="tp-tip">Dec 2025: about 15,700 searches</span></span><span class="tp-bar" tabindex="0" style="--h:75.8%"><i style="height:75.8%"></i><span class="tp-tip">Jan 2026: about 16,500 searches</span></span><span class="tp-bar" tabindex="0" style="--h:55.2%"><i style="height:55.2%"></i><span class="tp-tip">Feb 2026: about 12,000 searches</span></span><span class="tp-bar" tabindex="0" style="--h:78.7%"><i style="height:78.7%"></i><span class="tp-tip">Mar 2026: about 17,200 searches</span></span><span class="tp-bar" tabindex="0" style="--h:44.9%"><i style="height:44.9%"></i><span class="tp-tip">Apr 2026: about 9,800 searches</span></span><span class="tp-bar" tabindex="0" style="--h:54.1%"><i style="height:54.1%"></i><span class="tp-tip">May 2026: about 11,800 searches</span></span><span class="tp-bar" tabindex="0" style="--h:38.8%"><i style="height:38.8%"></i><span class="tp-tip">Jun 2026: about 8,500 searches</span><span class="tp-lbl">8,500</span></span><span class="tp-bar" tabindex="0" style="--h:54.6%"><i style="height:54.6%"></i><span class="tp-tip">Jul 2026: about 11,900 searches</span></span><span class="tp-bar peak" tabindex="0" style="--h:100.0%"><i style="height:100.0%"></i><span class="tp-tip">Aug 2026: about 21,800 searches</span><span class="tp-lbl">21,800</span></span><span class="tp-bar" tabindex="0" style="--h:86.5%"><i style="height:86.5%"></i><span class="tp-tip">Sep 2026: about 18,900 searches</span></span><span class="tp-bar" tabindex="0" style="--h:78.1%"><i style="height:78.1%"></i><span class="tp-tip">Oct 2026: about 17,000 searches</span></span></div>
+        <div class="tp-months" aria-hidden="true"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        <div class="tp-events" aria-hidden="true"><span></span><span></span><span>School year starts</span><span></span><span></span><span></span><span></span><span>June holidays</span><span></span><span></span><span>PSLE and O-Level season</span><span></span></div>
+        <table class="tp-sr-table"><caption>Monthly Google searches for tuition in Singapore (32 parent searches combined; excludes "math tuition", whose estimates are unreliable)</caption><thead><tr><th>Month</th><th>Searches</th></tr></thead><tbody><tr><td>Nov 2025</td><td>15,800</td></tr><tr><td>Dec 2025</td><td>15,700</td></tr><tr><td>Jan 2026</td><td>16,500</td></tr><tr><td>Feb 2026</td><td>12,000</td></tr><tr><td>Mar 2026</td><td>17,200</td></tr><tr><td>Apr 2026</td><td>9,800</td></tr><tr><td>May 2026</td><td>11,800</td></tr><tr><td>Jun 2026</td><td>8,500</td></tr><tr><td>Jul 2026</td><td>11,900</td></tr><tr><td>Aug 2026</td><td>21,800</td></tr><tr><td>Sep 2026</td><td>18,900</td></tr><tr><td>Oct 2026</td><td>17,000</td></tr></tbody></table>
+        <figcaption class="tp-chart-note">Source: Google Keyword Planner, December 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="tp-sec" id="why-us" aria-labelledby="tp-why-h">
+    <div class="tp-wrap">
+      <h2 id="tp-why-h">Why tuition centres <span class="highlight">work with us</span></h2>
+      <div class="tp-reasons">
+        <div><h3>Planned around the school year</h3><p>January intake, the June holidays and results weeks. Spend goes up when parents are deciding.</p></div>
+        <div><h3>One team, every channel</h3><p>Website, SEO, ads, social content and AI search under one roof, so every channel points at the same classes and the same message.</p></div>
+        <div><h3>Reported on enquiries</h3><p>We report enquiries, trial bookings and cost per enquiry, not likes, so you see what each dollar brought in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW CENTRE CHECKLIST ===== -->
+  <section class="tp-sec tp-sec--alt" id="new-centre" aria-labelledby="tp-newc-h">
+    <div class="tp-wrap tp-newc">
+      <div>
+        <h2 id="tp-newc-h">Opening a new tuition centre? Your <span class="highlight">first-term checklist</span></h2>
+        <p class="tp-lede">A new centre has no reviews, no rankings and no word of mouth yet. Do these in order and parents can find, check and book you from your first week.</p>
+      </div>
+      <ol class="tp-steps-list">
+        <li><div><b>Register with MOE if you'll teach 10 or more students</b><span>MOE requires it for the centre, its courses and its teachers. <a href="https://www.moe.gov.sg/private-education/register-school" rel="noopener" target="_blank">MOE's registration page</a>.</span></div></li>
+        <li><div><b>Set up your Google Business Profile before you open</b><span>Verification takes time, and "tuition near me" searches land on Maps.</span></div></li>
+        <li><div><b>Launch a website with your timetable and a trial form</b><span>Pages by level and subject, tutor profiles and a short form that works on a phone.</span></div></li>
+        <li><div><b>Ask your first families for Google reviews</b><span>The first ten do the most work. Ask after a good lesson, not at the door.</span></div></li>
+        <li><div><b>Start ads before the intake rush</b><span>Parent searches peak from August to October. Launch early enough to learn first.</span></div></li>
+        <li><div><b>Track where every enquiry comes from</b><span>From day one, so you know which channel brought each trial.</span></div></li>
       </ol>
     </div>
   </section>
 
-  <!-- ========== PRICING ========== -->
-  <!-- ========== FAQ ========== -->
-  <section class="section faq-section" id="faq" style="background: var(--bg-alt);" aria-label="Frequently asked questions about tuition centre marketing">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">FAQ</p>
-        <h2>Tuition Centre Marketing — Questions Answered</h2>
+  <!-- ===== FUNNEL ===== -->
+  <section class="tp-sec tp-sec--alt" id="buyer-funnel" aria-labelledby="tp-funnel-h">
+    <div class="tp-wrap">
+      <div class="tp-funnel-head">
+        <h2 id="tp-funnel-h">How parents <span class="highlight">choose</span> a centre</h2>
+        <p class="tp-lede">From the first search to signing up for a term, parents go through five stages. Here's what we do at each one.</p>
       </div>
-      <div class="faq-list">
-        <details class="faq-item reveal reveal-d1">
-          <summary>How much should a tuition centre spend on marketing in Singapore?</summary>
-          <div class="faq-answer"><p>Pricing depends on your goals, your market, and the scope of work — there's no one-size package. Book a quick consultation and we'll scope exactly what you need and give you a transparent quote.</p></div>
+      <ol class="tp-steps">
+        <li class="tp-step"><h3>Discover</h3><p>Google, Maps, Instagram, parent groups and AI tools.</p><p class="tp-we"><b>We</b> rank and advertise for your subjects and estate.</p></li>
+        <li class="tp-step"><h3>Check</h3><p>Reviews, results in context and tutor profiles.</p><p class="tp-we"><b>We</b> build that proof into your site and listings.</p></li>
+        <li class="tp-step"><h3>Compare</h3><p>A shortlist of three to five centres.</p><p class="tp-we"><b>We</b> make your timetable, fees and fit easy to compare.</p></li>
+        <li class="tp-step"><h3>Enquire</h3><p>WhatsApp, a call or a trial booking.</p><p class="tp-we"><b>We</b> make booking a trial a single step.</p></li>
+        <li class="tp-step"><h3>Enrol</h3><p>Signs up for the term.</p><p class="tp-we"><b>We</b> report which channel brought each trial.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="tp-sec" id="faq" aria-labelledby="tp-faq-h">
+    <div class="tp-wrap tp-faq">
+      <div class="tp-faq-aside">
+        <h2 id="tp-faq-h">Questions <span class="highlight">centre owners</span> ask</h2>
+        <p>Something else on your mind? <a class="tp-link" href="https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%20have%20a%20question%20about%20marketing%20my%20tuition%20centre.">Ask us on WhatsApp</a>.</p>
+      </div>
+      <div class="tp-faq-list">
+        <details>
+          <summary>How do I promote my tuition centre in Singapore?</summary>
+          <div class="tp-ans"><p>Whether you run a tuition or tutorial centre, start where parents look: Google search and Maps for the subject, level and estate you teach, a website that lets them book a trial in one step, and Facebook and Instagram to stay in front of families while they decide. Back it with proof parents can check, like real reviews, tutor profiles and results shown in context.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>How long before marketing generates enrolments for my tuition centre?</summary>
-          <div class="faq-answer"><p>Paid channels like <a href="/tuition-centre-google-ads-singapore/">Google Ads</a> can generate parent enquiries within the first week. <a href="/tuition-centre-seo-singapore/">SEO</a> typically takes 3–6 months to build sustainable organic traffic. Social media builds brand awareness over 2–3 months. Most clients see a meaningful increase in trial lesson bookings within the first 60 days of a full-service campaign.</p></div>
+        <details>
+          <summary>What is a good marketing strategy for a tuition centre?</summary>
+          <div class="tp-ans"><p>Fill the classes you actually have seats in. Pick the subjects, levels and timeslots that need students, then point every channel at them: search for parents already looking, social content for parents still deciding, and one clear next step, usually a trial lesson. Review enquiries every week and move effort to what's working.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>What marketing channels work best for tuition centres in Singapore?</summary>
-          <div class="faq-answer"><p>Google Search — both organic and ads — is the highest-intent channel because parents actively searching for tuition are ready to enrol. Facebook and Instagram work well for awareness and retargeting. WhatsApp is increasingly important for parent communication. A well-designed <a href="/tuition-centre-website-singapore/">website</a> ties everything together as your conversion hub.</p></div>
+        <details>
+          <summary>Are there advertising rules for tuition centres in Singapore?</summary>
+          <div class="tp-ans"><p>Yes. As of December 2026 there's no tuition-specific code, but every ad in Singapore falls under the Singapore Code of Advertising Practice: legal, decent, honest and truthful. MOE has said tuition ads should not capitalise on parents' anxieties. Our <a href="/blog/tuition-centre-advertising-rules-singapore/">guide to tuition centre advertising rules</a> covers what that means in practice.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d1">
+        <details>
+          <summary>What should a tuition centre advertisement include?</summary>
+          <div class="tp-ans"><p>The class, level and location; who teaches it; proof parents can check, such as Google reviews or exam results with their context; and one easy next step, usually a trial lesson. Leave out fear-based lines: MOE has said tuition ads should not capitalise on parents' anxieties, and every ad must be honest and truthful under the Singapore Code of Advertising Practice (see our <a href="/blog/tuition-centre-advertising-rules-singapore/">guide to tuition centre advertising rules</a>).</p></div>
+        </details>
+        <details>
+          <summary>How long before marketing brings in enrolments?</summary>
+          <div class="tp-ans"><p>It depends on the channel. Paid search and social ads can bring enquiries within weeks of going live. SEO usually takes several months to build. Most centres run both: ads for enquiries now, SEO for steadier, lower-cost enquiries later.</p></div>
+        </details>
+        <details>
+          <summary>How much does tuition centre marketing cost?</summary>
+          <div class="tp-ans"><p>It depends on how many channels you need, how many branches and subjects you're filling, and your ad budget, which is paid to Google or Meta directly. Book a consultation and we'll scope it around your enrolment goals and give you a clear quote.</p></div>
+        </details>
+        <details>
           <summary>Do you handle all marketing or just specific services?</summary>
-          <div class="faq-answer"><p>We are a full-service agency — <a href="/services/website-development/">website design</a>, <a href="/services/seo-performance/">SEO</a>, <a href="/services/paid-ads/">Google Ads</a>, Facebook Ads, <a href="/services/social-media/">social media content</a>, and email marketing all handled by one team. You can start with specific services and expand over time, or go all-in with an integrated strategy from day one. Every channel is managed in-house with no outsourcing.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>Can you help during peak enrolment seasons like year-end and January?</summary>
-          <div class="faq-answer"><p>Yes. We plan seasonal campaigns around Singapore's key enrolment periods — year-end registration, January intake, mid-year transfers, and exam result release dates. This includes ramping up ad budgets, launching targeted landing pages, scheduling open house promotions, and running lead nurturing sequences timed to parent decision cycles.</p></div>
+          <div class="tp-ans"><p>Either. We handle websites, SEO, Google Ads, Facebook and Instagram ads, social media content and AI search optimisation in-house. You can start with one channel and add more, or run everything together.</p></div>
         </details>
       </div>
     </div>
   </section>
 
+  <!-- ===== RELATED ===== -->
+  <div class="tp-wrap">
+    <nav class="tp-related" aria-labelledby="tp-rel-h">
+      <h2 id="tp-rel-h">Keep reading</h2>
+      <a href="/tuition-centre-facebook-ads-singapore/">Tuition centre Facebook ads</a>
+      <a href="/education-marketing-agency-singapore/">Education marketing agency</a>
+      <a href="/blog/tuition-centre-advertising-rules-singapore/">Tuition advertising rules</a>
+      <a href="/blog/why-parents-google-before-choosing-tuition-centre/">Why parents Google first</a>
+      <a href="/blog/ai-search-optimisation-tuition-centres-singapore/">AI search for tuition centres</a>
+    </nav>
+  </div>
+</div>
 
-  <!-- Related Services -->
-  <section class="section" id="related-services" aria-label="Related services">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Explore More</p>
-        <h2>More Tuition Centre Services</h2>
-      </div>
-      <div class="related-services-grid reveal">
-          <a href="/tuition-centre-website-singapore/" class="related-service-link">Tuition Centre Website Design</a>
-          <a href="/tuition-centre-seo-singapore/" class="related-service-link">Tuition Centre SEO</a>
-          <a href="/tuition-centre-social-media-singapore/" class="related-service-link">Tuition Centre Social Media</a>
-          <a href="/tuition-centre-google-ads-singapore/" class="related-service-link">Tuition Centre Google Ads</a>
-          <a href="/tuition-centre-facebook-ads-singapore/" class="related-service-link">Tuition Centre Facebook Ads</a>
-          <a href="/tuition-centre-content-marketing-singapore/" class="related-service-link">Tuition Centre Content Marketing</a>
-      </div>
-    </div>
-  </section>
+<script>
+  // Channel tabs: click or arrow keys switch the phone screen + detail.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tp-tab'));
+  function selectTab(t: HTMLButtonElement, focus = false) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls') || '');
+      if (p) p.hidden = !on;
+      const v = p?.querySelector<HTMLVideoElement>('video[data-src]');
+      if (v) {
+        if (on) {
+          if (!v.src) v.src = v.dataset.src || '';
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+        } else v.pause();
+      }
+    });
+    if (focus) t.focus();
+  }
+  // Auto-advance every 3 seconds while the section is on screen.
+  // Stops for good once the visitor picks a tab (click or keyboard),
+  // and never runs for people who prefer reduced motion.
+  const AUTO_MS = 3000;
+  const chSection = document.getElementById('sub-services');
+  const tablist = document.querySelector<HTMLElement>('.tp-tabs');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoTimer: number | undefined;
+  let autoStopped = reduceMotion;
+  let autoPaused = false;
+  let autoInView = false;
+  const currentIndex = () => tabs.findIndex((x) => x.getAttribute('aria-selected') === 'true');
+  function keepTabVisible(t: HTMLButtonElement) {
+    if (!tablist || tablist.scrollWidth <= tablist.clientWidth) return;
+    const left = t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2;
+    tablist.scrollTo({ left, behavior: 'smooth' });
+  }
+  function restartProgress() {
+    tablist?.classList.remove('is-auto');
+    void tablist?.offsetWidth;
+    if (!autoStopped && !autoPaused && autoInView) tablist?.classList.add('is-auto');
+  }
+  function scheduleAuto() {
+    window.clearTimeout(autoTimer);
+    restartProgress();
+    if (autoStopped || autoPaused || !autoInView) return;
+    autoTimer = window.setTimeout(() => {
+      const next = tabs[(currentIndex() + 1) % tabs.length];
+      selectTab(next);
+      keepTabVisible(next);
+      scheduleAuto();
+    }, AUTO_MS);
+  }
+  function stopAuto() { autoStopped = true; window.clearTimeout(autoTimer); tablist?.classList.remove('is-auto'); }
+  if (chSection && !reduceMotion) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { autoInView = en[0].isIntersecting; scheduleAuto(); }, { threshold: 0.35 }).observe(chSection);
+    }
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { stopAuto(); selectTab(t); });
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      let n = -1;
+      if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') n = 0;
+      if (k === 'End') n = tabs.length - 1;
+      if (n > -1) { e.preventDefault(); stopAuto(); selectTab(tabs[n], true); }
+    });
+  });
+
+  // One orchestrated moment each: the funnel line fills and the proof number counts up when seen.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = document.querySelector('.tp-steps');
+  const num = document.querySelector<HTMLElement>('.tp-number[data-count]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    steps?.classList.add('is-on');
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target as HTMLElement;
+        if (el === steps) el.classList.add('is-on');
+        if (el === num) {
+          const end = Number(el.dataset.count);
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - t0) / 1200);
+            el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.45 });
+    if (steps) io.observe(steps);
+    if (num) io.observe(num);
+  }
+</script>
+
 </ServiceLayout>

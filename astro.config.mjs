@@ -66,6 +66,12 @@ const REDIRECTS = {
   '/pet-shop-website-singapore/': '/services/website-development/',
   '/chatgpt-optimisation-singapore/': '/services/ai-search-optimisation/',
   '/corporate-secretary-marketing-singapore/': '/industries/professional-services/',
+  // One strong page per industry: tuition pilot (Dec 2026)
+  '/tuition-centre-seo-singapore/': '/tuition-centre-marketing-singapore/',
+  '/tuition-centre-website-singapore/': '/tuition-centre-marketing-singapore/',
+  '/tuition-centre-google-ads-singapore/': '/tuition-centre-marketing-singapore/',
+  '/tuition-centre-content-marketing-singapore/': '/tuition-centre-marketing-singapore/',
+  '/tuition-centre-ai-search-optimisation-singapore/': '/tuition-centre-marketing-singapore/',
 };
 const REDIRECT_SOURCES = new Set(Object.keys(REDIRECTS));
 
