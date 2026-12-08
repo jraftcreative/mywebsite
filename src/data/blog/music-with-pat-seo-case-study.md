@@ -7,6 +7,7 @@ author: "Jraft Creative"
 authorUrl: "/about/"
 category: "SEO"
 image: "/images/blog/music-with-pat-seo-case-study.webp"
+imagePosition: "center top"
 imageAlt: "Pat of Music with Pat at her piano, a Singapore music teacher SEO case study by Jraft Creative"
 keywords:
   - seo for music teachers singapore
