@@ -72,6 +72,11 @@ const REDIRECTS = {
   '/tuition-centre-google-ads-singapore/': '/tuition-centre-marketing-singapore/',
   '/tuition-centre-content-marketing-singapore/': '/tuition-centre-marketing-singapore/',
   '/tuition-centre-ai-search-optimisation-singapore/': '/tuition-centre-marketing-singapore/',
+  // One strong page per industry: education (Dec 2026)
+  '/education-seo-singapore/': '/education-marketing-agency-singapore/',
+  '/education-website-design-singapore/': '/education-marketing-agency-singapore/',
+  '/education-ai-search-optimisation-singapore/': '/education-marketing-agency-singapore/',
+  '/education-branding-agency-singapore/': '/education-marketing-agency-singapore/',
 };
 const REDIRECT_SOURCES = new Set(Object.keys(REDIRECTS));
 
