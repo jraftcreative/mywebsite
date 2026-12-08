@@ -1,12 +1,11 @@
 ---
 import ServiceLayout from '../layouts/ServiceLayout.astro';
-
 const schemaData = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "Marketing Agency for Student Care Centres Singapore",
-    "description": "Full-service marketing agency for student care centres in Singapore — SEO, AI search, Google Ads, social, branding and websites that fill places with local working parents.",
+    "name": "Student Care Marketing Singapore",
+    "description": "Marketing for student care centres in Singapore: Google search and Maps by estate, Facebook and Instagram ads, websites and WhatsApp follow-up that fill places with working parents near your primary schools.",
     "provider": {
       "@type": "Organization",
       "name": "Jraft Creative",
@@ -18,263 +17,914 @@ const schemaData = [
     "areaServed": { "@type": "Country", "name": "Singapore" },
     "serviceType": "Student Care Marketing"
   },
-  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-      { "@type": "Question", "name": "What does marketing for a student care centre involve?", "acceptedAnswer": { "@type": "Answer", "text": "Owning local and near-school search, being named by AI assistants, capturing paid demand geo-targeted to your catchment, reassuring parents on social, leading with trust and MOE-registration signals, and a website that converts a local search into a booked visit." } },
-      { "@type": "Question", "name": "We fill by word of mouth — why market?", "acceptedAnswer": { "@type": "Answer", "text": "Referrals plateau and depend on your current families' networks. Marketing reaches the steady flow of parents newly needing after-school care near your centre each enrolment window." } },
-      { "@type": "Question", "name": "How quickly does it work?", "acceptedAnswer": { "@type": "Answer", "text": "Local SEO and Google Business Profile work often shows results in weeks; paid search produces enquiries within days. We prioritise the channels that fill your emptiest places fastest." } },
-      { "@type": "Question", "name": "Can you target parents near a specific primary school?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — that's central to student-care marketing. We focus spend and content on the exact schools and estates your centre serves, where proximity decides the choice." } },
-      { "@type": "Question", "name": "How do you measure success?", "acceptedAnswer": { "@type": "Answer", "text": "Booked visits, cost per visit, and how many turn into enrolled places. Reach and followers are context, not the outcome." } }
-    ] },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What does a student care marketing agency do?", "acceptedAnswer": {"@type": "Answer", "text": "It fills places at your centre with working parents near the primary schools you pick up from. Ours runs Google search and Maps for the estates you serve, Facebook and Instagram ads before the October and January peaks, a website that makes the fees, subsidy and pick-up schools clear, and WhatsApp follow-up that books centre visits."}},
+      {"@type": "Question", "name": "How do I get more enrolments for my student care centre?", "acceptedAnswer": {"@type": "Answer", "text": "Be found where parents search: \"student care near me\" gets about 1,500 searches a month in Singapore, and parents also search by estate. Show the schools you pick up from, your hours and your fees after the SCFA subsidy on your website and Google profile, then advertise to parents near those schools before October, January and the Primary 1 registration period."}},
+      {"@type": "Question", "name": "When should a student care centre advertise?", "acceptedAnswer": {"@type": "Answer", "text": "Searches peak in October, when parents plan for the next school year, and again in January when school starts. There is a third rise in July and August, during Primary 1 registration. Searches are lowest in May. Start ads a few weeks before each peak."}},
+      {"@type": "Question", "name": "How do I market a new student care centre before it opens?", "acceptedAnswer": {"@type": "Answer", "text": "Set up your Google Business Profile and website before opening day, with your address, the schools you serve, hours, fees and subsidy details. Then advertise an open house to parents near those schools, ideally in October or November for a January start, and follow up every enquiry on WhatsApp the same day."}},
+      {"@type": "Question", "name": "Should a student care centre mention the SCFA subsidy in its marketing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. \"Student care subsidy\" gets about 230 searches a month, and many families decide on the cost after subsidy, not the full fee. Say clearly whether you are eligible for the Student Care Fee Assistance (SCFA) scheme and show an example of what a family might pay."}},
+      {"@type": "Question", "name": "How do parents choose a student care centre?", "acceptedAnswer": {"@type": "Answer", "text": "Most start with distance from the child's primary school, or whether the centre picks up from it. Then they compare hours, meals, homework support, holiday care and the fee after subsidy, read Google reviews, and visit one or two centres before enrolling."}},
+      {"@type": "Question", "name": "Do you work with student care centres that also run tuition or enrichment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We market the student care first, because that is what working parents search for, and present tuition or enrichment as part of the day. If you also run a separate tuition centre, we can market that on its own."}},
+      {"@type": "Question", "name": "How much does student care marketing cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many centres and places you are filling, which channels you need, and your ad budget, which is paid to Google or Meta directly. Book a consultation and we will scope it around the places you want filled and give you a clear quote."}}
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Student Care Marketing Singapore",
+    "url": "https://jraftcreative.com/student-care-marketing-singapore/",
+    "dateModified": "2026-12-09"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jraftcreative.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Marketing Agency for Student Care Centres Singapore", "item": "https://jraftcreative.com/student-care-marketing-singapore/" }
-  ] }
+      { "@type": "ListItem", "position": 2, "name": "Education Marketing Agency Singapore", "item": "https://jraftcreative.com/education-marketing-agency-singapore/" },
+      { "@type": "ListItem", "position": 3, "name": "Student Care Marketing Singapore", "item": "https://jraftcreative.com/student-care-marketing-singapore/" }
+    ]
+  }
 ];
+const wa = "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%20need%20marketing%20for%20my%20student%20care%20centre%20in%20Singapore.";
 ---
-
-<style is:global>
-  /* Hide the global background grid pattern on this page only */
-  .animated-bg__grid { display: none; }
-
-  /* More-prominent related-service pills — match challenge-card-v2 green treatment */
-  #related-services .related-service-link {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.35);
-    color: var(--text);
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-  }
-  #related-services .related-service-link:hover {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.22) 0%, rgba(73, 184, 137, 0.1) 100%), rgba(20, 28, 32, 0.7);
-    border-color: rgba(73, 184, 137, 0.6);
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -8px rgba(73, 184, 137, 0.3);
-  }
-  .service-cta-section { background: var(--bg-alt) !important; }
-  .renovation-funnel { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 48px; }
-  .funnel-stage { position: relative; text-align: center; padding: 28px 20px; background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6); border: 1px solid rgba(73, 184, 137, 0.28); border-radius: 12px; transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-  .funnel-stage:hover { transform: translateY(-4px); border-color: rgba(73, 184, 137, 0.55); box-shadow: 0 16px 40px -16px rgba(73, 184, 137, 0.3); }
-  .funnel-stage h3 { font-size: 1.05rem; font-weight: 600; color: var(--accent); margin: 0 0 8px 0; letter-spacing: -0.01em; }
-  .funnel-stage p { font-size: 0.82rem; color: var(--text); line-height: 1.5; margin: 0; }
-  .funnel-stage:not(:last-child)::after { content: '→'; position: absolute; right: -34px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.6rem; font-weight: 500; z-index: 2; line-height: 1; opacity: 0.7; }
-  @media (max-width: 900px) { .renovation-funnel { grid-template-columns: repeat(2, 1fr); gap: 32px; } .funnel-stage:nth-child(2n)::after, .funnel-stage:last-child::after { display: none; } .funnel-stage:nth-child(2n-1)::after { right: -22px; } }
-  @media (max-width: 600px) { .renovation-funnel { grid-template-columns: 1fr; gap: 20px; } .funnel-stage::after { display: none; } }
-</style>
-
 <ServiceLayout
-  title="Marketing Agency for Student Care Centres Singapore"
-  description="Marketing agency for student care centres in Singapore — SEO, ads, social and websites that fill places with nearby working parents."
+  title="Student Care Marketing Singapore | Jraft Creative"
+  description="Student care marketing in Singapore. We reach working parents near the primary schools you serve, before the October and January peaks, and book centre visits."
   canonical="https://jraftcreative.com/student-care-marketing-singapore/"
-  ogTitle="Marketing Agency for Student Care Centres Singapore"
-  ogDescription="Full-service marketing for Singapore student care centres. Six channels that fill places with local working parents."
+  ogTitle="Student Care Marketing Singapore | Jraft Creative"
+  ogDescription="Marketing for student care centres in Singapore, built around how parents search: near me, by estate, by subsidy, and in October and January."
   ogImage="https://jraftcreative.com/images/og-webdev.jpg"
-  keywords="marketing agency for student care, student care marketing singapore, student care centre marketing, after school care marketing, before and after school care advertising, Jraft Creative"
+  keywords="student care marketing singapore, student care centre marketing, marketing agency for student care centres, student care advertising, Jraft Creative"
   schemaData={schemaData}
-  heroLabel="Marketing Agency for Student Care Centres"
-  heroTitle='Marketing Agency for <span class="highlight">Student Care Centres in Singapore</span>'
-  heroSubtitle="Working parents need reliable after-school care close to home or school — and they search for it every enrolment window. We run the channels that fill your places — local search, ads, social, brand and website — judged on booked visits and enrolled children."
-  heroImage="/images/service-studentcare.webp"
-  heroImageAlt="Student care centre in Singapore — student care marketing"
+  heroLabel="Student Care Marketing Singapore"
+  heroTitle='Student care marketing in Singapore for <span class="highlight">parents near your schools</span>'
+  heroSubtitle="For student care centres, new and established. As a marketing agency for student care centres, we reach working parents near the primary schools you serve and turn their searches into centre visits and enrolments."
+  heroImage="/images/student-care-hero.webp"
+  heroImageAlt="Primary school children painting with a teacher after school"
   heroButtons={[
     { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
-    { text: "See Student Care Websites", href: "/student-care-website-singapore/", class: "btn btn-secondary" }
+    { text: "Chat on WhatsApp", href: wa, class: "btn btn-secondary" }
   ]}
-  whatsappText="Hi Jraft Creative, I'd like to talk about marketing for my student care centre in Singapore."
-  ctaLabel="Fill Your Places"
-  ctaTitle="Get a Free Student Care Marketing Review"
-  ctaDescription="Book a free consultation and we'll look at how nearby parents find you now, how many places sit empty, and which channel fills them fastest. We'll get back to you within 24 hours."
+  whatsappText="Hi Jraft Creative, I need marketing for my student care centre in Singapore."
+  ctaLabel="Free consultation for student care centres"
+  ctaTitle='See how parents near your schools <span class="highlight">find you today</span>'
+  ctaDescription="We'll check how your centre shows up when parents search for student care near them, look at how easy it is to book a visit, and send you a short plan. It's free, with no obligation."
   ctaButtons={[
     { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
-    { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20talk%20about%20marketing%20for%20my%20student%20care%20centre%20in%20Singapore.", class: "btn btn-secondary" }
+    { text: "Chat on WhatsApp", href: wa, class: "btn btn-secondary" }
   ]}
-  hideDefaultCta={false}
 >
+<style is:global>
+  .animated-bg__grid { display: none; }
 
-  <!-- ========== THE CHALLENGE ========== -->
-  <section class="section" id="challenge" aria-label="Marketing challenges for student care centres in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Challenge</p>
-        <h2>Working Parents Need <span class="highlight">Care They Trust</span>, Close to <span class="highlight">Home</span></h2>
+  /* Hero: controlled line breaks */
+  .service-hero h1 { max-width: 15ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .service-hero p { text-wrap: balance; }
+
+  /* Closing CTA: panel in the page's own style, not the old centred template */
+  .service-cta-section { padding: 40px 0 96px !important; background: transparent !important; }
+  .service-cta-section .container { max-width: 1160px; padding: 0 32px; }
+  .service-cta-section .section-header {
+    text-align: left; max-width: none; margin: 0;
+    padding: 52px 56px; border-radius: 24px;
+    background: linear-gradient(120deg, rgba(73,184,137,0.16), rgba(73,184,137,0.04) 60%), #101017;
+    border: 1px solid rgba(73,184,137,0.28);
+  }
+  .service-cta-section .section-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; }
+  .service-cta-section .section-header h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 14px; }
+  .service-cta-section .section-header > p { max-width: 60ch; margin: 0; color: var(--text-secondary); }
+  .service-cta-section .hero-buttons { justify-content: flex-start; }
+  @media (max-width: 700px) {
+    .service-cta-section .container { padding: 0 16px; }
+    .service-cta-section .section-header { padding: 32px 22px; }
+  }
+
+  /* ===== Tuition redesign draft: page-scoped tokens ===== */
+  .tp {
+    --tp-surface: #101017;
+    --tp-surface-2: #15151e;
+    --tp-line: rgba(255, 255, 255, 0.09);
+    --tp-muted: #a4a4b4;
+    --tp-seat: #e3b04f;
+    --tp-max: 1160px;
+  }
+  .tp-sec { padding: 88px 0; position: relative; isolation: isolate; overflow: hidden; }
+  /* Depth: soft brand glows, placed differently per section so no two screens look the same */
+  .tp-sec::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(640px 420px at var(--gx1, 88%) var(--gy1, 18%), rgba(73,184,137,0.13), transparent 70%),
+      radial-gradient(560px 420px at var(--gx2, 6%) var(--gy2, 92%), rgba(98,84,220,0.10), transparent 70%); }
+  #who { --gx1: 12%; --gy1: 20%; --gx2: 92%; --gy2: 85%; }
+  #sub-services { --gx1: 50%; --gy1: 60%; --gx2: 95%; --gy2: 10%; }
+  #advertising { --gx1: 80%; --gy1: 45%; --gx2: 5%; --gy2: 10%; }
+  #where-to-advertise { --gx1: 20%; --gy1: 0%; --gx2: 90%; --gy2: 100%; }
+  #when-to-advertise { --gx1: 75%; --gy1: 55%; --gx2: 10%; --gy2: 20%; }
+  #why-us { --gx1: 90%; --gy1: 50%; --gx2: 10%; --gy2: 50%; }
+  #new-centre { --gx1: 15%; --gy1: 70%; --gx2: 90%; --gy2: 15%; }
+  #buyer-funnel { --gx1: 50%; --gy1: 100%; --gx2: 90%; --gy2: 0%; }
+  #faq { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  .tp-sec--alt { background: rgba(13, 13, 20, 0.72); border-top: 1px solid var(--tp-line); border-bottom: 1px solid var(--tp-line); }
+  .tp-wrap { max-width: var(--tp-max); margin: 0 auto; padding: 0 32px; }
+  .tp h2 {
+    font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .tp h3 { font-weight: 700; letter-spacing: -0.015em; }
+  .tp h2 .highlight, .service-cta-section h2 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, #7adeb5 50%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent);
+  }
+  .tp-lede { color: var(--text-secondary); font-size: 1.06rem; line-height: 1.65; max-width: 56ch; margin: 0; text-wrap: pretty; }
+  .tp-lede strong { color: var(--text); }
+  .tp a.tp-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .tp a.tp-link:hover { color: var(--accent-hover); }
+  .tp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ===== 1. Challenge: words left, live timetable right ===== */
+  .tp-challenge { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center; }
+  .tp-points { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .tp-points li { padding-left: 0; }
+  .tp-points b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+  .tp-points span { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.55; }
+
+  .tp-roster { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 26px 26px 22px; }
+  .tp-roster-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .tp-roster-head h3 { font-size: 1.02rem; margin: 0; }
+  .tp-roster-head span { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--tp-line); }
+  .tp-class-name { font-weight: 600; font-size: 0.95rem; }
+  .tp-class-time { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class-count { grid-row: span 2; align-self: center; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--tp-muted); text-align: right; }
+  .tp-class-count b { display: block; font-size: 0.78rem; font-weight: 600; }
+  .tp-class.is-full .tp-class-count b { color: var(--accent); }
+  .tp-class.is-open .tp-class-count b { color: var(--tp-seat); }
+  .tp-seats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .tp-seats i { height: 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); }
+  .tp-class.is-full .tp-seats i { background: var(--accent); }
+  .tp-class.is-open .tp-seats i.on { background: rgba(255, 255, 255, 0.55); }
+  .tp-class.is-open .tp-seats i:not(.on) { background: transparent; border: 1px dashed rgba(227, 176, 79, 0.65); }
+  .tp-roster-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--tp-line); font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+
+  /* ===== 2. Channels: tabs + phone + detail ===== */
+  .tp-ch { display: grid; grid-template-columns: minmax(0, 1fr) 286px minmax(0, 0.95fr); gap: 52px; align-items: center; }
+  .tp-ch-intro { min-width: 0; }
+  .tp-ch > *, .tp-panel > * { min-width: 0; }
+  .tp-ch-intro .tp-lede { font-size: 1rem; }
+  .tp-tabs { display: grid; gap: 6px; margin-top: 26px; }
+  .tp-tab {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    text-align: left; font: inherit; color: var(--tp-muted); font-size: 0.98rem; font-weight: 600;
+    background: transparent; border: 1px solid transparent; border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .tp-tab svg { flex: none; width: 20px; height: 20px; stroke: currentColor; }
+  .tp-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+  .tp-tab[aria-selected="true"] { color: var(--text); background: var(--accent-dim); border-color: var(--border-accent); }
+  .tp-tab[aria-selected="true"] svg { stroke: var(--accent); }
+  .tp-tab { position: relative; overflow: hidden; }
+  .tp-tabs.is-auto .tp-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: tpProgress 3s linear forwards; }
+  @keyframes tpProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .tp-panels { display: contents; }
+  .tp-panel { display: contents; }
+  .tp-panel[hidden] { display: none; }
+  .tp-panel .tp-phone { grid-column: 2; grid-row: 1; }
+  .tp-panel .tp-detail { grid-column: 3; grid-row: 1; }
+
+  .tp-phone {
+    width: 286px; height: 540px; margin: 0 auto; padding: 9px;
+    border-radius: 42px; background: #1a1a22; border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 50px 90px -40px rgba(73, 184, 137, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  .tp-screen {
+    height: 100%; border-radius: 34px; overflow: hidden; position: relative;
+    background: #fff; color: #202124; font-size: 12px; line-height: 1.4;
+    padding: 34px 14px 14px; animation: tpIn .35s ease;
+  }
+  .tp-screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 78px; height: 20px; margin-left: -39px; border-radius: 12px; background: #1a1a22; }
+  @keyframes tpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .tp-phone-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+
+  .tp-detail h3 { font-size: 1.45rem; margin: 0 0 12px; }
+  .tp-detail p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 18px; }
+  .tp-detail ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+  .tp-detail li { position: relative; padding-left: 26px; color: var(--text); font-size: 0.96rem; }
+  .tp-detail li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+
+  /* mock UI pieces (inside the white phone screen) */
+  .m-search { display: flex; align-items: center; gap: 8px; border: 1px solid #dfe1e5; border-radius: 22px; padding: 9px 12px; font-size: 12px; color: #202124; box-shadow: 0 1px 4px rgba(32,33,36,.12); }
+  .m-search svg { width: 14px; height: 14px; stroke: #5f6368; flex: none; }
+  .m-chips { display: flex; gap: 6px; margin: 10px 0; }
+  .m-chips span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #3c4043; }
+  .m-map { height: 128px; border-radius: 12px; position: relative; overflow: hidden; background: #e8f0e9;
+    background-image: linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(35deg, transparent 46%, #f6d98d 46%, #f6d98d 54%, transparent 54%);
+    background-size: 46px 46px, 46px 46px, 100% 100%; }
+  .m-pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ea4335; }
+  .m-pin.you { background: #1e8e3e; width: 22px; height: 22px; box-shadow: 0 0 0 5px rgba(30,142,62,.2); }
+  .m-place { padding: 10px 0; border-bottom: 1px solid #ececec; }
+  .m-place b { font-size: 13px; color: #1a0dab; font-weight: 600; }
+  .m-place small { display: block; color: #4d5156; font-size: 11px; }
+  .m-place .m-stars { color: #e37400; }
+  .m-place.you { background: #e6f4ea; margin: 0 -14px; padding: 10px 14px; border-left: 3px solid #1e8e3e; }
+  .m-tag { display: inline-block; font-size: 10px; font-weight: 700; color: #202124; margin-bottom: 2px; }
+  .m-ad { padding: 10px 0 12px; border-bottom: 1px solid #ececec; }
+  .m-ad.you { background: #e6f4ea; margin: 0 -14px; padding: 12px 14px; border-left: 3px solid #1e8e3e; }
+  .m-url { font-size: 11px; color: #202124; display: flex; align-items: center; gap: 6px; }
+  .m-fav { width: 18px; height: 18px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .m-title { display: block; font-size: 15px; color: #1a0dab; margin: 4px 0 3px; line-height: 1.25; }
+  .m-desc { color: #4d5156; font-size: 11.5px; }
+  .m-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .m-links span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #1a0dab; }
+  .m-faded { opacity: .45; }
+  .m-post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .m-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #1e8e3e, #49b889); }
+  .m-post-head b { font-size: 12px; display: block; }
+  .m-post-head small { color: #65676b; font-size: 10.5px; }
+  .m-creative { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-creative b { font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; }
+  .m-creative span { font-size: 11px; opacity: .9; margin-top: 6px; }
+  .m-cta-bar { display: flex; justify-content: space-between; align-items: center; background: #f0f2f5; border-radius: 6px; padding: 9px 10px; margin-top: 8px; }
+  .m-cta-bar small { color: #65676b; font-size: 10.5px; }
+  .m-btn { background: #1e8e3e; color: #fff; font-weight: 700; font-size: 11px; border-radius: 6px; padding: 6px 10px; }
+  .m-reel { position: absolute; inset: 0; background: linear-gradient(180deg, #2b2b33 0%, #121217 100%); color: #fff; padding: 46px 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-board { position: absolute; top: 56px; left: 16px; right: 16px; height: 210px; border-radius: 10px; background: #1f4a3a; border: 6px solid #6b4f2e; padding: 14px; font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: #e9f5ef; font-size: 13px; line-height: 1.6; }
+  .m-reel-cap { font-size: 15px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .m-reel small { opacity: .85; font-size: 11px; }
+  .m-reel-side { position: absolute; right: 12px; bottom: 96px; display: grid; gap: 14px; justify-items: center; font-size: 9.5px; }
+  .m-reel-side i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+  .m-site-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+  .m-site-nav span { font-weight: 500; font-size: 18px; color: #5f6368; }
+  .m-form h4 { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em; color: #202124; }
+  .m-form p { color: #5f6368; font-size: 11px; margin: 0 0 12px; }
+  .m-field { margin-bottom: 10px; }
+  .m-field label { display: block; font-size: 10.5px; font-weight: 600; color: #3c4043; margin-bottom: 4px; }
+  .m-field div { border: 1px solid #dadce0; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #202124; display: flex; justify-content: space-between; }
+  .m-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .m-slots span { border: 1px solid #dadce0; border-radius: 8px; padding: 6px 9px; font-size: 11px; }
+  .m-slots span.sel { border-color: #1e8e3e; background: #e6f4ea; color: #0d652d; font-weight: 600; }
+  .m-submit { margin-top: 12px; background: #1e8e3e; color: #fff; text-align: center; font-weight: 700; border-radius: 10px; padding: 11px; font-size: 13px; }
+  .m-bubble { background: #f1f3f4; border-radius: 16px 16px 4px 16px; padding: 10px 12px; margin: 4px 0 14px 34px; font-size: 12px; }
+  .m-ai { display: flex; gap: 8px; }
+  .m-ai-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#4285f4, #34a853, #fbbc05, #ea4335, #4285f4); }
+  .m-ai-body { font-size: 12px; color: #202124; }
+  .m-ai-body p { margin: 0 0 8px; }
+  .m-ai-body .you { background: #e6f4ea; border-left: 3px solid #1e8e3e; padding: 8px 9px; border-radius: 4px; margin: 0 0 8px; }
+  .m-src { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dadce0; border-radius: 12px; padding: 2px 8px; font-size: 10.5px; color: #3c4043; }
+
+  /* mock UI v2: closer to the real Google, Instagram and AI Mode screens */
+  .tp-screen.g { font-family: Roboto, Arial, system-ui, sans-serif; padding: 34px 12px 12px; }
+  .g-box { display: flex; align-items: center; gap: 8px; border-radius: 24px; padding: 9px 12px; background: #f1f3f4; font-size: 12.5px; color: #202124; }
+  .g-box span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .g-box svg { width: 15px; height: 15px; flex: none; }
+  .g-tabs { display: flex; gap: 14px; margin: 10px 2px 8px; font-size: 11.5px; color: #5f6368; border-bottom: 1px solid #ececec; }
+  .g-tabs span { padding-bottom: 6px; }
+  .g-tabs span.on { color: #202124; font-weight: 600; border-bottom: 2px solid #202124; }
+  .g-map { position: relative; height: 112px; margin: 0 -12px 2px; background: #e9efe6;
+    background-image: linear-gradient(90deg, #fff 3px, transparent 3px), linear-gradient(#fff 3px, transparent 3px), linear-gradient(28deg, transparent 47%, #fde293 47%, #fde293 53%, transparent 53%), radial-gradient(circle at 82% 78%, #c8e6c9 0 18%, transparent 19%);
+    background-size: 52px 40px, 52px 40px, 100% 100%, 100% 100%; }
+  .g-pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ea4335; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .g-pin.you { background: #1e8e3e; width: 16px; height: 16px; }
+  .g-pin em { position: absolute; left: 20px; top: -3px; white-space: nowrap; font-style: normal; font-size: 10px; font-weight: 700; color: #1e8e3e; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+  .g-place { padding: 10px 2px; border-bottom: 1px solid #ececec; }
+  .g-place b { display: block; font-size: 14px; color: #202124; font-weight: 500; }
+  .g-place.you { background: #e6f4ea; margin: 0 -12px; padding: 10px 14px; }
+  .g-rate { font-size: 11.5px; color: #4d5156; } .g-rate span, .g-rate i { color: #fbbc04; font-style: normal; } .g-rate i { color: #dadce0; }
+  .g-meta { font-size: 11.5px; color: #4d5156; }
+  .g-open { color: #188038; }
+  .g-acts { display: flex; gap: 6px; margin-top: 8px; }
+  .g-acts span { border: 1px solid #dadce0; border-radius: 16px; padding: 4px 10px; font-size: 11px; color: #1a73e8; background: #fff; }
+  .g-ad { padding: 10px 2px 12px; border-bottom: 8px solid #f1f3f4; margin: 0 -12px; padding-left: 14px; padding-right: 14px; }
+  .g-ad.you { background: #e6f4ea; }
+  .g-ad:not(.you) { opacity: .5; }
+  .g-sp { font-size: 11px; font-weight: 700; color: #202124; margin-bottom: 6px; }
+  .g-src { display: flex; align-items: center; gap: 8px; }
+  .g-src b { display: block; font-size: 12px; color: #202124; font-weight: 500; }
+  .g-src small { display: block; font-size: 10.5px; color: #4d5156; }
+  .g-dots { margin-left: auto; color: #5f6368; }
+  .g-fav { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+  .g-fav.grey { background: #9aa0a6; }
+  .g-title { display: block; font-size: 15px; line-height: 1.3; color: #1a0dab; margin: 6px 0 4px; }
+  .g-desc { font-size: 11.5px; color: #4d5156; margin: 0; line-height: 1.45; }
+  .g-sl { margin-top: 6px; }
+  .g-sl span { display: block; padding: 7px 0; border-top: 1px solid #dfe1e5; font-size: 12px; color: #1a0dab; }
+  .g-sl span::after { content: "\203A"; float: right; color: #5f6368; }
+
+  .tp-screen.ig { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; padding: 34px 0 10px; }
+  .ig-head { display: flex; align-items: center; gap: 8px; padding: 0 10px 8px; }
+  .ig-av { width: 28px; height: 28px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #1e8e3e, #49b889); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #d62976; }
+  .ig-head b { display: block; font-size: 12px; } .ig-head small { font-size: 10.5px; color: #262626; }
+  .ig-more { margin-left: auto; font-weight: 700; letter-spacing: 1px; }
+  .ig-media { aspect-ratio: 1; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ig-media b { font-size: 21px; line-height: 1.1; letter-spacing: -0.02em; }
+  .ig-media span { font-size: 12px; margin-top: 6px; }
+  .ig-media em { font-style: normal; font-size: 11px; opacity: .85; margin-top: 2px; }
+  .ig-cta { display: flex; justify-content: space-between; align-items: center; background: #0095f6; color: #fff; font-weight: 600; font-size: 12.5px; padding: 9px 12px; }
+  .ig-cta span:last-child { font-size: 18px; line-height: 1; }
+  .ig-acts { display: flex; gap: 14px; padding: 10px 12px 6px; color: #262626; }
+  .ig-acts svg { width: 21px; height: 21px; }
+  .ig-save { margin-left: auto; }
+  .ig-cap { margin: 0; padding: 0 12px; font-size: 12px; line-height: 1.4; color: #262626; }
+  .ig-cap span, .reel-foot p span { color: #8e8e8e; }
+
+  .tp-screen.reel { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .reel-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)); }
+  .reel-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)), url('/images/service-tuition.webp') center/cover; }
+  .reel-top { position: absolute; top: 36px; left: 14px; font-size: 16px; }
+  .reel-text { position: absolute; top: 88px; left: 22px; right: 22px; text-align: center; background: #fff; color: #111; font-weight: 800; font-size: 15px; line-height: 1.25; padding: 10px 12px; border-radius: 8px; }
+  .reel-rail { position: absolute; right: 10px; bottom: 120px; display: grid; gap: 18px; }
+  .reel-rail svg { width: 24px; height: 24px; }
+  .reel-foot { position: absolute; left: 12px; right: 52px; bottom: 16px; }
+  .reel-user { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .reel-user .ig-av { width: 26px; height: 26px; box-shadow: none; }
+  .reel-follow { border: 1px solid rgba(255,255,255,.8); border-radius: 7px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .reel-foot p { margin: 8px 0 6px; font-size: 12px; line-height: 1.35; }
+  .reel-foot small { font-size: 11px; opacity: .9; }
+
+  .site-url { margin: 0 -2px 12px; background: #f1f3f4; border-radius: 10px; padding: 6px 10px; text-align: center; font-size: 11px; color: #3c4043; }
+
+  .aim-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #202124; margin-bottom: 12px; }
+  .aim-head svg { width: 16px; height: 16px; }
+  .aim-q { margin-left: 30px; background: #e8f0fe; border-radius: 18px 18px 4px 18px; padding: 9px 12px; font-size: 12px; color: #202124; }
+  .aim-p { font-size: 12.5px; line-height: 1.5; color: #202124; margin: 12px 0 6px; }
+  .aim-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; color: #202124; }
+  .aim-list li { margin-bottom: 6px; }
+  .aim-list li.you { list-style: none; background: #e6f4ea; margin-left: -16px; padding: 6px 8px 6px 24px; border-radius: 8px; }
+  .aim-list li:not(.you) { opacity: .5; }
+  .aim-srcs { display: flex; gap: 8px; margin: 10px 0; }
+  .aim-srcs div { flex: 1; border: 1px solid #dadce0; border-radius: 12px; padding: 8px; font-size: 11px; line-height: 1.3; color: #202124; }
+  .aim-srcs div.you { border-color: #1e8e3e; background: #f3faf5; }
+  .aim-srcs div:not(.you) { opacity: .55; }
+  .aim-srcs small { display: flex; align-items: center; gap: 5px; color: #4d5156; margin-bottom: 4px; font-size: 10px; }
+  .aim-srcs .g-fav { width: 16px; height: 16px; font-size: 8px; }
+  .aim-ask { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #dadce0; border-radius: 24px; padding: 9px 14px; font-size: 12px; color: #5f6368; }
+  .aim-ask svg { width: 15px; height: 15px; }
+
+  .ig-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 10px; font-size: 15px; }
+  .ig-bar span { display: flex; gap: 14px; } .ig-bar svg { width: 21px; height: 21px; }
+  .ig-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; align-items: center; padding: 9px 8px 14px; background: #fff; border-top: 1px solid #efefef; color: #262626; }
+  .ig-nav svg { width: 20px; height: 20px; }
+  .ig-nav.dark { background: #000; border-top-color: #222; color: #fff; }
+  .ig-me { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #f58529, #dd2a7b); }
+  .tp-screen.ig { padding-bottom: 50px; }
+  .ig-media { aspect-ratio: auto; height: 210px; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889) !important; }
+  .reel-rail { bottom: 160px !important; }
+  .reel-foot { bottom: 56px !important; }
+  /* ===== 2b. Advertising section ===== */
+  .tp-ads { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+  .tp-anatomy { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+  #advertising.tp-sec { padding: 64px 0; }
+  .tp-anatomy li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .tp-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.8rem; }
+  .tp-anatomy b { display: block; font-size: 1rem; margin-bottom: 2px; }
+  .tp-anatomy div > span { color: var(--tp-muted); font-size: 0.94rem; line-height: 1.55; }
+  .tp-ads-note { margin: 18px auto 0; max-width: 380px; padding: 14px 16px; border-radius: 12px; background: rgba(227,176,79,0.08); border: 1px solid rgba(227,176,79,0.28); color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; }
+  .tp-admock { position: relative; width: 100%; max-width: 380px; margin: 0 auto; background: #fff; color: #1c1e21; border-radius: 16px; padding: 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 40px 80px -40px rgba(73,184,137,.4); }
+  .tp-admock .m-post-head b { font-size: 13px; }
+  .tp-admock p { margin: 0 0 10px; }
+  .tp-admock .m-creative { aspect-ratio: 16 / 9; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); }
+  .tp-mk { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.75rem; box-shadow: 0 0 0 4px rgba(73,184,137,.25); }
+  .tp-ads-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+  .tp-where { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; }
+  #where-to-advertise.tp-sec { padding: 56px 0; }
+  .tp-where h3 { font-size: 1rem; margin: 0 0 6px; }
+  .tp-where p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.55; margin: 0; }
+  .tp-where-h { grid-column: 1 / -1; font-size: clamp(1.4rem, 2vw, 1.75rem) !important; margin: 0 0 -4px !important; }
+  @media (max-width: 900px) {
+    .tp-ads { grid-template-columns: 1fr; gap: 40px; }
+    .tp-where { grid-template-columns: 1fr 1fr; gap: 22px; }
+  }
+  @media (max-width: 560px) { .tp-where { grid-template-columns: 1fr; } }
+
+  /* ===== Who we work with ===== */
+  #who.tp-sec { padding: 56px 0; }
+  .tp-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin-top: 24px; }
+  .tp-who div { padding-top: 14px; border-top: 1px solid var(--tp-line); }
+  .tp-who h3 { font-size: 1rem; margin: 0 0 4px; }
+  .tp-who p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.5; margin: 0; }
+
+  /* ===== When to advertise (chart) ===== */
+  .tp-when { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  .tp-chart { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 22px 22px 16px; }
+  .tp-chart-title { font-size: 0.95rem; font-weight: 700; margin: 0 0 2px; }
+  .tp-chart-sub { font-size: 0.8rem; color: var(--tp-muted); margin: 0 0 34px; }
+  .tp-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 220px; align-items: end; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .tp-bars::before, .tp-bars::after { content: ""; position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,.07); }
+  .tp-bars::before { bottom: 50%; } .tp-bars::after { bottom: 100%; }
+  .tp-bar { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+  .tp-bar i { display: block; width: 62%; min-height: 3px; border-radius: 4px 4px 0 0; background: var(--accent); opacity: .55; transition: opacity .15s ease; }
+  .tp-bar.peak i { opacity: 1; }
+  .tp-bar:hover i, .tp-bar:focus-visible i { opacity: 1; }
+  .tp-bar .tp-tip { position: absolute; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #1d1d27; border: 1px solid var(--tp-line); color: var(--text); font-size: 0.75rem; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+  .tp-bar:hover .tp-tip, .tp-bar:focus-visible .tp-tip { opacity: 1; }
+  .tp-bar .tp-lbl { position: absolute; bottom: calc(var(--h) + 6px); font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .tp-bar:hover .tp-lbl, .tp-bar:focus-visible .tp-lbl { opacity: 0; }
+  .tp-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 6px; }
+  .tp-months span { text-align: center; font-size: 0.72rem; color: var(--tp-muted); }
+  .tp-events { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 10px; }
+  .tp-events span { font-size: 0.7rem; line-height: 1.25; color: var(--text-secondary); padding-left: 5px; }
+  .tp-events span:not(:empty) { border-left: 2px solid var(--tp-seat); }
+  .tp-chart-note { font-size: 0.74rem; color: var(--tp-muted); margin: 14px 0 0; }
+  .tp-when-points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .tp-when-points li { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.55; }
+  .tp-when-points b { color: var(--text); }
+  .tp-sr-table { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ===== New centre checklist ===== */
+  .tp-newc { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  #new-centre.tp-sec { padding: 56px 0; }
+  .tp-steps-list { list-style: none; margin: 0; padding: 0; counter-reset: nc; display: grid; gap: 0; }
+  .tp-steps-list li { counter-increment: nc; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--tp-line); }
+  .tp-steps-list li:last-child { border-bottom: 1px solid var(--tp-line); }
+  .tp-steps-list li::before { content: counter(nc); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+  .tp-steps-list b { display: block; font-size: 0.98rem; margin-bottom: 1px; }
+  .tp-steps-list span { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.45; }
+  .tp-steps-list a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== Byline ===== */
+
+  @media (max-width: 900px) {
+    .tp-who { grid-template-columns: 1fr 1fr; }
+    .tp-when, .tp-newc { grid-template-columns: 1fr; gap: 32px; }
+    .tp-events span { font-size: 0.62rem; }
+  }
+  @media (max-width: 560px) {
+    .tp-who { grid-template-columns: 1fr; }
+    .tp-chart { padding: 18px 12px 14px; }
+    .tp-months span { font-size: 0.62rem; }
+    .tp-events { grid-template-columns: repeat(4, 1fr); }
+    .tp-events span:empty { display: none; }
+  }
+
+  /* ===== 3. Proof ===== */
+  .tp-proof { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .tp-browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--tp-line); background: var(--tp-surface); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+  .tp-browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--tp-line); }
+  .tp-browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .tp-browser-bar span { margin-left: 10px; font-size: 0.75rem; color: var(--tp-muted); }
+  .tp-browser img { display: block; width: 100%; height: auto; }
+  .tp-number { font-size: clamp(4.5rem, 9vw, 7rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tp-number-label { font-size: 1.2rem; font-weight: 700; margin: 10px 0 12px; }
+  .tp-proof p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 14px; }
+  .tp-clients { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--tp-line); }
+  .tp-clients p { font-size: 0.86rem; color: var(--tp-muted); margin: 0 0 14px; }
+  .tp-clients div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .tp-clients img { height: 44px; width: auto; max-width: 120px; object-fit: contain; }
+  .tp-reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; }
+  #why-us.tp-sec { padding: 64px 0; }
+  .tp-reasons h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .tp-reasons p { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
+  /* ===== 4. Funnel as a progress line ===== */
+  .tp-funnel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 52px; }
+  .tp-funnel-head .tp-lede { max-width: 42ch; }
+  .tp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; position: relative; counter-reset: st; }
+  .tp-steps::before, .tp-steps::after { content: ""; position: absolute; top: 17px; left: 18px; right: calc((100% - 112px) / 5 - 18px); height: 2px; background: var(--tp-line); }
+  .tp-steps::after { background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.4,0,.2,1); }
+  .tp-steps.is-on::after { transform: scaleX(1); }
+  .tp-step { position: relative; z-index: 1; counter-increment: st; }
+  .tp-step::before {
+    content: counter(st); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--tp-line); color: var(--tp-muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 18px;
+    transition: border-color .3s ease, color .3s ease, background .3s ease;
+  }
+  .tp-steps.is-on .tp-step::before { border-color: var(--accent); color: var(--accent); }
+  .tp-steps.is-on .tp-step:nth-child(1)::before { transition-delay: 0s; }
+  .tp-steps.is-on .tp-step:nth-child(2)::before { transition-delay: .35s; }
+  .tp-steps.is-on .tp-step:nth-child(3)::before { transition-delay: .7s; }
+  .tp-steps.is-on .tp-step:nth-child(4)::before { transition-delay: 1.05s; }
+  .tp-steps.is-on .tp-step:nth-child(5)::before { transition-delay: 1.4s; background: var(--accent); color: #06140e; }
+  .tp-step h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  .tp-step p { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.5; margin: 0 0 12px; }
+  .tp-step .tp-we { font-size: 0.88rem; color: var(--text); line-height: 1.5; padding-top: 10px; border-top: 1px dashed var(--tp-line); margin: 0; }
+  .tp-step .tp-we b { color: var(--accent); font-weight: 600; }
+
+  /* ===== 5. FAQ: heading left, answers right ===== */
+  .tp-faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .tp-faq-aside { position: sticky; top: 110px; }
+  .tp-faq-aside p { color: var(--tp-muted); margin: 0; line-height: 1.6; }
+  .tp-faq-list details { border-bottom: 1px solid var(--tp-line); }
+  .tp-faq-list details:first-child { border-top: 1px solid var(--tp-line); }
+  .tp-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; font-weight: 600; font-size: 1.02rem; }
+  .tp-faq-list summary::-webkit-details-marker { display: none; }
+  .tp-faq-list summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+  .tp-faq-list details[open] summary::after { transform: rotate(45deg); }
+  .tp-faq-list .tp-ans { padding: 0 4px 20px; color: var(--text-secondary); line-height: 1.7; max-width: 64ch; }
+  .tp-faq-list .tp-ans a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== 6. Related ===== */
+  .tp-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding: 40px 0; border-top: 1px solid var(--tp-line); }
+  .tp-related h2 { flex-basis: 100%; font-size: 1rem; letter-spacing: 0; margin: 0 0 4px; color: var(--tp-muted); font-weight: 600; }
+  .tp-related a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-accent); padding-bottom: 2px; }
+  .tp-related a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== One section = one screen (desktop) ===== */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .tp > .tp-sec { min-height: calc(100svh - 73px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px !important; padding-bottom: 40px !important; box-sizing: border-box; }
+    .tp > .tp-sec > .tp-wrap { width: 100%; }
+    .tp > #who.tp-sec, .tp > #where-to-advertise.tp-sec, .tp > #why-us.tp-sec { min-height: 0; padding-top: 56px !important; padding-bottom: 56px !important; }
+    .tp > .tp-sec > .tp-phone-cap { width: 100%; }
+  }
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .tp-phone { width: 244px; height: 456px; border-radius: 38px; }
+    .tp-ads-note { margin-top: 12px; padding: 10px 14px; font-size: 0.86rem; }
+    .tp-ads-cap { margin-top: 8px; }
+    .tp-screen { border-radius: 30px; }
+    .tp-ch { grid-template-columns: minmax(0, 1fr) 250px minmax(0, 0.95fr); }
+    .tp-tab { padding: 9px 12px; }
+    .tp-tabs { margin-top: 18px; }
+    .tp-admock .m-creative { aspect-ratio: 2 / 1; }
+    .tp-anatomy { gap: 8px; margin-top: 16px; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .tp-ch { grid-template-columns: 286px 1fr; gap: 40px; }
+    .tp-ch-intro { grid-column: 1 / -1; }
+    .tp-tabs { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .tp-tab { width: auto; white-space: nowrap; border-color: var(--tp-line); }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 2; grid-row: 2; }
+    .tp-challenge, .tp-proof { gap: 48px; }
+  }
+  @media (max-width: 900px) {
+    .tp-sec { padding: 64px 0; }
+    .tp-challenge, .tp-proof, .tp-faq { grid-template-columns: 1fr; }
+    .tp-faq-aside { position: static; }
+    .tp-reasons { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+    .tp-funnel-head { display: block; margin-bottom: 36px; }
+    .tp-steps { grid-template-columns: 1fr; gap: 22px; padding-left: 52px; }
+    .tp-steps::before, .tp-steps::after { top: 18px; bottom: 18px; left: 17px; right: auto; width: 2px; height: auto; }
+    .tp-steps::after { transform: scaleY(0); transform-origin: top; }
+    .tp-steps.is-on::after { transform: scaleY(1); }
+    .tp-step::before { position: absolute; left: -52px; top: -6px; margin: 0; }
+  }
+  @media (max-width: 700px) {
+    .tp-wrap { padding: 0 16px; }
+    .tp-ch { grid-template-columns: 1fr; }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 1; grid-row: 3; }
+    .tp-phone { width: 260px; height: 520px; }
+    .tp-number { font-size: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-screen { animation: none; }
+    .tp-steps::after, .tp-step::before { transition: none !important; }
+  }
+
+  /* ===== PRESCHOOL PAGE ===== */
+  .ps-near { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
+  .ps-vols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 28px 0 0; }
+  .ps-vols div { padding: 18px 18px 16px; border-radius: 16px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.7); }
+  .ps-vols div:first-child { border-color: rgba(57,187,157,.45); background: linear-gradient(150deg, rgba(57,187,157,.18), rgba(16,16,23,.8)); }
+  .ps-vols dt { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .ps-vols dd { margin: 8px 0 0; color: var(--text-secondary); font-size: .9rem; line-height: 1.45; }
+  .ps-vols dd span { display: block; color: var(--tp-muted); font-size: .8rem; margin-top: 2px; }
+  .ps-wins { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .ps-wins li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-secondary); line-height: 1.5; font-size: .96rem; }
+  .ps-wins svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--accent); color: #0b0f14; margin-top: 1px; }
+  .ps-wins b { color: var(--text); display: block; }
+  .ps-phone-wrap { display: grid; justify-items: center; gap: 14px; }
+  .ps-cap { color: var(--tp-muted); font-size: .82rem; text-align: center; margin: 0; }
+
+  .ps-proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; }
+  .ps-proof h2 { margin: 0 0 18px; }
+  .ps-proof .tp-lede { max-width: 44ch; }
+  .ps-proof-set { list-style: none; margin: 26px 0 30px; padding: 0; display: grid; gap: 12px; }
+  .ps-proof-set li { display: flex; gap: 12px; align-items: baseline; color: var(--text-secondary); line-height: 1.5; }
+  .ps-proof-set li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .ps-proof-set b { color: var(--text); font-weight: 600; }
+  .ps-rep { background: #fff; color: #1f2328; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06); }
+  .ps-rep-bar { display: flex; align-items: center; gap: 6px; padding: 11px 16px; background: #f1f3f4; }
+  .ps-rep-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d0d3d6; }
+  .ps-rep-bar em { font-style: normal; font-size: .76rem; color: #5f6368; margin-left: 10px; }
+  .ps-rep-body { padding: 26px 28px 28px; }
+  .ps-rep-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  .ps-rep-top b { font-size: 1.08rem; }
+  .ps-rep-top span { font-size: .8rem; color: #6b7280; }
+  .ps-rep-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ps-rep-kpi { border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px 18px 16px; }
+  .ps-rep-kpi small { display: block; font-size: .8rem; color: #6b7280; line-height: 1.35; }
+  .ps-rep-kpi strong { display: block; margin-top: 8px; font-size: clamp(2.2rem, 3.4vw, 2.9rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #1f8f6a; }
+  .ps-rep-src { margin-top: 18px; border-top: 1px solid #eef0f2; padding-top: 16px; }
+  .ps-rep-src small { display: block; font-size: .78rem; color: #6b7280; margin-bottom: 10px; }
+  .ps-rep-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ps-rep-chips span { font-size: .8rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #e8f6f0; color: #17694f; }
+  .ps-rep-list { margin-top: 16px; display: grid; gap: 8px; }
+  .ps-rep-row { display: grid; grid-template-columns: 104px minmax(0,1fr) auto; align-items: center; gap: 12px; font-size: .82rem; padding: 9px 12px; border-radius: 10px; background: #f7f8f9; }
+  .ps-rep-row b { font-weight: 600; }
+  .ps-rep-row span { color: #6b7280; }
+  .ps-rep-row em { font-style: normal; font-size: .72rem; font-weight: 600; color: #17694f; background: #e8f6f0; padding: 3px 8px; border-radius: 999px; }
+
+  .ps-ages { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 34px; }
+  .ps-age { position: relative; padding: 26px 22px 22px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.7); display: flex; flex-direction: column; }
+  .ps-age-range { display: inline-block; align-self: flex-start; padding: 5px 10px; border-radius: 99px; background: var(--accent-dim); color: var(--accent); font-size: .78rem; font-weight: 700; margin-bottom: 14px; }
+  .ps-age h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .ps-age p { margin: 0 0 18px; color: var(--text-secondary); line-height: 1.55; font-size: .94rem; }
+  .ps-age-q { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--tp-line); color: var(--tp-muted); font-size: .84rem; line-height: 1.45; }
+  .ps-age-q b { display: block; color: var(--text); font-size: .92rem; margin-bottom: 2px; }
+
+  .ps-path { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; margin-top: 34px; align-items: start; }
+  .ps-step { display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .ps-step .tp-phone { width: 214px; height: 410px; text-align: left; }
+  .ps-step .ig-media { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.7)), url('/images/student-care-hero.webp') 60% 40%/cover !important; }
+  .ps-path { margin-top: 26px; }
+  #visit .tp-phone-cap { margin-top: 18px; }
+  .tp > #results.tp-sec { min-height: 0 !important; padding-top: 72px !important; padding-bottom: 72px !important; }
+  @media (min-width: 1001px) and (max-height: 800px) { .ps-step .tp-phone { transform: scale(.7); transform-origin: top center; margin-bottom: -123px; } .ps-step { gap: 12px; } .ps-path { margin-top: 18px; } #visit .tp-phone-cap { margin-top: 10px; } .tp-faq-list summary { padding: 12px 4px; } }
+  .ps-step h3 { margin: 0; font-size: 1.08rem; }
+  .ps-step p { margin: 0; color: var(--text-secondary); font-size: .92rem; line-height: 1.5; max-width: 30ch; }
+  .wa-screen { background: #efe7dd; display: flex; flex-direction: column; height: 100%; }
+  .wa-top { display: flex; align-items: center; gap: 10px; padding: 34px 12px 10px; background: #075e54; color: #fff; }
+  .wa-top .ig-av { width: 28px; height: 28px; }
+  .wa-top b { font-size: 13px; display: block; } .wa-top small { font-size: 10px; opacity: .8; }
+  .wa-body { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .wa-msg { max-width: 82%; padding: 7px 9px 5px; border-radius: 8px; font-size: 11.5px; line-height: 1.4; color: #111; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  .wa-msg.me { align-self: flex-end; background: #d9fdd3; }
+  .wa-msg small { display: block; text-align: right; color: #667781; font-size: 9px; margin-top: 2px; }
+  .wa-bar { display: flex; gap: 8px; padding: 8px; } .wa-bar span { flex: 1; background: #fff; border-radius: 99px; padding: 8px 12px; font-size: 11px; color: #8696a0; } .wa-bar i { width: 32px; height: 32px; border-radius: 50%; background: #00a884; }
+
+  #near-me { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  #results { --gx1: 15%; --gy1: 20%; --gx2: 90%; --gy2: 80%; }
+  #checks { --gx1: 80%; --gy1: 80%; --gx2: 10%; --gy2: 15%; }
+  #visit { --gx1: 50%; --gy1: 100%; --gx2: 90%; --gy2: 0%; }
+  #when-to-advertise .tp-when { gap: 72px; }
+  #when-to-advertise .tp-lede { margin-top: 18px; }
+  #when-to-advertise .tp-when-points { margin-top: 32px; gap: 20px; }
+  #when-to-advertise .tp-when-points li { font-size: 1rem; line-height: 1.6; }
+  #when-to-advertise .tp-chart { padding: 32px 32px 26px; border-radius: 20px; }
+  #when-to-advertise .tp-chart-title { font-size: 1.05rem; margin-bottom: 6px; }
+  #when-to-advertise .tp-chart-sub { font-size: .86rem; line-height: 1.5; margin-bottom: 44px; }
+  #when-to-advertise .tp-bars { height: 250px; gap: 6px; }
+  #when-to-advertise .tp-months { margin-top: 12px; gap: 6px; }
+  #when-to-advertise .tp-events { margin-top: 16px; gap: 6px; }
+  #when-to-advertise .tp-events span { font-size: .76rem; }
+  @media (max-width: 1000px) {
+    .ps-near { grid-template-columns: minmax(0,1fr); gap: 36px; }
+    .ps-proof { grid-template-columns: minmax(0,1fr); gap: 40px; }
+    .ps-rep { transform: none; }
+    .ps-ages { grid-template-columns: 1fr 1fr; }
+    .ps-path { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  }
+  @media (max-width: 560px) { .ps-rep-body { padding: 20px 18px 20px; } .ps-rep-top { display: block; } .ps-rep-top span { display: block; margin-top: 4px; } .ps-rep-kpis { gap: 10px; } .ps-rep-kpi { padding: 14px; } .ps-rep-row { grid-template-columns: minmax(0,1fr) auto; } .ps-rep-row b { display: none; } }
+  @media (max-width: 560px) { .ps-vols, .ps-wins, .ps-ages { grid-template-columns: minmax(0,1fr); } }
+
+  .sc-est { margin: 0; padding: 28px 28px 22px; border-radius: 20px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.7); }
+  .sc-est-title { margin: 0 0 4px; font-weight: 700; font-size: 1.02rem; }
+  .sc-est-sub { margin: 0 0 20px; color: var(--tp-muted); font-size: .84rem; line-height: 1.5; }
+  .sc-est ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .sc-est li { display: grid; grid-template-columns: 104px minmax(0,1fr) 44px; align-items: center; gap: 12px; font-size: .9rem; color: var(--text-secondary); }
+  .sc-est li span.bar { height: 12px; border-radius: 0 4px 4px 0; background: rgba(57,187,157,.55); width: var(--w); }
+  .sc-est li:first-child span.bar { background: var(--accent); }
+  .sc-est li b { color: var(--text); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  #results .ps-rep-row.sc-row { grid-template-columns: minmax(0,1fr) auto; }
+  #results .ps-rep-kpi { display: flex; flex-direction: column; }
+  #results .ps-rep-kpi strong { margin-top: auto; padding-top: 8px; }
+  .sc-note { margin: 16px 0 0; color: var(--tp-muted); font-size: .84rem; line-height: 1.5; }
+  .sc-steps { list-style: none; counter-reset: s; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+  .sc-steps li { counter-increment: s; padding: 24px 22px 22px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.7); }
+  .sc-steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); font-weight: 700; font-size: .9rem; margin-bottom: 14px; }
+  .sc-steps b { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: 6px; }
+  .sc-steps span { color: var(--text-secondary); font-size: .93rem; line-height: 1.55; }
+  #new-centre { --gx1: 20%; --gy1: 80%; --gx2: 85%; --gy2: 20%; }
+  #near-school { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  @media (min-width: 1001px) and (max-height: 800px) { .sc-est { padding: 22px 24px 18px; } .sc-est ol { gap: 6px; } .sc-est-sub { margin-bottom: 14px; } }
+  @media (min-width: 1001px) and (max-height: 800px) { .tp > #results.tp-sec { padding-top: 48px !important; padding-bottom: 48px !important; } #results .ps-proof-set { margin: 20px 0 24px; gap: 8px; } }
+  @media (max-width: 1000px) { .sc-steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .sc-steps { grid-template-columns: minmax(0,1fr); } .sc-est { padding: 22px 18px 18px; } .sc-est li { grid-template-columns: 92px minmax(0,1fr) 40px; gap: 8px; } }
+</style>
+
+<div class="tp">
+
+  <!-- ===== NEAR SCHOOL (Keyword Planner 9 Dec 2026) ===== -->
+  <section class="tp-sec" id="near-school" aria-labelledby="sc-near-h">
+    <div class="tp-wrap ps-near">
+      <div>
+        <h2 id="sc-near-h">Parents search <span class="highlight">near home and school</span></h2>
+        <p class="tp-lede">Student care has to fit the school run. So parents search "near me" or by estate, and pick a centre close to their child's primary school.</p>
+        <dl class="ps-vols">
+          <div><dt>1,500</dt><dd>"student care near me"<span>searches a month</span></dd></div>
+          <div><dt>1,100</dt><dd>searches by estate<span>across 9 estates a month</span></dd></div>
+          <div><dt>230</dt><dd>"student care subsidy"<span>searches a month</span></dd></div>
+        </dl>
+        <ul class="ps-wins">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>The schools you pick up from</b>Named on your site, profile and ads.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>A page for each estate</b>For parents who search by area.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Fees after subsidy</b>What a family actually pays.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Hours and holiday care</b>Working parents check these first.</span></li>
+        </ul>
       </div>
-      <div class="section-content reveal">
-        <p>Student care is a high-trust, hyper-local decision made under time pressure. The centre a parent finds and trusts first, near their home or their child's school, wins the place.</p>
+      <figure class="sc-est">
+        <p class="sc-est-title">Searches for student care by estate</p>
+        <p class="sc-est-sub">"Student care [estate]", average a month, Nov 2025 to Oct 2026.</p>
+        <ol><li><span>Tampines</span><span class="bar" style="--w:100%"></span><b>230</b></li><li><span>Yishun</span><span class="bar" style="--w:87%"></span><b>200</b></li><li><span>Punggol</span><span class="bar" style="--w:61%"></span><b>140</b></li><li><span>Jurong West</span><span class="bar" style="--w:52%"></span><b>120</b></li><li><span>Sengkang</span><span class="bar" style="--w:43%"></span><b>100</b></li><li><span>Hougang</span><span class="bar" style="--w:39%"></span><b>90</b></li><li><span>Woodlands</span><span class="bar" style="--w:35%"></span><b>80</b></li><li><span>Bukit Batok</span><span class="bar" style="--w:26%"></span><b>60</b></li><li><span>Pasir Ris</span><span class="bar" style="--w:26%"></span><b>60</b></li></ol>
+        <p class="sc-note">Parents in Singapore say "student care". Searches for "after school care" barely register.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS (MapleBear Junior Club Sengkang, Meta export 1 Sep-30 Nov 2026, unnamed; excludes client-built Promo campaign) ===== -->
+  <section class="tp-sec tp-sec--alt" id="results" aria-labelledby="sc-res-h">
+    <div class="tp-wrap ps-proof">
+      <div>
+        <h2 id="sc-res-h">What it did for a <span class="highlight">student care centre</span></h2>
+        <p class="tp-lede">A premium student care centre in Sengkang wanted more enquiries from families in the estate. Here is what we did.</p>
+        <ul class="ps-proof-set">
+          <li><span><b>Facebook and Instagram ads</b> for families in Sengkang</span></li>
+          <li><span><b>Seasonal campaigns</b> for the PSLE period and holiday camps</span></li>
+          <li><span><b>Enquiry tracking</b>, so every enquiry is counted</span></li>
+        </ul>
+        <a class="btn btn-primary" href="/contact/">Book Your Consultation</a>
       </div>
-      <div class="service-details-grid challenge-grid-v2" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>It's Won on Proximity &amp; Trust</h3>
-            <p>Parents choose the centre near their block or their child's primary school, run by people they trust with homework, meals and safety. If you're not visible there, the nearer centre wins.</p>
+      <div class="ps-rep" role="img" aria-label="Report showing 80 parent enquiries in three months and over 33,000 parents reached in Sengkang">
+        <div class="ps-rep-bar"><i></i><i></i><i></i><em>Quarterly report</em></div>
+        <div class="ps-rep-body">
+          <div class="ps-rep-top"><b>Student care centre, Sengkang</b><span>September to November</span></div>
+          <div class="ps-rep-kpis">
+            <div class="ps-rep-kpi"><small>Parent enquiries</small><strong>80</strong></div>
+            <div class="ps-rep-kpi"><small>Parents reached</small><strong>33,000+</strong></div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Parents Search Locally, Urgently</h3>
-            <p>'Student care near [school]', 'after school care [estate]', 'MOE-registered student care' — local, high-intent searches. If your profile and pages don't answer them, you're invisible.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Your Strengths Go Unsaid</h3>
-            <p>Homework supervision, healthy meals, MOE registration, safe pick-up — the reassurances that close a parent are usually buried, not led with.</p>
+          <div class="ps-rep-list" aria-hidden="true">
+            <div class="ps-rep-row sc-row"><span>Primary 1 next year</span><em>Enquiry</em></div>
+            <div class="ps-rep-row sc-row"><span>P3, after school and holidays</span><em>Enquiry</em></div>
+            <div class="ps-rep-row sc-row"><span>P6, PSLE holiday camp</span><em>Enquiry</em></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== SIX CHANNELS ========== -->
-  <section class="section" id="sub-services" style="background: var(--bg-alt);" aria-label="Marketing channels for student care centres">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">What We Deliver</p>
-        <h2>Six <span class="highlight">Marketing Channels</span> Every Student Care Centre <span class="highlight">Needs</span></h2>
+  <!-- ===== WHEN ===== -->
+  <section class="tp-sec" id="when-to-advertise" aria-labelledby="tp-when-h">
+    <div class="tp-wrap tp-when">
+      <div>
+        <h2 id="tp-when-h"><span class="highlight">When</span> do parents look for student care?</h2>
+        <p class="tp-lede">Searches are highest in October, when families plan the next school year, and lowest in May.</p>
+        <ul class="tp-when-points">
+          <li><b>October:</b> the busiest month, at about 6,100 searches. Parents lock in care before the new year.</li>
+          <li><b>January:</b> about 5,200, as school starts and plans change.</li>
+          <li><b>July and August:</b> a third rise during Primary 1 registration, when parents of next year's P1 children start looking.</li>
+        </ul>
       </div>
-      <div class="section-content reveal">
-        <p>Each channel does a different job in the same journey — from a parent's first local search to a booked centre visit.</p>
+      <figure class="tp-chart" style="margin:0">
+        <p class="tp-chart-title">Monthly Google searches for student care in Singapore</p>
+        <p class="tp-chart-sub">19 searches combined, like "student care near me", "student care subsidy" and "student care tampines". Nov 2025 to Oct 2026.</p>
+        <div class="tp-bars" role="img" aria-label="Bar chart: searches peak in October at about 6,100 and are lowest in May at about 2,600."><span class="tp-bar" tabindex="0" style="--h:68.3%"><i style="height:68.3%"></i><span class="tp-tip">Nov 2025: about 4,100 searches</span></span><span class="tp-bar" tabindex="0" style="--h:56.7%"><i style="height:56.7%"></i><span class="tp-tip">Dec 2025: about 3,400 searches</span></span><span class="tp-bar" tabindex="0" style="--h:85.8%"><i style="height:85.8%"></i><span class="tp-tip">Jan 2026: about 5,200 searches</span></span><span class="tp-bar" tabindex="0" style="--h:50.9%"><i style="height:50.9%"></i><span class="tp-tip">Feb 2026: about 3,100 searches</span></span><span class="tp-bar" tabindex="0" style="--h:58.7%"><i style="height:58.7%"></i><span class="tp-tip">Mar 2026: about 3,600 searches</span></span><span class="tp-bar" tabindex="0" style="--h:55.0%"><i style="height:55.0%"></i><span class="tp-tip">Apr 2026: about 3,300 searches</span></span><span class="tp-bar" tabindex="0" style="--h:43.6%"><i style="height:43.6%"></i><span class="tp-tip">May 2026: about 2,600 searches</span><span class="tp-lbl">2,600</span></span><span class="tp-bar" tabindex="0" style="--h:51.7%"><i style="height:51.7%"></i><span class="tp-tip">Jun 2026: about 3,100 searches</span></span><span class="tp-bar" tabindex="0" style="--h:78.8%"><i style="height:78.8%"></i><span class="tp-tip">Jul 2026: about 4,800 searches</span></span><span class="tp-bar" tabindex="0" style="--h:73.1%"><i style="height:73.1%"></i><span class="tp-tip">Aug 2026: about 4,400 searches</span></span><span class="tp-bar" tabindex="0" style="--h:53.6%"><i style="height:53.6%"></i><span class="tp-tip">Sep 2026: about 3,200 searches</span></span><span class="tp-bar peak" tabindex="0" style="--h:100.0%"><i style="height:100.0%"></i><span class="tp-tip">Oct 2026: about 6,100 searches</span><span class="tp-lbl">6,100</span></span></div>
+        <div class="tp-months" aria-hidden="true"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        <div class="tp-events" aria-hidden="true"><span></span><span></span><span>School starts</span><span></span><span></span><span></span><span></span><span></span><span>P1 registration</span><span></span><span></span><span>Next-year planning</span></div>
+        <table class="tp-sr-table"><caption>Monthly Google searches for student care in Singapore (19 searches combined)</caption><thead><tr><th>Month</th><th>Searches</th></tr></thead><tbody><tr><td>Nov 2025</td><td>4,100</td></tr><tr><td>Dec 2025</td><td>3,400</td></tr><tr><td>Jan 2026</td><td>5,200</td></tr><tr><td>Feb 2026</td><td>3,100</td></tr><tr><td>Mar 2026</td><td>3,600</td></tr><tr><td>Apr 2026</td><td>3,300</td></tr><tr><td>May 2026</td><td>2,600</td></tr><tr><td>Jun 2026</td><td>3,100</td></tr><tr><td>Jul 2026</td><td>4,800</td></tr><tr><td>Aug 2026</td><td>4,400</td></tr><tr><td>Sep 2026</td><td>3,200</td></tr><tr><td>Oct 2026</td><td>6,100</td></tr></tbody></table>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== WHAT PARENTS CHECK ===== -->
+  <section class="tp-sec tp-sec--alt" id="checks" aria-labelledby="sc-chk-h">
+    <div class="tp-wrap">
+      <div class="hp-ind-head">
+        <h2 id="sc-chk-h">What working parents <span class="highlight">check first</span></h2>
+        <p class="tp-lede">They are trusting you with their child every afternoon. These four questions decide whether they call.</p>
       </div>
-      <div class="service-details-grid deliver-grid">
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-local-seo.webp');">
-          <div class="service-detail-card__content">
-            <h3>Search &amp; Local SEO</h3>
-            <p>Own 'student care near [school/estate]' searches with local SEO and a Google Business Profile built for the Maps three-pack.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-ai.webp');">
-          <div class="service-detail-card__content">
-            <h3>AI Search &amp; GEO</h3>
-            <p>Get named when a working parent asks an AI for a trustworthy student care centre near their home or their child's school.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-google-ads.webp');">
-          <div class="service-detail-card__content">
-            <h3>Google Ads</h3>
-            <p>Capture high-intent local searches timed to enrolment windows, geo-targeted to the schools and estates you actually serve.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-reels-video.webp');">
-          <div class="service-detail-card__content">
-            <h3>Social Content</h3>
-            <p>A warm feed of daily routines, meals, activities and safe pick-up that reassures a parent leaving their child in your care.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-graphic-design.webp');">
-          <div class="service-detail-card__content">
-            <h3>Brand &amp; Positioning</h3>
-            <p>Positioning around trust, supervision quality and MOE registration — the signals that justify your fee over a cheaper option.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-business-website.webp');">
-          <div class="service-detail-card__content">
-            <h3>Website That Converts</h3>
-            <p>A <a href="/student-care-website-singapore/">student care website</a> with programme, meals, hours, safety and an easy visit booking.</p>
-          </div>
-        </div>
+      <div class="ps-ages">
+        <article class="ps-age"><span class="ps-age-range">Location</span><h3>Near the school</h3><p>Is the centre close to the primary school, or does it pick up from there? Name every school you serve.</p><div class="ps-age-q"><b>"student care near me"</b>about 1,500 searches a month</div></article>
+        <article class="ps-age"><span class="ps-age-range">Cost</span><h3>Fees after subsidy</h3><p>Families compare what they will pay after the SCFA subsidy, not the full fee. Show an example.</p><div class="ps-age-q"><b>"student care subsidy"</b>about 230 searches a month</div></article>
+        <article class="ps-age"><span class="ps-age-range">Hours</span><h3>Hours and holidays</h3><p>Open until 7pm? Full days in the school holidays? Working parents rule centres out on this.</p><div class="ps-age-q"><b>"student care fees singapore"</b>searched most in October</div></article>
+        <article class="ps-age"><span class="ps-age-range">The day</span><h3>Meals and homework</h3><p>Lunch, homework supervision and what fills the rest of the afternoon. Real photos beat a list.</p><div class="ps-age-q"><b>Shown on Google</b>photos and reviews on your profile</div></article>
       </div>
     </div>
   </section>
 
-  <!-- ========== WHY US ========== -->
-  <section class="section" id="why-us" aria-label="Why choose Jraft Creative for student care centres marketing">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Why Jraft Creative</p>
-        <h2>One <span class="highlight">Agency</span>, All Six <span class="highlight">Channels</span></h2>
+  <!-- ===== SEARCH TO VISIT ===== -->
+  <section class="tp-sec" id="visit" aria-labelledby="sc-visit-h">
+    <div class="tp-wrap">
+      <div class="hp-ind-head">
+        <h2 id="sc-visit-h">Student care advertising that ends in a <span class="highlight">centre visit</span></h2>
+        <p class="tp-lede">Parents don't enrol from an ad. They visit first. Every ad we run leads to a visit, and every visit is followed up until the family enrols.</p>
       </div>
-      <div class="section-content reveal">
-        <p>Most centres use separate vendors who never share what's converting. We run it as one system.</p>
+      <div class="ps-path">
+        <div class="ps-step">
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen ig">
+            <div class="ig-bar"><b>Feed</b><span></span></div>
+            <div class="ig-head"><span class="ig-av"></span><div><b>yourstudentcare</b><small>Sponsored</small></div><span class="ig-more">&middot;&middot;&middot;</span></div>
+            <div class="ig-media"><b>Places for next year</b><span>Pick-up from 3 primary schools</span><em>Open until 7pm, holiday care included</em></div>
+            <div class="ig-cta"><span>Book a visit</span><span>&rsaquo;</span></div>
+            <p class="ig-cap"><b>yourstudentcare</b> Lunch, homework time and a safe place to be after school. SCFA subsidy available. <span>more</span></p>
+          </div></div>
+          <h3>Ads to parents near your schools</h3>
+          <p>Facebook and Instagram ads shown to families around the primary schools you serve, before each peak.</p>
+        </div>
+        <div class="ps-step">
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen site" style="padding-top:30px">
+            <div class="site-url">yourstudentcare.sg</div>
+            <div class="m-site-nav">Your Student Care<span>&#8801;</span></div>
+            <div class="m-form">
+              <h4>Book a centre visit</h4>
+              <p>See the centre and meet the teachers.</p>
+              <div class="m-field"><label>Child's primary school</label><div>Your nearest school <span>&#8964;</span></div></div>
+              <div class="m-field"><label>Level next year</label><div>Primary 1 <span>&#8964;</span></div></div>
+              <div class="m-field"><label>Preferred day</label><div class="m-slots" style="border:0;padding:0"><span class="sel">Sat 10am</span><span>Wed 6pm</span></div></div>
+              <div class="m-submit">Book my visit</div>
+            </div>
+          </div></div>
+          <h3>A visit booked in one step</h3>
+          <p>A short form that asks for the child's school and level, so you know right away if you can take them.</p>
+        </div>
+        <div class="ps-step">
+          <div class="tp-phone" aria-hidden="true"><div class="tp-screen wa-screen" style="padding:0">
+            <div class="wa-top"><span class="ig-av"></span><div><b>Your Student Care</b><small>online</small></div></div>
+            <div class="wa-body">
+              <div class="wa-msg me">Hi, do you pick up from my son's school? He starts P1 next year.<small>20:14</small></div>
+              <div class="wa-msg">Yes, we pick up from there every day at dismissal. Would you like to visit on Saturday at 10am?<small>20:16</small></div>
+              <div class="wa-msg me">Yes please. Can we use the SCFA subsidy?<small>20:17</small></div>
+              <div class="wa-msg">Yes, we'll go through it with you on Saturday.<small>20:18</small></div>
+            </div>
+            <div class="wa-bar"><span>Message</span><i></i></div>
+          </div></div>
+          <h3>Follow-up on WhatsApp</h3>
+          <p>Same-day answers on pick-up, fees and subsidy, so parents don't move on to the next centre.</p>
+        </div>
       </div>
-      <div class="service-details-grid challenge-grid-v2" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Channels That Feed Each Other</h3>
-            <p>Ads show which schools and estates actually convert; that focuses the local SEO and the reassurance we publish. One team acts on it; separate vendors can't.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Measured on Enquiries, Not Clicks</h3>
-            <p>We track centre visits booked and how many become enrolled places — the number that fills your seats, not likes on a lunch photo.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>One Team, Every Channel</h3>
-            <p>Profile, site, local search and content are built together, so a 'student care near [school]' search meets your hours, meals, safety and a visit booking.</p>
-          </div>
-        </div>
-      </div>
+      <p class="tp-phone-cap" style="text-align:center">Example screens for illustration. "Your Student Care" stands in for your brand.</p>
     </div>
   </section>
 
-  <!-- ========== FUNNEL ========== -->
-  <section class="section" id="buyer-funnel" style="background: var(--bg-alt);" aria-label="How customers choose a student care centre">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Enrolment Funnel</p>
-        <h2>How Parents <span class="highlight">Choose a Student Care Centre</span></h2>
+  <!-- ===== NEW CENTRE ===== -->
+  <section class="tp-sec tp-sec--alt" id="new-centre" aria-labelledby="sc-new-h">
+    <div class="tp-wrap">
+      <div class="hp-ind-head">
+        <h2 id="sc-new-h">Opening a new student care centre? <span class="highlight">Start before the doors open</span></h2>
+        <p class="tp-lede">A new centre has no reviews and no word of mouth yet. These four steps fill the first intake.</p>
       </div>
-      <div class="section-content reveal" style="margin-bottom: 24px;">
-        <p>Every channel owns a stage — local search and AI decide whether you're considered, social and brand build trust, and the website turns interest into a booked visit.</p>
-      </div>
-      <ol class="renovation-funnel reveal">
-        <li class="funnel-stage"><h3>Discover</h3><p>A local search or a parent's recommendation</p></li>
-        <li class="funnel-stage"><h3>Validate</h3><p>Supervision, meals, safety and registration reassure</p></li>
-        <li class="funnel-stage"><h3>Compare</h3><p>Proximity to school, hours and fees weighed up</p></li>
-        <li class="funnel-stage"><h3>Visit</h3><p>A booked centre visit — the deciding moment</p></li>
-        <li class="funnel-stage"><h3>Enrol</h3><p>A place taken, then years of word of mouth</p></li>
+      <ol class="sc-steps">
+        <li><b>Get on Google Maps early</b><span>Set up your Business Profile before opening day, with the schools you serve, hours and photos of the space.</span></li>
+        <li><b>Put fees and subsidy on your site</b><span>A simple website with your fees, an SCFA example and a one-step visit form.</span></li>
+        <li><b>Hold an open house</b><span>Advertise it to parents near your schools in October or November for a January start.</span></li>
+        <li><b>Reply the same day</b><span>Follow up every enquiry on WhatsApp, then ask your first families for Google reviews.</span></li>
       </ol>
     </div>
   </section>
 
-  <!-- ========== FAQ ========== -->
-  <section class="section faq-section" id="faq" style="background: var(--bg-alt);" aria-label="Frequently asked questions about student care centres marketing">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">FAQ</p>
-        <h2>Student Care <span class="highlight">Marketing</span> — Questions Answered</h2>
+  <!-- ===== FAQ ===== -->
+  <section class="tp-sec" id="faq" aria-labelledby="tp-faq-h">
+    <div class="tp-wrap tp-faq">
+      <div class="tp-faq-aside">
+        <h2 id="tp-faq-h">Questions <span class="highlight">student care owners</span> ask</h2>
+        <p>Something else on your mind? <a class="tp-link" href="https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%20have%20a%20question%20about%20marketing%20my%20student%20care%20centre.">Ask us on WhatsApp</a>.</p>
       </div>
-      <div class="faq-list">
-        <details class="faq-item reveal reveal-d1">
-          <summary>What does marketing for a student care centre involve?</summary>
-          <div class="faq-answer"><p>Owning local and near-school search, being named by AI assistants, capturing paid demand geo-targeted to your catchment, reassuring parents on social, leading with trust and MOE-registration signals, and a website that converts a local search into a booked visit.</p></div>
+      <div class="tp-faq-list">
+        <details>
+          <summary>What does a student care marketing agency do?</summary>
+          <div class="tp-ans"><p>It fills places at your centre with working parents near the primary schools you pick up from. Ours runs Google search and Maps for the estates you serve, Facebook and Instagram ads before the October and January peaks, a website that makes the fees, subsidy and pick-up schools clear, and WhatsApp follow-up that books centre visits.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>We fill by word of mouth — why market?</summary>
-          <div class="faq-answer"><p>Referrals plateau and depend on your current families' networks. Marketing reaches the steady flow of parents newly needing after-school care near your centre each enrolment window.</p></div>
+        <details>
+          <summary>How do I get more enrolments for my student care centre?</summary>
+          <div class="tp-ans"><p>Be found where parents search: &quot;student care near me&quot; gets about 1,500 searches a month in Singapore, and parents also search by estate. Show the schools you pick up from, your hours and your fees after the SCFA subsidy on your website and Google profile, then advertise to parents near those schools before October, January and the Primary 1 registration period.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>How quickly does it work?</summary>
-          <div class="faq-answer"><p>Local SEO and Google Business Profile work often shows results in weeks; paid search produces enquiries within days. We prioritise the channels that fill your emptiest places fastest.</p></div>
+        <details>
+          <summary>When should a student care centre advertise?</summary>
+          <div class="tp-ans"><p>Searches peak in October, when parents plan for the next school year, and again in January when school starts. There is a third rise in July and August, during Primary 1 registration. Searches are lowest in May. Start ads a few weeks before each peak.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>Can you target parents near a specific primary school?</summary>
-          <div class="faq-answer"><p>Yes — that's central to student-care marketing. We focus spend and content on the exact schools and estates your centre serves, where proximity decides the choice.</p></div>
+        <details>
+          <summary>How do I market a new student care centre before it opens?</summary>
+          <div class="tp-ans"><p>Set up your Google Business Profile and website before opening day, with your address, the schools you serve, hours, fees and subsidy details. Then advertise an open house to parents near those schools, ideally in October or November for a January start, and follow up every enquiry on WhatsApp the same day.</p></div>
         </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>How do you measure success?</summary>
-          <div class="faq-answer"><p>Booked centre visits and cost per visit, then how many convert to enrolled places. Follower count is context, never the result.</p></div>
+        <details>
+          <summary>Should a student care centre mention the SCFA subsidy in its marketing?</summary>
+          <div class="tp-ans"><p>Yes. &quot;Student care subsidy&quot; gets about 230 searches a month, and many families decide on the cost after subsidy, not the full fee. Say clearly whether you are eligible for the Student Care Fee Assistance (SCFA) scheme and show an example of what a family might pay.</p></div>
+        </details>
+        <details>
+          <summary>How do parents choose a student care centre?</summary>
+          <div class="tp-ans"><p>Most start with distance from the child&#x27;s primary school, or whether the centre picks up from it. Then they compare hours, meals, homework support, holiday care and the fee after subsidy, read Google reviews, and visit one or two centres before enrolling.</p></div>
+        </details>
+        <details>
+          <summary>Do you work with student care centres that also run tuition or enrichment?</summary>
+          <div class="tp-ans"><p>Yes. We market the student care first, because that is what working parents search for, and present tuition or enrichment as part of the day. If you also run a separate tuition centre, we can market that on its own.</p></div>
+        </details>
+        <details>
+          <summary>How much does student care marketing cost?</summary>
+          <div class="tp-ans"><p>It depends on how many centres and places you are filling, which channels you need, and your ad budget, which is paid to Google or Meta directly. Book a consultation and we will scope it around the places you want filled and give you a clear quote.</p></div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- Related Services -->
-  <section class="section" id="related-services" aria-label="Related services">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Explore More</p>
-        <h2>More <span class="highlight">Student Care</span> Services</h2>
-      </div>
-      <div class="related-services-grid reveal">
-          <a href="/student-care-website-singapore/" class="related-service-link">Student Care Website Design</a>
-          <a href="/education-marketing-agency-singapore/" class="related-service-link">Full-Service Education Marketing</a>
-          <a href="/education-marketing-agency-singapore/" class="related-service-link">Education GEO / AI Search</a>
-          <a href="/tuition-centre-marketing-singapore/" class="related-service-link">Tuition Centre Marketing</a>
-          <a href="/enrichment-centre-marketing-singapore/" class="related-service-link">Enrichment Centre Marketing</a>
-      </div>
-    </div>
-  </section>
+  <!-- ===== RELATED ===== -->
+  <div class="tp-wrap">
+    <nav class="tp-related" aria-labelledby="tp-rel-h">
+      <h2 id="tp-rel-h">Keep reading</h2>
+      <a href="/education-marketing-agency-singapore/">Education marketing agency</a>
+      <a href="/tuition-centre-marketing-singapore/">Tuition centre marketing</a>
+      <a href="/preschool-marketing-singapore/">Preschool marketing</a>
+      <a href="/enrichment-centre-marketing-singapore/">Enrichment centre marketing</a>
+    </nav>
+  </div>
+</div>
 </ServiceLayout>
