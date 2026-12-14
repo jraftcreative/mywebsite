@@ -77,6 +77,24 @@ const REDIRECTS = {
   '/education-website-design-singapore/': '/education-marketing-agency-singapore/',
   '/education-ai-search-optimisation-singapore/': '/education-marketing-agency-singapore/',
   '/education-branding-agency-singapore/': '/education-marketing-agency-singapore/',
+  // One strong page per industry: kindergarten and preschool sub-pages into preschool (Dec 2026).
+  // Childcare family left alone: /childcare-marketing-singapore/ ranks #1 and is cited in AI Overviews.
+  '/kindergarten-marketing-singapore/': '/preschool-marketing-singapore/',
+  '/kindergarten-website-design-singapore/': '/preschool-marketing-singapore/',
+  '/preschool-seo-singapore/': '/preschool-marketing-singapore/',
+  '/preschool-website-design-singapore/': '/preschool-marketing-singapore/',
+  '/preschool-ai-search-optimisation-singapore/': '/preschool-marketing-singapore/',
+  // Merges 14 Dec 2026 (after the December spam update, before the core update): zero-click sub-pages into their hub
+  '/music-school-seo-singapore/': '/music-school-marketing-singapore/',
+  '/music-school-website-singapore/': '/music-school-marketing-singapore/',
+  '/music-school-google-ads-singapore/': '/music-school-marketing-singapore/',
+  '/music-school-ai-search-optimisation-singapore/': '/music-school-marketing-singapore/',
+  '/enrichment-centre-seo-singapore/': '/enrichment-centre-marketing-singapore/',
+  '/enrichment-centre-website-singapore/': '/enrichment-centre-marketing-singapore/',
+  '/enrichment-centre-google-ads-singapore/': '/enrichment-centre-marketing-singapore/',
+  '/enrichment-centre-ai-search-optimisation-singapore/': '/enrichment-centre-marketing-singapore/',
+  '/student-care-website-singapore/': '/student-care-marketing-singapore/',
+  '/industries/education/': '/education-marketing-agency-singapore/',
 };
 const REDIRECT_SOURCES = new Set(Object.keys(REDIRECTS));
 
