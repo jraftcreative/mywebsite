@@ -3,8 +3,8 @@ title: "Getting Your Singapore Business Ready for the Year-End Marketing Rush"
 description: "The year-end playbook for Singapore businesses — what to line up now for 11.11, 12.12, Christmas and the run into CNY, so you don't start too late."
 date: 2026-10-20
 lastModified: 2026-10-20
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Business Tips"
 image: "/images/blog/year-end-marketing-singapore.webp"
 imageAlt: "A Singapore small business preparing its marketing for the year-end festive shopping season"

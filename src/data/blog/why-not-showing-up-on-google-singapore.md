@@ -3,8 +3,8 @@ title: "Why Isn't My Business Showing Up on Google in Singapore?"
 description: "Five real reasons a Singapore business doesn't show up on Google — from not being indexed to a missing Business Profile — and how to tell which is yours."
 date: 2026-09-09
 lastModified: 2026-09-09
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "SEO"
 image: "/images/blog/why-not-showing-up-on-google-singapore.webp"
 imageAlt: "A person holding a tablet showing the Google Search homepage"

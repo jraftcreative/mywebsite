@@ -3,8 +3,8 @@ title: "How to Check If Your Business Shows Up in ChatGPT (Singapore, 2026)"
 description: "A 10-minute self-check to see if ChatGPT recommends your business — and what to do if it doesn't. Works for Gemini and Perplexity too."
 date: 2026-06-06
 lastModified: 2026-06-06
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "AI & SEO"
 image: "/images/blog/chatgpt-visibility-check-singapore.webp"
 imageAlt: "Singapore business owner checking whether their brand appears in ChatGPT search results"

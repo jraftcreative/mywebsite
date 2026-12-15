@@ -3,8 +3,8 @@ title: "How to Get Your Salon Recommended by ChatGPT in Singapore"
 description: "Clients now ask ChatGPT and Google AI which salon to book. Here's what AI looks at, and six steps to get your Singapore salon named in the answer."
 date: 2026-11-20
 lastModified: 2026-11-20
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "AI & SEO"
 image: "/images/blog/salon-recommended-by-chatgpt-singapore.webp"
 imageAlt: "Salon client checking her phone while a stylist blow-dries her hair"

@@ -3,8 +3,8 @@ title: "How to Market a New Business in Singapore on a Small Budget"
 description: "A lean marketing playbook for new Singapore businesses — what to prioritise first when money is tight, in the order that actually brings customers in."
 date: 2026-11-04
 lastModified: 2026-11-04
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Business Tips"
 image: "/images/blog/market-new-business-singapore.webp"
 imageAlt: "A small business owner working at a laptop with product packaging on the desk"

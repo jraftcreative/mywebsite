@@ -3,8 +3,8 @@ title: "How to Get Your Business Cited in Google's AI Overview (SG)"
 description: "The exact signals Google's AI Overview weighs when it decides which businesses to name — and how a Singapore brand earns a citation. A practical, no-jargon how-to."
 date: 2026-07-03
 lastModified: 2026-07-03
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "AI & SEO"
 image: "/images/blog/get-cited-google-ai-overview-singapore.webp"
 imageAlt: "A smartphone showing an AI app folder with Gemini and ChatGPT — the AI assistants that now recommend businesses to Singapore buyers"

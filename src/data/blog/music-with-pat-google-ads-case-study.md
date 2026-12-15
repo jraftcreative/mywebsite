@@ -3,8 +3,8 @@ title: "Case Study: How Google Ads Booked a Music Teacher 45 Trials"
 description: "Wondering if a marketing agency is worth it for a small business in Singapore? An honest example — how Jraft Creative got a private music teacher 45 booked trial lessons in three months."
 date: 2026-08-18
 lastModified: 2026-12-15
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Paid Ads"
 image: "/images/blog/music-with-pat-google-ads-case-study.webp"
 imageAlt: "Music with Pat, a Singapore private piano teacher — a marketing agency case study by Jraft Creative"

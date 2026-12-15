@@ -3,8 +3,8 @@ title: "AI Search Optimisation for Home Services & Renovation in Singapore"
 description: "How Singapore renovation, interior design, and home-service firms get recommended by ChatGPT, Gemini, and Perplexity. Reviews, structured data, Qanvast."
 date: 2026-10-27
 lastModified: 2026-10-27
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "AI & SEO"
 image: "/images/blog/ai-search-home-services-renovation-singapore.webp"
 imageAlt: "A couple reviewing floor plans together in a room under renovation, planning their home improvement project"

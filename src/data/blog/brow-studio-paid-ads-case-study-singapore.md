@@ -3,8 +3,8 @@ title: "Case Study: How Paid Ads Tripled a Brow Studio's Leads"
 description: "A Singapore brow embroidery studio went from 33 to 108 enquiries a month with Meta and Google ads. What we changed, and what any beauty business can copy."
 date: 2026-11-25
 lastModified: 2026-12-15
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Paid Ads"
 image: "/images/blog/brow-studio-paid-ads-case-study-singapore.webp"
 imageAlt: "Beautician trimming a client's eyebrows with scissors at a Singapore brow studio"

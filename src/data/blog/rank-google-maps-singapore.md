@@ -3,8 +3,8 @@ title: "How to Rank Higher on Google Maps in Singapore (2026)"
 description: "The map pack is where most local customers decide. Here's how Google ranks businesses on Maps, the levers you control — and the ones you can't."
 date: 2026-07-31
 lastModified: 2026-07-31
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "SEO"
 image: "/images/blog/rank-google-maps-singapore.webp"
 imageAlt: "A hand holding a phone showing the Google Maps app — how customers find and choose local businesses before they ever visit"

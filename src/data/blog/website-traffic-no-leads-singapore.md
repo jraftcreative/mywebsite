@@ -3,8 +3,8 @@ title: "Your Website Gets Traffic But No Leads — Here's Why"
 description: "Getting visitors but no enquiries? It's a conversion problem, not a traffic one. The seven gaps between a website visit and a lead — and how to fix them."
 date: 2026-11-12
 lastModified: 2026-11-12
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Web Design"
 image: "/images/blog/website-traffic-no-leads-singapore.webp"
 imageAlt: "A Singapore business owner reviewing website analytics that show visitors but few enquiries"

@@ -3,8 +3,8 @@ title: "Case Study: How SEO Got a Music Studio 5 to 10 Leads a Month"
 description: "A one-person music studio in Singapore gets 5 to 10 enquiries a month from Google, ranks top 3 locally and is recommended by ChatGPT. No ads."
 date: 2026-12-09
 lastModified: 2026-12-15
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "SEO"
 image: "/images/blog/music-with-pat-seo-case-study.webp"
 imagePosition: "center top"

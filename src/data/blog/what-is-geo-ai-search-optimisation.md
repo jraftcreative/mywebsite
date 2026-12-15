@@ -3,8 +3,8 @@ title: "What Is GEO? The New Way Customers Find Businesses"
 description: "GEO (Generative Engine Optimisation) is how brands get recommended by ChatGPT, Gemini, and Perplexity. What it is, how it differs from SEO, why it matters."
 date: 2026-03-17
 lastModified: 2026-10-08
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "AI & SEO"
 image: "/images/blog/what-is-geo-ai-search.webp"
 imageAlt: "AI search optimisation concept showing how brands get recommended by ChatGPT, Gemini, and Perplexity"

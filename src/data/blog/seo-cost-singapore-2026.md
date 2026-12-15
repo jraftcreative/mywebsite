@@ -3,8 +3,8 @@ title: "How Much Does SEO Cost in Singapore in 2026?"
 description: "A plain breakdown of SEO pricing in Singapore — audits, local SEO, monthly retainers, and what actually drives the cost, in real SGD ranges."
 date: 2026-08-16
 lastModified: 2026-08-16
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "SEO"
 image: "/images/blog/seo-cost-singapore-2026.webp"
 imageAlt: "SEO cost breakdown for Singapore businesses in 2026"

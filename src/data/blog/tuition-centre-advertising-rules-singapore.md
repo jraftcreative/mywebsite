@@ -3,8 +3,8 @@ title: "Tuition Centre Advertising Rules in Singapore (2026 Guide)"
 description: "Is there an MOE advertising code for tuition centres? What rules apply to your ads today, what counts as fear-based marketing, and how to stay on the right side."
 date: 2026-12-01
 lastModified: 2026-12-01
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Business Tips"
 image: "/images/blog/parents-google-tuition-centre-singapore.webp"
 imageAlt: "Asian mother helping her daughter study at home in Singapore"

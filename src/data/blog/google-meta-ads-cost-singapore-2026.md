@@ -3,8 +3,8 @@ title: "How Much Do Google & Meta Ads Cost in Singapore in 2026?"
 description: "A plain breakdown of Google and Meta ad costs in Singapore — ad spend vs management fees, real CPC and budget ranges, and what you need to get results."
 date: 2026-08-25
 lastModified: 2026-08-25
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Paid Ads"
 image: "/images/blog/google-meta-ads-cost-singapore-2026.webp"
 imageAlt: "Google and Meta ads cost breakdown for Singapore businesses in 2026"

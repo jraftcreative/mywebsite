@@ -138,7 +138,7 @@ const schemaData = faqSchema
         <div class="blog-post-meta">
           <span class="blog-post-category">{category}</span>
           <time datetime={isoDate}>{formattedDate}</time>
-          <span class="blog-post-author">By <a href={authorUrl || '/about/'}>{author}</a></span>
+          <span class="blog-post-author">By <a href={authorUrl || '/about/'}>{author}</a>{authorRecords[author]?.jobTitle ? `, ${String(authorRecords[author].jobTitle).split(' & ')[0]}, Jraft Creative` : ''}</span>
         </div>
         <h1>{title}</h1>
         <p class="blog-post-description">{description}</p>

@@ -3,8 +3,8 @@ title: "How Long Does SEO Take to Work in Singapore?"
 description: "A realistic, month-by-month timeline for SEO results in Singapore — why it takes 3 to 6 months, what moves faster, and the red flags to watch for."
 date: 2026-09-17
 lastModified: 2026-09-17
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "SEO"
 image: "/images/blog/how-long-does-seo-take-singapore.webp"
 imageAlt: "A hand-drawn line graph rising from past to future on a desk, next to a weekly planner"

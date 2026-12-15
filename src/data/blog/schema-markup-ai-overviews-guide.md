@@ -3,7 +3,7 @@ title: "Schema Markup for AI Overviews: The Technical Guide"
 description: "Schema markup is now essential for AI visibility. Which schemas matter most, how AI Overviews use structured data, and how to implement them correctly."
 date: 2026-06-01
 lastModified: 2026-06-01
-author: "Jraft Creative"
+author: "Jeremy Cheong"
 category: "AI & SEO"
 image: "/images/blog/what-is-geo-ai-search.webp"
 imageAlt: "Code example showing JSON-LD schema markup for Organisation and Service types used in AI search optimisation"

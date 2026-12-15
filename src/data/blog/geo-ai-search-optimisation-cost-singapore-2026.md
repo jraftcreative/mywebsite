@@ -3,8 +3,8 @@ title: "How Much Does GEO / AI Search Optimisation Cost in Singapore in 2026?"
 description: "What GEO / AI search optimisation costs in Singapore in 2026 — why it tracks SEO pricing, the cost drivers, and whether it's a separate bill or a layer."
 date: 2026-10-13
 lastModified: 2026-10-13
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "AI & SEO"
 image: "/images/blog/geo-ai-search-optimisation-cost-singapore-2026.webp"
 imageAlt: "A Singapore business owner reviewing how their brand appears in AI search answers"

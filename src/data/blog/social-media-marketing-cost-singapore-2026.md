@@ -3,8 +3,8 @@ title: "How Much Does Social Media Marketing Cost in Singapore in 2026?"
 description: "What social media marketing really costs in Singapore in 2026 — management fees vs ad spend, real monthly ranges, and what you get for the money."
 date: 2026-09-24
 lastModified: 2026-09-24
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Social Media"
 image: "/images/blog/social-media-marketing-cost-singapore-2026.webp"
 imageAlt: "Social media marketing cost breakdown for Singapore small businesses in 2026"

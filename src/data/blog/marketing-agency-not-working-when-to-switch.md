@@ -3,8 +3,8 @@ title: "How to Tell If Your Marketing Agency Is Actually Working (and When to Sw
 description: "Paying an agency every month but not sure it's doing anything? How to tell 'be patient' from 'this isn't working' — the signs, and how to switch cleanly."
 date: 2026-05-21
 lastModified: 2026-05-21
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Business Tips"
 image: "/images/blog/marketing-agency-not-working-singapore.webp"
 imageAlt: "Marketing performance data and analytics on a computer screen"

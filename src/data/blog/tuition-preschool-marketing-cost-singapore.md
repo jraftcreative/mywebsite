@@ -3,8 +3,8 @@ title: "Tuition Centre and Preschool Marketing Cost in Singapore"
 description: "What tuition centres and preschools in Singapore pay for marketing in 2026: real Google click costs, real cost per parent enquiry, and typical agency fees."
 date: 2026-12-15
 lastModified: 2026-12-15
-author: "Jraft Creative"
-authorUrl: "/about/"
+author: "Jeremy Cheong"
+authorUrl: "/about/jeremy/"
 category: "Paid Ads"
 image: "/images/blog/tuition-preschool-marketing-cost-singapore.webp"
 imageAlt: "Students studying together at a tuition centre desk in Singapore"

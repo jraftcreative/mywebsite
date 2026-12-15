@@ -2,7 +2,7 @@
 title: "How AI Models Decide Which Brands to Recommend (ChatGPT, Gemini, Claude, Perplexity)"
 description: "Ever wondered why an AI assistant names certain brands? What we found testing hundreds of prompts across ChatGPT, Gemini, Claude, and Perplexity."
 date: 2026-06-17
-author: "Jraft Creative"
+author: "Jeremy Cheong"
 category: "AI & SEO"
 image: "/images/blog/ai-models-brand-recommendations.webp"
 imageAlt: "Smartphone displaying an AI chatbot interface with another AI assistant prompt visible in the blurred background — illustrating the multi-AI landscape of brand recommendation engines"

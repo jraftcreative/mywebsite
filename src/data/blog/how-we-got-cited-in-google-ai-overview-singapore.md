@@ -2,7 +2,7 @@
 title: "How Jraft Creative Got Cited in Google's AI Overview for Two Niche Singapore Queries"
 description: "Google's AI Overview now cites Jraft Creative for two niche Singapore education queries, unpaid. What we did, what worked, and where agencies fall short."
 date: 2026-06-24
-author: "Jraft Creative"
+author: "Jeremy Cheong"
 category: "AI & SEO"
 image: "/images/blog/google-ai-overview-hero.webp"
 imageAlt: "Close-up of a Google search homepage on a computer screen, illustrating the moment a buyer types a query that surfaces an AI Overview response"
