@@ -1,8 +1,8 @@
 ---
-title: "Can a Marketing Agency Really Help a Small Business? What We Did for Music with Pat"
+title: "Case Study: How Google Ads Booked a Music Teacher 45 Trials"
 description: "Wondering if a marketing agency is worth it for a small business in Singapore? An honest example — how Jraft Creative got a private music teacher 45 booked trial lessons in three months."
 date: 2026-08-18
-lastModified: 2026-08-18
+lastModified: 2026-12-15
 author: "Jraft Creative"
 authorUrl: "/about/"
 category: "Paid Ads"

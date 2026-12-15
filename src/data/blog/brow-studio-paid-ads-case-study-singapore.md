@@ -1,5 +1,5 @@
 ---
-title: "Case Study: How We Helped a Brow Studio Triple Its Leads"
+title: "Case Study: How Paid Ads Tripled a Brow Studio's Leads"
 description: "A Singapore brow embroidery studio went from 33 to 108 enquiries a month with Meta and Google ads. What we changed, and what any beauty business can copy."
 date: 2026-11-25
 lastModified: 2026-12-15
