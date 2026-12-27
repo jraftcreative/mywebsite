@@ -29,8 +29,8 @@ const REDIRECTS = {
   '/tuition-centre-branding-singapore/': '/tuition-centre-marketing-singapore/',
   '/enrichment-centre-branding-singapore/': '/enrichment-centre-marketing-singapore/',
   '/music-school-branding-singapore/': '/music-school-marketing-singapore/',
-  '/childcare-centre-ai-search-optimisation-singapore/': '/childcare-marketing-singapore/',
-  '/childcare-social-media-singapore/': '/childcare-marketing-singapore/',
+  '/childcare-centre-ai-search-optimisation-singapore/': '/preschool-marketing-singapore/',
+  '/childcare-social-media-singapore/': '/preschool-marketing-singapore/',
   '/beauty-content-marketing-singapore/': '/beauty-salon-marketing-singapore/',
   '/beauty-salon-branding-singapore/': '/beauty-salon-marketing-singapore/',
   '/beauty-salon-google-ads-singapore/': '/beauty-salon-marketing-singapore/',
@@ -78,7 +78,11 @@ const REDIRECTS = {
   '/education-ai-search-optimisation-singapore/': '/education-marketing-agency-singapore/',
   '/education-branding-agency-singapore/': '/education-marketing-agency-singapore/',
   // One strong page per industry: kindergarten and preschool sub-pages into preschool (Dec 2026).
-  // Childcare family left alone: /childcare-marketing-singapore/ ranks #1 and is cited in AI Overviews.
+  // Childcare family merged 27 Dec 2026 (after the Dec core update, before the Jan 2027 one): the preschool page ranks #2 for 'childcare marketing agency' and is the page cited in AI answers.
+  '/childcare-marketing-singapore/': '/preschool-marketing-singapore/',
+  '/childcare-centre-advertising-singapore/': '/preschool-marketing-singapore/',
+  '/childcare-centre-seo-singapore/': '/preschool-marketing-singapore/',
+  '/childcare-centre-website-singapore/': '/preschool-marketing-singapore/',
   '/kindergarten-marketing-singapore/': '/preschool-marketing-singapore/',
   '/kindergarten-website-design-singapore/': '/preschool-marketing-singapore/',
   '/preschool-seo-singapore/': '/preschool-marketing-singapore/',
