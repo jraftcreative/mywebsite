@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 interface Props {
   title: string;
   subtitle: string;
@@ -11,12 +13,22 @@ interface Props {
 }
 
 const { title, subtitle, backgroundImage, backgroundImageAlt = '', backgroundVideo, heroLabel, heroClass = '', buttons = [] } = Astro.props;
+// Phone-size hero: if /images/x-m.webp exists next to /images/x.webp, phones (<=760px) get it instead of the desktop file.
+const mobileImage = backgroundImage && /\.webp$/.test(backgroundImage) ? backgroundImage.replace(/\.webp$/, '-m.webp') : '';
+const hasMobile = mobileImage !== '' && fs.existsSync(path.join(process.cwd(), 'public', mobileImage));
 // Fall back to the (keyword-rich) hero title, tags stripped, when no explicit alt is supplied — keeps every hero image described for SEO + accessibility.
 const heroAlt = (backgroundImageAlt && backgroundImageAlt.trim()) ? backgroundImageAlt : title.replace(/<[^>]+>/g, '').trim();
 ---
 <section class={`hero ${heroClass}`} aria-label="Page introduction">
   <div class="hero-bg">
-    <img src={backgroundImage} alt={heroAlt} fetchpriority="high" decoding="async" class="hero-bg-img" width="800" height="1000">
+    {hasMobile ? (
+      <picture>
+        <source media="(max-width: 760px)" srcset={mobileImage} type="image/webp">
+        <img src={backgroundImage} alt={heroAlt} fetchpriority="high" decoding="async" class="hero-bg-img" width="800" height="1000">
+      </picture>
+    ) : (
+      <img src={backgroundImage} alt={heroAlt} fetchpriority="high" decoding="async" class="hero-bg-img" width="800" height="1000">
+    )}
     {backgroundVideo && (
       <video class="hero-bg-video" autoplay muted loop playsinline preload="none" poster={backgroundImage} aria-hidden="true">
         <source src={backgroundVideo} type="video/mp4">

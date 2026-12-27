@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import fs from 'node:fs';
+import path from 'node:path';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -32,6 +34,9 @@ const {
   noindex = false,
   hreflang = [],
 } = Astro.props;
+// Phone-size hero preload, matching Hero.astro (x-m.webp beside x.webp).
+const preloadMobileCandidate = preloadImage && /\.webp$/.test(preloadImage) ? preloadImage.replace(/\.webp$/, '-m.webp') : '';
+const preloadMobile = preloadMobileCandidate && fs.existsSync(path.join(process.cwd(), 'public', preloadMobileCandidate)) ? preloadMobileCandidate : '';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -81,7 +86,12 @@ const currentPath = Astro.url.pathname;
   <link rel="alternate" type="application/rss+xml" href="https://jraftcreative.com/rss.xml" title="Jraft Creative Blog">
 
   <!-- Preload critical assets -->
-  {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high">}
+  {preloadImage && preloadMobile ? (
+    <>
+      <link rel="preload" href={preloadMobile} as="image" fetchpriority="high" media="(max-width: 760px)">
+      <link rel="preload" href={preloadImage} as="image" fetchpriority="high" media="(min-width: 761px)">
+    </>
+  ) : preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high">}
 
   <!-- Font preload -->
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
