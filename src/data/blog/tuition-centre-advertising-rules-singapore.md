@@ -1,8 +1,8 @@
 ---
-title: "Tuition Centre Advertising Rules in Singapore (2026 Guide)"
-description: "Is there an MOE advertising code for tuition centres? What rules apply to your ads today, what counts as fear-based marketing, and how to stay on the right side."
+title: "Tuition Centre Advertising Standards in Singapore (2026)"
+description: "The advertising standards and rules tuition centres in Singapore must follow today, what MOE has said about fear-based ads, and what a future code may include."
 date: 2026-12-01
-lastModified: 2026-12-01
+lastModified: 2026-12-28
 author: "Jeremy Cheong"
 authorUrl: "/about/#story"
 category: "Business Tips"
@@ -15,8 +15,10 @@ keywords:
   - moe tuition advertising guidelines
   - can tuition centres advertise exam results
 faq:
+  - question: "What are the advertising standards for tuition centres in Singapore?"
+    answer: "Tuition centre ads must follow the Singapore Code of Advertising Practice, run by the Advertising Standards Authority of Singapore (ASAS). It requires every ad to be legal, decent, honest and truthful. MOE has also said tuition ads should not play on parents' anxieties. There is no tuition-specific code yet as of 28 December 2026."
   - question: "Is there an official advertising code for tuition centres in Singapore?"
-    answer: "Not yet. As of 1 December 2026, MOE has said it is reviewing measures to discourage undesirable advertising by tuition and private education providers, but it has not published a tuition-specific code. Tuition ads are already covered by the Singapore Code of Advertising Practice, which requires ads to be legal, decent, honest and truthful."
+    answer: "Not yet. As of 28 December 2026, MOE has said it is reviewing measures to discourage undesirable advertising by tuition and private education providers, but it has not published a tuition-specific code. Tuition ads are already covered by the Singapore Code of Advertising Practice, which requires ads to be legal, decent, honest and truthful."
   - question: "Can tuition centres say 90% of their students score A?"
     answer: "No tuition-specific rule bans it as of December 2026, but the claim has to be honest and truthful under the Singapore Code of Advertising Practice. A result without context can mislead. Say which students, which exam, which year and how many students the figure covers, and make sure you can back it up."
   - question: "Who do I complain to about a misleading tuition ad?"
@@ -26,9 +28,11 @@ faq:
 draft: false
 ---
 
-*Last updated: 1 December 2026. MOE has not published a tuition-specific advertising code as of this date. We'll update this guide when it does.*
+*Last updated: 28 December 2026. MOE has not published a tuition-specific advertising code as of this date. We'll update this guide when it does.*
 
-If you run a tuition centre in Singapore, you've probably wondered whether your ads are about to break a rule you haven't read yet. The short answer: there is no tuition-specific advertising code today. But your ads are already covered by a general code, and MOE has been clear about what it doesn't want to see.
+**Short answer:** tuition centre ads in Singapore must meet the advertising standards in the Singapore Code of Advertising Practice: legal, decent, honest and truthful. MOE has added that they should not play on parents' anxieties. A tuition-specific code has been under review since February 2025 and has not been published.
+
+If you run a tuition centre in Singapore, you've probably wondered whether your ads are about to break a rule you haven't read yet. There is no tuition-specific advertising code yet, but your ads are already covered by a general code, and MOE has been clear about what it doesn't want to see.
 
 Here's what applies now, what's still coming, and how to write ads that would pass either way.
 
@@ -40,7 +44,7 @@ A follow-up question on 2 March 2026 asked when the code would be released. [MOE
 
 So if someone tells you about "the new MOE tuition ad rules", ask them where they read it. It hasn't been published.
 
-## What rules apply to tuition centre ads right now?
+## What advertising standards apply to tuition centre ads right now?
 
 **The Singapore Code of Advertising Practice (SCAP).** It covers every advertisement in Singapore, tuition included. In MOE's words, the code "requires advertisements to be legal, decent, honest and truthful, and be prepared with a sense of responsibility to the consumer and society." MOE has said tuition and private education providers should comply with it.
 
@@ -51,6 +55,14 @@ In practice, for a tuition ad, that means:
 - **Responsible:** you're talking to parents about their children. The bar is higher than for selling shoes.
 
 ASAS administers the code and takes complaints from the public, so a parent who feels misled has somewhere to go.
+
+## What might a tuition advertising code include?
+
+Nobody outside MOE knows yet. But MOE already applies marketing rules to one part of the education sector: SkillsFuture training providers. In a [November 2025 reply](https://www.moe.gov.sg/news/parliamentary-replies/20251106-ssg-approach-and-safeguards-to-ensure-training-providers-compliance-with-marketing-guidelines), MOE said SkillsFuture Singapore's guidelines "prohibit training providers from making exaggerated claims", from "offering monetary incentives in exchange for course sign-ups" and from "engaging in aggressive marketing tactics".
+
+Those rules have teeth. MOE said enforcement can include "suspension or termination of a training provider's registration", and SSG publishes the names of providers who broke the terms.
+
+That is a different sector with its own rules, and nothing says a tuition code will copy it. It is still a useful guide to what MOE treats as unacceptable marketing in education. If your ads would break those three rules, they are the ones most likely to need changing when a tuition code arrives.
 
 ## What counts as fear-based tuition advertising?
 
