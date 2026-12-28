@@ -1,14 +1,64 @@
 ---
 import ServiceLayout from '../layouts/ServiceLayout.astro';
 
+const wa = "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20know%20if%20AI%20recommends%20my%20business.";
+
+const faqs = [
+  {
+    q: "Is GEO worth it for a small business?",
+    a: "Yes, and small businesses often move faster than big ones. AI answers name the business that is easiest to understand and best matched to the question, not the one with the biggest budget. Music with Pat is a one-person music studio, and Google's AI and ChatGPT now recommend her when parents ask for a music teacher in Tengah.",
+    html: "Yes, and small businesses often move faster than big ones. AI answers name the business that is easiest to understand and best matched to the question, not the one with the biggest budget. <a class=\"tp-link\" href=\"/blog/music-with-pat-seo-case-study/\">Music with Pat</a> is a one-person music studio, and Google's AI and ChatGPT now recommend her when parents ask for a music teacher in Tengah."
+  },
+  {
+    q: "How much does GEO cost in Singapore?",
+    a: "GEO is usually priced like SEO, because most of the work is SEO work with extra checks on AI answers. What changes the cost is how many services and areas you want to be named for, how much of your site needs rewriting, and how many other websites need to mention you. There is no ad spend. Book a consultation and we'll scope it and give you a clear quote. For how the market prices it, see our GEO cost guide.",
+    html: "GEO is usually priced like SEO, because most of the work is SEO work with extra checks on AI answers. What changes the cost is how many services and areas you want to be named for, how much of your site needs rewriting, and how many other websites need to mention you. There is no ad spend. Book a consultation and we'll scope it and give you a clear quote. For how the market prices it, see our <a class=\"tp-link\" href=\"/blog/geo-ai-search-optimisation-cost-singapore-2026/\">GEO cost guide</a>."
+  },
+  {
+    q: "How long does GEO take to work?",
+    a: "Google's AI answers and Perplexity read live pages, so a clearer page can be picked up within weeks. Being named reliably for broad questions like \"best clinic in Tampines\" takes months, because it depends on other websites mentioning you too. Music with Pat's website went live in February 2026, and within about five months Google was bringing her a steady flow of enquiries."
+  },
+  {
+    q: "Do I still need SEO if I do GEO?",
+    a: "Yes. Google says its AI features run on the same ranking systems as normal search, and that its usual SEO advice still applies. Pages that rank well are the pages its AI answers draw from. We run SEO and GEO as one piece of work."
+  },
+  {
+    q: "Can you guarantee ChatGPT will recommend my business?",
+    a: "No, and you should be wary of anyone who does. AI answers change from one question to the next and from one day to the next. What we can do is make your business the clearest, best-supported answer to the questions your buyers ask, and show you each month which of those questions name you."
+  },
+  {
+    q: "How do I check if ChatGPT recommends my business?",
+    a: "Ask it what your buyers would ask, such as \"best physiotherapist in Bishan\" or \"who does aircon servicing near Punggol\". Try ChatGPT, Gemini, Perplexity and Google, logged out, and note whether your business is named and who is named instead. Our step-by-step guide shows you how.",
+    html: "Ask it what your buyers would ask, such as \"best physiotherapist in Bishan\" or \"who does aircon servicing near Punggol\". Try ChatGPT, Gemini, Perplexity and Google, logged out, and note whether your business is named and who is named instead. Our <a class=\"tp-link\" href=\"/blog/how-to-check-chatgpt-shows-your-business-singapore/\">step-by-step guide</a> shows you how."
+  },
+  {
+    q: "Which AI tools does GEO cover?",
+    a: "The ones Singapore buyers use: ChatGPT, Google's AI Overviews and AI Mode, Gemini, Perplexity and Microsoft Copilot. The site work helps with all of them. They differ in which other websites they trust, so we check each one."
+  },
+  {
+    q: "What's the difference between GEO, AEO and AI SEO?",
+    a: "They are different names for much the same work. GEO (generative engine optimisation) is getting named in AI answers. AEO (answer engine optimisation) is writing pages so a clear answer can be lifted from them. AI SEO usually means SEO adjusted for Google's AI features. We do all of it as one service."
+  },
+  {
+    q: "How do I get my business cited in Google's AI Overview?",
+    a: "Rank on Google for the question first, because the AI Overview draws on pages Google already trusts. Then answer the question directly near the top of the page, add structured data, and get mentioned on other websites in your field. We did this for our own site, and Google's AI Overview names Jraft Creative for music school and enrichment school marketing.",
+    html: "Rank on Google for the question first, because the AI Overview draws on pages Google already trusts. Then answer the question directly near the top of the page, add structured data, and get mentioned on other websites in your field. We did this for our own site, and Google's AI Overview names Jraft Creative for music school and enrichment school marketing. <a class=\"tp-link\" href=\"/blog/how-we-got-cited-in-google-ai-overview-singapore/\">Here's how we did it</a>."
+  },
+  {
+    q: "Do you do GEO for my industry?",
+    a: "Very likely. We do GEO for clinics, aesthetic clinics, beauty salons, restaurants, tuition centres, preschools, music schools and other Singapore service businesses. Each industry has different questions and different websites the AI trusts, so we start by checking yours."
+  }
+];
+
 const schemaData = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "GEO Agency Singapore",
-    "description": "Specialist GEO agency in Singapore — Generative Engine Optimisation to get your brand recommended by ChatGPT, Google Gemini, Perplexity, and AI Overviews.",
+    "description": "Generative engine optimisation (GEO) for Singapore businesses: getting named when buyers ask ChatGPT, Gemini, Perplexity and Google's AI for a recommendation.",
     "provider": {
       "@type": "Organization",
+      "@id": "https://jraftcreative.com/#organization",
       "name": "Jraft Creative",
       "url": "https://jraftcreative.com/",
       "logo": "https://jraftcreative.com/images/logo.png",
@@ -27,23 +77,7 @@ const schemaData = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is GEO and how is it different from SEO?", "acceptedAnswer": { "@type": "Answer", "text": "GEO is Generative Engine Optimisation — getting your brand cited and recommended inside generative AI answers (ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews). SEO targets the 10 blue links on a Google search page. GEO targets the AI-generated answer that increasingly appears above those links. Same business goal, different surfaces. Most GEO work overlaps with modern SEO (schema, content structure, authority) but the optimisation targets and measurement are different." } },
-      { "@type": "Question", "name": "What does a GEO engagement with Jraft Creative include?", "acceptedAnswer": { "@type": "Answer", "text": "Every engagement starts with a free discovery call where we map your category, your current AI citation baseline, and the prompts your buyers actually use. From there we scope a programme across the six GEO moves we cover — AI visibility audit, schema and entity layer, answer-first content rewrite, citation and authority building, prompt and share-of-voice monitoring, and (for enterprise) sentiment defence. We also offer the AI Visibility Audit as a standalone SKU if you'd like to start with the baseline before scoping a retainer." } },
-      { "@type": "Question", "name": "Which AI platforms does a GEO agency optimise for?", "acceptedAnswer": { "@type": "Answer", "text": "The five with meaningful SG traffic: ChatGPT (largest by user count), Google AI Overviews and Gemini, Perplexity (highest commercial intent), Claude (rising fast in B2B), and Microsoft Copilot. The technical layer — schema, llms.txt, content structure — applies across all five. Where they diverge is authority signals: Perplexity weighs citations heavily, ChatGPT favours Wikipedia, Gemini blends in Google Search ranking." } },
-      { "@type": "Question", "name": "How long does GEO take to show results in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Technical setup (schema, llms.txt, content restructure) ships in 2-4 weeks. First branded AI citations typically appear within 8-12 weeks. Category citations (e.g. ranking when someone asks \"best clinic in Singapore\" without your brand name) take 4-6 months and require ongoing authority work. SG-specific citation density takes slightly longer than global benchmarks because AI models lean US/UK." } },
-      { "@type": "Question", "name": "Do I still need traditional SEO if I'm doing GEO?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google still drives 60-70% of high-intent commercial search traffic in Singapore. GEO is additive, not a replacement. The work overlaps significantly though — schema, content structure, and authority signals serve both. If your Google rankings are weak we usually recommend a combined SEO + GEO engagement rather than GEO standalone." } },
-      { "@type": "Question", "name": "Can you guarantee AI Overviews citations?", "acceptedAnswer": { "@type": "Answer", "text": "No. AI Overviews trigger probabilistically based on query type, user signal, and content authority. We can engineer the conditions that make citation likely — structured data, clear definitions, ranking inside Google's top 10 (the AI Overview pool draws primarily from top results). We report monthly on which of your tracked queries trigger AI Overviews and whether your brand appears. Most clients see first AI Overview citations within 6-10 weeks." } },
-      { "@type": "Question", "name": "How do I get my business cited in ChatGPT or Google's AI Overview?", "acceptedAnswer": { "@type": "Answer", "text": "Start by finding out where you stand — an AI visibility audit maps the prompts your buyers use and which brands the AI names today. From there it is a mix of structured data and entity signals so AI can read you clearly, answer-first content that matches how people actually ask, third-party citations and reviews the models trust, and strong Google rankings (AI Overviews pull heavily from the top 10). We know it works because we did it for our own site — Jraft Creative is cited in Google's AI Overview — and we run the same playbook for clients." } },
-      { "@type": "Question", "name": "How much does a GEO (AI search) agency cost in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Pricing depends on your goals, your market, and the scope of work — there's no one-size package. Book a quick consultation and we'll scope exactly what you need and give you a transparent quote." } },
-      { "@type": "Question", "name": "How do I choose a GEO agency in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "GEO is new, so ask the questions that separate real practitioners from rebadged SEO. Can they show a business they have actually got cited in AI answers — ideally their own? Do they measure the right thing: your share of AI citations against competitors, not just Google rankings? Do they cover all the engines your buyers use — ChatGPT, Gemini, Perplexity and AI Overviews — not just Google? Jraft Creative got its own site cited in Google's AI Overview and reports citation share monthly." } },
-      { "@type": "Question", "name": "What's the difference between GEO, AEO, and AI SEO?", "acceptedAnswer": { "@type": "Answer", "text": "They overlap and the labels are used loosely. GEO (Generative Engine Optimisation) is the broad practice of getting cited inside AI-generated answers across ChatGPT, Gemini, Perplexity and AI Overviews. AEO (Answer Engine Optimisation) is the narrower craft of structuring content to be the extracted answer — featured snippets, voice results, question-led blocks. AI SEO usually means classic SEO adapted for AI features. In practice they're one job: making your business the thing an AI confidently recommends. We deliver all three under one programme." } },
-      { "@type": "Question", "name": "How do I check if ChatGPT already recommends my business?", "acceptedAnswer": { "@type": "Answer", "text": "Ask it directly. Open ChatGPT (and Gemini, and Perplexity) and type the questions your buyers actually ask — \"best clinic in Toa Payoh\", \"reliable aircon servicing near me\" — and see whether your brand is named, and which competitors are named instead. That's your baseline. Our AI Visibility Audit does this systematically across 20–30 prompts and five engines, maps who gets cited, and shows the gaps to close." } },
-      { "@type": "Question", "name": "Does GEO work for small businesses in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — often better than for big brands. AI answers reward clear entities, structured data and consistent authority, not marketing budget. Under 30% of SG SME sites have correct schema, so the technical bar to get cited is the lowest it will ever be. A focused local business can become the named answer for its category and neighbourhood well before larger, slower competitors catch up." } },
-      { "@type": "Question", "name": "Is SEO dead now that AI answers questions directly?", "acceptedAnswer": { "@type": "Answer", "text": "No. Google still drives the majority of high-intent commercial search in Singapore, and AI Overviews draw most of their citations from the top Google results — so strong SEO is a prerequisite for GEO, not a casualty of it. What's changed is that ranking page-one is no longer enough on its own; you also need to be the brand the AI names. The right move is both, run together." } },
-      { "@type": "Question", "name": "How is GEO different from ranking in Google's AI Overview?", "acceptedAnswer": { "@type": "Answer", "text": "Google's AI Overview is one surface; GEO covers all of them. Appearing in an AI Overview means Google's AI cites you at the top of its results page. GEO also targets ChatGPT, Gemini, Perplexity, Claude and Copilot — where a growing share of Singapore buyers now ask their questions and never touch a Google results page at all. We optimise for AI Overviews and the standalone assistants together." } },
-      { "@type": "Question", "name": "GEO or SEO — which should my business invest in first?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on where you stand. If your Google rankings are weak, we usually start with combined SEO + GEO, because AI Overviews pull from the top results and much of the technical work serves both. If you already rank well but aren't being named by AI, GEO on its own can move fast. The free discovery call and AI Visibility Audit tell us which — we scope from evidence, not a default package." } }
-    ]
+    "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
   },
   {
     "@context": "https://schema.org",
@@ -52,581 +86,1069 @@ const schemaData = [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jraftcreative.com/" },
       { "@type": "ListItem", "position": 2, "name": "GEO Agency Singapore", "item": "https://jraftcreative.com/geo-agency-singapore/" }
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ImageObject",
-    "url": "https://jraftcreative.com/images/service-seo.webp",
-    "caption": "GEO agency Singapore — getting brands recommended inside ChatGPT, Gemini, Perplexity and Google AI Overviews.",
-    "description": "Hero image for Jraft Creative's GEO (Generative Engine Optimisation) agency landing page in Singapore. Visual identity supporting the AI search optimisation service that bridges Google SEO and generative AI citation work across ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews."
   }
 ];
 ---
 
-<style is:global>
-  /* Hide the global background grid pattern on this page only */
-  .animated-bg__grid { display: none; }
-
-  /* More-prominent related-service pills — match challenge-card-v2 green treatment */
-  #related-services .related-service-link {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.35);
-    color: var(--text);
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-  }
-  #related-services .related-service-link:hover {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.22) 0%, rgba(73, 184, 137, 0.1) 100%), rgba(20, 28, 32, 0.7);
-    border-color: rgba(73, 184, 137, 0.6);
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -8px rgba(73, 184, 137, 0.3);
-  }
-
-  /* Separate the CTA section from related-services with bg-alt */
-  .service-cta-section {
-    background: var(--bg-alt) !important;
-  }
-
-  /* Force 3x2 grid on desktop for the deliver section per locked landing-page pattern */
-  #sub-services .deliver-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  #sub-services {
-    padding-top: 72px;
-    padding-bottom: 72px;
-  }
-  @media (max-width: 900px) {
-    #sub-services .deliver-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 600px) {
-    #sub-services .deliver-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* AI Search Buyer Funnel — 5-stage horizontal flow with green accents */
-  .renovation-funnel {
-    list-style: none;
-    padding: 0;
-    margin: 56px 0 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 48px;
-    counter-reset: funnel;
-  }
-  .funnel-stage {
-    position: relative;
-    text-align: center;
-    padding: 28px 20px;
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.28);
-    border-radius: 12px;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .funnel-stage:hover {
-    transform: translateY(-4px);
-    border-color: rgba(73, 184, 137, 0.55);
-    box-shadow: 0 16px 40px -16px rgba(73, 184, 137, 0.3);
-  }
-  .funnel-stage h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 0 0 8px 0;
-    letter-spacing: -0.01em;
-  }
-  .funnel-stage p {
-    font-size: 0.82rem;
-    color: var(--text);
-    line-height: 1.5;
-    margin: 0;
-  }
-  .funnel-stage:not(:last-child)::after {
-    content: '→';
-    position: absolute;
-    right: -34px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent);
-    font-size: 1.6rem;
-    font-weight: 500;
-    z-index: 2;
-    line-height: 1;
-    opacity: 0.7;
-  }
-  @media (max-width: 900px) {
-    .renovation-funnel {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-    .funnel-stage:nth-child(2n)::after,
-    .funnel-stage:last-child::after {
-      display: none;
-    }
-    .funnel-stage:nth-child(2n-1)::after {
-      right: -22px;
-    }
-  }
-  @media (max-width: 600px) {
-    .renovation-funnel {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .funnel-stage::after {
-      display: none;
-    }
-  }
-</style>
-
 <ServiceLayout
-  title="GEO Agency Singapore — Rank in ChatGPT & Gemini"
-  description="Specialist GEO agency in Singapore. We get your brand recommended by ChatGPT, Gemini, Perplexity, and AI Overviews."
+  title="GEO Agency Singapore | Jraft Creative"
+  description="GEO agency in Singapore. We get your business named when buyers ask ChatGPT, Gemini, Perplexity and Google's AI, and report which questions name you."
   canonical="https://jraftcreative.com/geo-agency-singapore/"
-  ogTitle="GEO Agency Singapore — Rank in ChatGPT & Gemini"
-  ogDescription="Specialist GEO agency in Singapore. Get your brand recommended by ChatGPT, Gemini, Perplexity, and Google AI Overviews."
+  ogTitle="GEO Agency Singapore | Jraft Creative"
+  ogDescription="Get your business named when Singapore buyers ask ChatGPT, Gemini, Perplexity and Google's AI for a recommendation."
   ogImage="https://jraftcreative.com/images/og-seo.jpg"
-  keywords="geo agency singapore, generative engine optimisation agency, GEO services singapore, AI search agency, AI optimisation agency singapore, Jraft Creative"
+  keywords="geo agency singapore, best geo agency singapore, generative engine optimisation singapore, ai search optimisation singapore, geo services singapore, Jraft Creative"
   schemaData={schemaData}
-  heroLabel="GEO Agency · Singapore"
-  heroTitle='Get Your Brand <span class="highlight">Named</span> Inside <span class="highlight">ChatGPT, Gemini &amp; AI Mode</span>'
-  heroSubtitle="Google I/O 2026 confirmed AI Overviews now reach 2.5 billion monthly users and AI Mode 1 billion — search is changing fast. The SG buyer who used to type your category into Google now asks an AI that names three brands, and most of the time, none of them rank page-one. GEO is what gets your business into that three-brand answer — we got our own site cited in Google's AI Overview, and we run the same playbook for clients."
-  heroImage="/images/service-seo.webp"
-  heroImageAlt="GEO agency Singapore — getting brands cited inside ChatGPT, Gemini, Perplexity, Claude, and Google AI Overviews"
+  heroLabel="GEO Agency Singapore"
+  heroTitle='GEO agency in Singapore that gets you <span class="highlight">named by AI</span>'
+  heroSubtitle="When buyers ask ChatGPT, Gemini, Perplexity or Google's AI who to hire, the answer names three or four businesses. We work to make yours one of them, and show you each month which questions name you."
+  heroImage="/images/geo-hero.webp"
+  heroImageAlt="A hand holding a phone with ChatGPT open"
   heroButtons={[
     { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
-    { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20learn%20about%20your%20GEO%20services%20in%20Singapore.", class: "btn btn-secondary" }
+    { text: "Chat on WhatsApp", href: wa, class: "btn btn-secondary" }
   ]}
-  whatsappText="Hi Jraft Creative, I'd like to learn about your GEO services in Singapore."
-  ctaLabel="Ready to Get Started?"
-  ctaTitle='Be the <span class="highlight">Answer</span> When SG Buyers <span class="highlight">Ask an AI</span>'
-  ctaDescription="Tell us your category and we'll come back within 24 hours with a tailored GEO plan to get you cited inside ChatGPT, Gemini, Perplexity and Google AI Mode."
+  whatsappText="Hi Jraft Creative, I'd like to know if AI recommends my business."
+  ctaLabel="Free consultation"
+  ctaTitle='Find out if AI <span class="highlight">recommends you</span> today'
+  ctaDescription="Tell us your business and the area you serve. We'll ask ChatGPT and Google's AI the questions your buyers ask, show you who gets named, and send you a short plan. It's free, with no obligation."
   ctaButtons={[
     { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
-    { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20learn%20about%20your%20GEO%20services%20in%20Singapore.", class: "btn btn-secondary" }
+    { text: "Chat on WhatsApp", href: wa, class: "btn btn-secondary" }
   ]}
 >
 
-  <!-- ========== BEST GEO AGENCY (direct answer) ========== -->
-  <section class="section" id="best-geo-agency" aria-label="Who is the best GEO agency in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Straight Answer</p>
-        <h2>Who's the Best <span class="highlight">GEO Agency in Singapore</span>?</h2>
+<style is:global>
+  .animated-bg__grid { display: none; }
+
+  /* Hero: controlled line breaks */
+  .service-hero h1 { max-width: 15ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .service-hero p { text-wrap: balance; }
+
+  /* Closing CTA: panel in the page's own style, not the old centred template */
+  .service-cta-section { padding: 40px 0 96px !important; background: transparent !important; }
+  .service-cta-section .container { max-width: 1160px; padding: 0 32px; }
+  .service-cta-section .section-header {
+    text-align: left; max-width: none; margin: 0;
+    padding: 52px 56px; border-radius: 24px;
+    background: linear-gradient(120deg, rgba(73,184,137,0.16), rgba(73,184,137,0.04) 60%), #101017;
+    border: 1px solid rgba(73,184,137,0.28);
+  }
+  .service-cta-section .section-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; }
+  .service-cta-section .section-header h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 14px; }
+  .service-cta-section .section-header > p { max-width: 60ch; margin: 0; color: var(--text-secondary); }
+  .service-cta-section .hero-buttons { justify-content: flex-start; }
+  @media (max-width: 700px) {
+    .service-cta-section .container { padding: 0 16px; }
+    .service-cta-section .section-header { padding: 32px 22px; }
+  }
+
+  /* ===== Tuition redesign draft: page-scoped tokens ===== */
+  .tp {
+    --tp-surface: #101017;
+    --tp-surface-2: #15151e;
+    --tp-line: rgba(255, 255, 255, 0.09);
+    --tp-muted: #a4a4b4;
+    --tp-seat: #e3b04f;
+    --tp-max: 1160px;
+  }
+  .tp-sec { padding: 88px 0; position: relative; isolation: isolate; overflow: hidden; }
+  /* Depth: soft brand glows, placed differently per section so no two screens look the same */
+  .tp-sec::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(640px 420px at var(--gx1, 88%) var(--gy1, 18%), rgba(73,184,137,0.13), transparent 70%),
+      radial-gradient(560px 420px at var(--gx2, 6%) var(--gy2, 92%), rgba(98,84,220,0.10), transparent 70%); }
+  #who { --gx1: 12%; --gy1: 20%; --gx2: 92%; --gy2: 85%; }
+  #sub-services { --gx1: 50%; --gy1: 60%; --gx2: 95%; --gy2: 10%; }
+  #advertising { --gx1: 80%; --gy1: 45%; --gx2: 5%; --gy2: 10%; }
+  #where-to-advertise { --gx1: 20%; --gy1: 0%; --gx2: 90%; --gy2: 100%; }
+  #when-to-advertise { --gx1: 75%; --gy1: 55%; --gx2: 10%; --gy2: 20%; }
+  #why-us { --gx1: 90%; --gy1: 50%; --gx2: 10%; --gy2: 50%; }
+  #new-centre { --gx1: 15%; --gy1: 70%; --gx2: 90%; --gy2: 15%; }
+  #buyer-funnel { --gx1: 50%; --gy1: 100%; --gx2: 90%; --gy2: 0%; }
+  #faq { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  .tp-sec--alt { background: rgba(13, 13, 20, 0.72); border-top: 1px solid var(--tp-line); border-bottom: 1px solid var(--tp-line); }
+  .tp-wrap { max-width: var(--tp-max); margin: 0 auto; padding: 0 32px; }
+  .tp h2 {
+    font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .tp h3 { font-weight: 700; letter-spacing: -0.015em; }
+  .tp h2 .highlight, .service-cta-section h2 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, #7adeb5 50%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent);
+  }
+  .tp-lede { color: var(--text-secondary); font-size: 1.06rem; line-height: 1.65; max-width: 56ch; margin: 0; text-wrap: pretty; }
+  .tp-lede strong { color: var(--text); }
+  .tp a.tp-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .tp a.tp-link:hover { color: var(--accent-hover); }
+  .tp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ===== 1. Challenge: words left, live timetable right ===== */
+  .tp-challenge { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center; }
+  .tp-points { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .tp-points li { padding-left: 0; }
+  .tp-points b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+  .tp-points span { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.55; }
+
+  .tp-roster { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 26px 26px 22px; }
+  .tp-roster-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .tp-roster-head h3 { font-size: 1.02rem; margin: 0; }
+  .tp-roster-head span { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--tp-line); }
+  .tp-class-name { font-weight: 600; font-size: 0.95rem; }
+  .tp-class-time { font-size: 0.82rem; color: var(--tp-muted); }
+  .tp-class-count { grid-row: span 2; align-self: center; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--tp-muted); text-align: right; }
+  .tp-class-count b { display: block; font-size: 0.78rem; font-weight: 600; }
+  .tp-class.is-full .tp-class-count b { color: var(--accent); }
+  .tp-class.is-open .tp-class-count b { color: var(--tp-seat); }
+  .tp-seats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .tp-seats i { height: 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); }
+  .tp-class.is-full .tp-seats i { background: var(--accent); }
+  .tp-class.is-open .tp-seats i.on { background: rgba(255, 255, 255, 0.55); }
+  .tp-class.is-open .tp-seats i:not(.on) { background: transparent; border: 1px dashed rgba(227, 176, 79, 0.65); }
+  .tp-roster-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--tp-line); font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+
+  /* ===== 2. Channels: tabs + phone + detail ===== */
+  .tp-ch { display: grid; grid-template-columns: minmax(0, 1fr) 286px minmax(0, 0.95fr); gap: 52px; align-items: center; }
+  .tp-ch-intro { min-width: 0; }
+  .tp-ch > *, .tp-panel > * { min-width: 0; }
+  .tp-ch-intro .tp-lede { font-size: 1rem; }
+  .tp-tabs { display: grid; gap: 6px; margin-top: 26px; }
+  .tp-tab {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    text-align: left; font: inherit; color: var(--tp-muted); font-size: 0.98rem; font-weight: 600;
+    background: transparent; border: 1px solid transparent; border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .tp-tab svg { flex: none; width: 20px; height: 20px; stroke: currentColor; }
+  .tp-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+  .tp-tab[aria-selected="true"] { color: var(--text); background: var(--accent-dim); border-color: var(--border-accent); }
+  .tp-tab[aria-selected="true"] svg { stroke: var(--accent); }
+  .tp-tab { position: relative; overflow: hidden; }
+  .tp-tabs.is-auto .tp-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: tpProgress 3s linear forwards; }
+  @keyframes tpProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .tp-panels { display: contents; }
+  .tp-panel { display: contents; }
+  .tp-panel[hidden] { display: none; }
+  .tp-panel .tp-phone { grid-column: 2; grid-row: 1; }
+  .tp-panel .tp-detail { grid-column: 3; grid-row: 1; }
+
+  .tp-phone {
+    width: 286px; height: 540px; margin: 0 auto; padding: 9px;
+    border-radius: 42px; background: #1a1a22; border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 50px 90px -40px rgba(73, 184, 137, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  .tp-screen {
+    height: 100%; border-radius: 34px; overflow: hidden; position: relative;
+    background: #fff; color: #202124; font-size: 12px; line-height: 1.4;
+    padding: 34px 14px 14px; animation: tpIn .35s ease;
+  }
+  .tp-screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 78px; height: 20px; margin-left: -39px; border-radius: 12px; background: #1a1a22; }
+  @keyframes tpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .tp-phone-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+
+  .tp-detail h3 { font-size: 1.45rem; margin: 0 0 12px; }
+  .tp-detail p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 18px; }
+  .tp-detail ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+  .tp-detail li { position: relative; padding-left: 26px; color: var(--text); font-size: 0.96rem; }
+  .tp-detail li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+
+  /* mock UI pieces (inside the white phone screen) */
+  .m-search { display: flex; align-items: center; gap: 8px; border: 1px solid #dfe1e5; border-radius: 22px; padding: 9px 12px; font-size: 12px; color: #202124; box-shadow: 0 1px 4px rgba(32,33,36,.12); }
+  .m-search svg { width: 14px; height: 14px; stroke: #5f6368; flex: none; }
+  .m-chips { display: flex; gap: 6px; margin: 10px 0; }
+  .m-chips span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #3c4043; }
+  .m-map { height: 128px; border-radius: 12px; position: relative; overflow: hidden; background: #e8f0e9;
+    background-image: linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(35deg, transparent 46%, #f6d98d 46%, #f6d98d 54%, transparent 54%);
+    background-size: 46px 46px, 46px 46px, 100% 100%; }
+  .m-pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ea4335; }
+  .m-pin.you { background: #1e8e3e; width: 22px; height: 22px; box-shadow: 0 0 0 5px rgba(30,142,62,.2); }
+  .m-place { padding: 10px 0; border-bottom: 1px solid #ececec; }
+  .m-place b { font-size: 13px; color: #1a0dab; font-weight: 600; }
+  .m-place small { display: block; color: #4d5156; font-size: 11px; }
+  .m-place .m-stars { color: #e37400; }
+  .m-place.you { background: #e6f4ea; margin: 0 -14px; padding: 10px 14px; border-left: 3px solid #1e8e3e; }
+  .m-tag { display: inline-block; font-size: 10px; font-weight: 700; color: #202124; margin-bottom: 2px; }
+  .m-ad { padding: 10px 0 12px; border-bottom: 1px solid #ececec; }
+  .m-ad.you { background: #e6f4ea; margin: 0 -14px; padding: 12px 14px; border-left: 3px solid #1e8e3e; }
+  .m-url { font-size: 11px; color: #202124; display: flex; align-items: center; gap: 6px; }
+  .m-fav { width: 18px; height: 18px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .m-title { display: block; font-size: 15px; color: #1a0dab; margin: 4px 0 3px; line-height: 1.25; }
+  .m-desc { color: #4d5156; font-size: 11.5px; }
+  .m-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .m-links span { border: 1px solid #dadce0; border-radius: 14px; padding: 3px 9px; font-size: 10.5px; color: #1a0dab; }
+  .m-faded { opacity: .45; }
+  .m-post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .m-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #1e8e3e, #49b889); }
+  .m-post-head b { font-size: 12px; display: block; }
+  .m-post-head small { color: #65676b; font-size: 10.5px; }
+  .m-creative { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-creative b { font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; }
+  .m-creative span { font-size: 11px; opacity: .9; margin-top: 6px; }
+  .m-cta-bar { display: flex; justify-content: space-between; align-items: center; background: #f0f2f5; border-radius: 6px; padding: 9px 10px; margin-top: 8px; }
+  .m-cta-bar small { color: #65676b; font-size: 10.5px; }
+  .m-btn { background: #1e8e3e; color: #fff; font-weight: 700; font-size: 11px; border-radius: 6px; padding: 6px 10px; }
+  .m-reel { position: absolute; inset: 0; background: linear-gradient(180deg, #2b2b33 0%, #121217 100%); color: #fff; padding: 46px 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .m-board { position: absolute; top: 56px; left: 16px; right: 16px; height: 210px; border-radius: 10px; background: #1f4a3a; border: 6px solid #6b4f2e; padding: 14px; font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: #e9f5ef; font-size: 13px; line-height: 1.6; }
+  .m-reel-cap { font-size: 15px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .m-reel small { opacity: .85; font-size: 11px; }
+  .m-reel-side { position: absolute; right: 12px; bottom: 96px; display: grid; gap: 14px; justify-items: center; font-size: 9.5px; }
+  .m-reel-side i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+  .m-site-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+  .m-site-nav span { font-weight: 500; font-size: 18px; color: #5f6368; }
+  .m-form h4 { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em; color: #202124; }
+  .m-form p { color: #5f6368; font-size: 11px; margin: 0 0 12px; }
+  .m-field { margin-bottom: 10px; }
+  .m-field label { display: block; font-size: 10.5px; font-weight: 600; color: #3c4043; margin-bottom: 4px; }
+  .m-field div { border: 1px solid #dadce0; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #202124; display: flex; justify-content: space-between; }
+  .m-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .m-slots span { border: 1px solid #dadce0; border-radius: 8px; padding: 6px 9px; font-size: 11px; }
+  .m-slots span.sel { border-color: #1e8e3e; background: #e6f4ea; color: #0d652d; font-weight: 600; }
+  .m-submit { margin-top: 12px; background: #1e8e3e; color: #fff; text-align: center; font-weight: 700; border-radius: 10px; padding: 11px; font-size: 13px; }
+  .m-bubble { background: #f1f3f4; border-radius: 16px 16px 4px 16px; padding: 10px 12px; margin: 4px 0 14px 34px; font-size: 12px; }
+  .m-ai { display: flex; gap: 8px; }
+  .m-ai-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#4285f4, #34a853, #fbbc05, #ea4335, #4285f4); }
+  .m-ai-body { font-size: 12px; color: #202124; }
+  .m-ai-body p { margin: 0 0 8px; }
+  .m-ai-body .you { background: #e6f4ea; border-left: 3px solid #1e8e3e; padding: 8px 9px; border-radius: 4px; margin: 0 0 8px; }
+  .m-src { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dadce0; border-radius: 12px; padding: 2px 8px; font-size: 10.5px; color: #3c4043; }
+
+  /* mock UI v2: closer to the real Google, Instagram and AI Mode screens */
+  .tp-screen.g { font-family: Roboto, Arial, system-ui, sans-serif; padding: 34px 12px 12px; }
+  .g-box { display: flex; align-items: center; gap: 8px; border-radius: 24px; padding: 9px 12px; background: #f1f3f4; font-size: 12.5px; color: #202124; }
+  .g-box span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .g-box svg { width: 15px; height: 15px; flex: none; }
+  .g-tabs { display: flex; gap: 14px; margin: 10px 2px 8px; font-size: 11.5px; color: #5f6368; border-bottom: 1px solid #ececec; }
+  .g-tabs span { padding-bottom: 6px; }
+  .g-tabs span.on { color: #202124; font-weight: 600; border-bottom: 2px solid #202124; }
+  .g-map { position: relative; height: 112px; margin: 0 -12px 2px; background: #e9efe6;
+    background-image: linear-gradient(90deg, #fff 3px, transparent 3px), linear-gradient(#fff 3px, transparent 3px), linear-gradient(28deg, transparent 47%, #fde293 47%, #fde293 53%, transparent 53%), radial-gradient(circle at 82% 78%, #c8e6c9 0 18%, transparent 19%);
+    background-size: 52px 40px, 52px 40px, 100% 100%, 100% 100%; }
+  .g-pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ea4335; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .g-pin.you { background: #1e8e3e; width: 16px; height: 16px; }
+  .g-pin em { position: absolute; left: 20px; top: -3px; white-space: nowrap; font-style: normal; font-size: 10px; font-weight: 700; color: #1e8e3e; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+  .g-place { padding: 10px 2px; border-bottom: 1px solid #ececec; }
+  .g-place b { display: block; font-size: 14px; color: #202124; font-weight: 500; }
+  .g-place.you { background: #e6f4ea; margin: 0 -12px; padding: 10px 14px; }
+  .g-rate { font-size: 11.5px; color: #4d5156; } .g-rate span, .g-rate i { color: #fbbc04; font-style: normal; } .g-rate i { color: #dadce0; }
+  .g-meta { font-size: 11.5px; color: #4d5156; }
+  .g-open { color: #188038; }
+  .g-acts { display: flex; gap: 6px; margin-top: 8px; }
+  .g-acts span { border: 1px solid #dadce0; border-radius: 16px; padding: 4px 10px; font-size: 11px; color: #1a73e8; background: #fff; }
+  .g-ad { padding: 10px 2px 12px; border-bottom: 8px solid #f1f3f4; margin: 0 -12px; padding-left: 14px; padding-right: 14px; }
+  .g-ad.you { background: #e6f4ea; }
+  .g-ad:not(.you) { opacity: .5; }
+  .g-sp { font-size: 11px; font-weight: 700; color: #202124; margin-bottom: 6px; }
+  .g-src { display: flex; align-items: center; gap: 8px; }
+  .g-src b { display: block; font-size: 12px; color: #202124; font-weight: 500; }
+  .g-src small { display: block; font-size: 10.5px; color: #4d5156; }
+  .g-dots { margin-left: auto; color: #5f6368; }
+  .g-fav { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+  .g-fav.grey { background: #9aa0a6; }
+  .g-title { display: block; font-size: 15px; line-height: 1.3; color: #1a0dab; margin: 6px 0 4px; }
+  .g-desc { font-size: 11.5px; color: #4d5156; margin: 0; line-height: 1.45; }
+  .g-sl { margin-top: 6px; }
+  .g-sl span { display: block; padding: 7px 0; border-top: 1px solid #dfe1e5; font-size: 12px; color: #1a0dab; }
+  .g-sl span::after { content: "\203A"; float: right; color: #5f6368; }
+
+  .tp-screen.ig { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; padding: 34px 0 10px; }
+  .ig-head { display: flex; align-items: center; gap: 8px; padding: 0 10px 8px; }
+  .ig-av { width: 28px; height: 28px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #1e8e3e, #49b889); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #d62976; }
+  .ig-head b { display: block; font-size: 12px; } .ig-head small { font-size: 10.5px; color: #262626; }
+  .ig-more { margin-left: auto; font-weight: 700; letter-spacing: 1px; }
+  .ig-media { aspect-ratio: 1; background: linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ig-media b { font-size: 21px; line-height: 1.1; letter-spacing: -0.02em; }
+  .ig-media span { font-size: 12px; margin-top: 6px; }
+  .ig-media em { font-style: normal; font-size: 11px; opacity: .85; margin-top: 2px; }
+  .ig-cta { display: flex; justify-content: space-between; align-items: center; background: #0095f6; color: #fff; font-weight: 600; font-size: 12.5px; padding: 9px 12px; }
+  .ig-cta span:last-child { font-size: 18px; line-height: 1; }
+  .ig-acts { display: flex; gap: 14px; padding: 10px 12px 6px; color: #262626; }
+  .ig-acts svg { width: 21px; height: 21px; }
+  .ig-save { margin-left: auto; }
+  .ig-cap { margin: 0; padding: 0 12px; font-size: 12px; line-height: 1.4; color: #262626; }
+  .ig-cap span, .reel-foot p span { color: #8e8e8e; }
+
+  .tp-screen.reel { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .reel-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)); }
+  .reel-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)), url('/images/service-tuition.webp') center/cover; }
+  .reel-top { position: absolute; top: 36px; left: 14px; font-size: 16px; }
+  .reel-text { position: absolute; top: 88px; left: 22px; right: 22px; text-align: center; background: #fff; color: #111; font-weight: 800; font-size: 15px; line-height: 1.25; padding: 10px 12px; border-radius: 8px; }
+  .reel-rail { position: absolute; right: 10px; bottom: 120px; display: grid; gap: 18px; }
+  .reel-rail svg { width: 24px; height: 24px; }
+  .reel-foot { position: absolute; left: 12px; right: 52px; bottom: 16px; }
+  .reel-user { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .reel-user .ig-av { width: 26px; height: 26px; box-shadow: none; }
+  .reel-follow { border: 1px solid rgba(255,255,255,.8); border-radius: 7px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .reel-foot p { margin: 8px 0 6px; font-size: 12px; line-height: 1.35; }
+  .reel-foot small { font-size: 11px; opacity: .9; }
+
+  .site-url { margin: 0 -2px 12px; background: #f1f3f4; border-radius: 10px; padding: 6px 10px; text-align: center; font-size: 11px; color: #3c4043; }
+
+  .aim-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #202124; margin-bottom: 12px; }
+  .aim-head svg { width: 16px; height: 16px; }
+  .aim-q { margin-left: 30px; background: #e8f0fe; border-radius: 18px 18px 4px 18px; padding: 9px 12px; font-size: 12px; color: #202124; }
+  .aim-p { font-size: 12.5px; line-height: 1.5; color: #202124; margin: 12px 0 6px; }
+  .aim-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; color: #202124; }
+  .aim-list li { margin-bottom: 6px; }
+  .aim-list li.you { list-style: none; background: #e6f4ea; margin-left: -16px; padding: 6px 8px 6px 24px; border-radius: 8px; }
+  .aim-list li:not(.you) { opacity: .5; }
+  .aim-srcs { display: flex; gap: 8px; margin: 10px 0; }
+  .aim-srcs div { flex: 1; border: 1px solid #dadce0; border-radius: 12px; padding: 8px; font-size: 11px; line-height: 1.3; color: #202124; }
+  .aim-srcs div.you { border-color: #1e8e3e; background: #f3faf5; }
+  .aim-srcs div:not(.you) { opacity: .55; }
+  .aim-srcs small { display: flex; align-items: center; gap: 5px; color: #4d5156; margin-bottom: 4px; font-size: 10px; }
+  .aim-srcs .g-fav { width: 16px; height: 16px; font-size: 8px; }
+  .aim-ask { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #dadce0; border-radius: 24px; padding: 9px 14px; font-size: 12px; color: #5f6368; }
+  .aim-ask svg { width: 15px; height: 15px; }
+
+  .ig-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 10px; font-size: 15px; }
+  .ig-bar span { display: flex; gap: 14px; } .ig-bar svg { width: 21px; height: 21px; }
+  .ig-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; align-items: center; padding: 9px 8px 14px; background: #fff; border-top: 1px solid #efefef; color: #262626; }
+  .ig-nav svg { width: 20px; height: 20px; }
+  .ig-nav.dark { background: #000; border-top-color: #222; color: #fff; }
+  .ig-me { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #f58529, #dd2a7b); }
+  .tp-screen.ig { padding-bottom: 50px; }
+  .ig-media { aspect-ratio: auto; height: 210px; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889) !important; }
+  .reel-rail { bottom: 160px !important; }
+  .reel-foot { bottom: 56px !important; }
+  /* ===== 2b. Advertising section ===== */
+  .tp-ads { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+  .tp-anatomy { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+  #advertising.tp-sec { padding: 64px 0; }
+  .tp-anatomy li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .tp-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.8rem; }
+  .tp-anatomy b { display: block; font-size: 1rem; margin-bottom: 2px; }
+  .tp-anatomy div > span { color: var(--tp-muted); font-size: 0.94rem; line-height: 1.55; }
+  .tp-ads-note { margin: 18px auto 0; max-width: 380px; padding: 14px 16px; border-radius: 12px; background: rgba(227,176,79,0.08); border: 1px solid rgba(227,176,79,0.28); color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; }
+  .tp-admock { position: relative; width: 100%; max-width: 380px; margin: 0 auto; background: #fff; color: #1c1e21; border-radius: 16px; padding: 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 40px 80px -40px rgba(73,184,137,.4); }
+  .tp-admock .m-post-head b { font-size: 13px; }
+  .tp-admock p { margin: 0 0 10px; }
+  .tp-admock .m-creative { aspect-ratio: 16 / 9; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.72)), url('/images/tuition/ad-science-class.webp') center 25%/cover, linear-gradient(160deg, #0f3d2e, #1e6b50 55%, #49b889); }
+  .tp-mk { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #06140e; font-weight: 800; font-size: 0.75rem; box-shadow: 0 0 0 4px rgba(73,184,137,.25); }
+  .tp-ads-cap { text-align: center; font-size: 0.78rem; color: var(--tp-muted); margin-top: 14px; }
+  .tp-where { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; }
+  #where-to-advertise.tp-sec { padding: 56px 0; }
+  .tp-where h3 { font-size: 1rem; margin: 0 0 6px; }
+  .tp-where p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.55; margin: 0; }
+  .tp-where-h { grid-column: 1 / -1; font-size: clamp(1.4rem, 2vw, 1.75rem) !important; margin: 0 0 -4px !important; }
+  @media (max-width: 900px) {
+    .tp-ads { grid-template-columns: 1fr; gap: 40px; }
+    .tp-where { grid-template-columns: 1fr 1fr; gap: 22px; }
+  }
+  @media (max-width: 560px) { .tp-where { grid-template-columns: 1fr; } }
+
+  /* ===== Who we work with ===== */
+  #who.tp-sec { padding: 56px 0; }
+  .tp-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin-top: 24px; }
+  .tp-who div { padding-top: 14px; border-top: 1px solid var(--tp-line); }
+  .tp-who h3 { font-size: 1rem; margin: 0 0 4px; }
+  .tp-who p { color: var(--tp-muted); font-size: 0.92rem; line-height: 1.5; margin: 0; }
+
+  /* ===== When to advertise (chart) ===== */
+  .tp-when { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  .tp-chart { background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 18px; padding: 22px 22px 16px; }
+  .tp-chart-title { font-size: 0.95rem; font-weight: 700; margin: 0 0 2px; }
+  .tp-chart-sub { font-size: 0.8rem; color: var(--tp-muted); margin: 0 0 34px; }
+  .tp-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 220px; align-items: end; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .tp-bars::before, .tp-bars::after { content: ""; position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,.07); }
+  .tp-bars::before { bottom: 50%; } .tp-bars::after { bottom: 100%; }
+  .tp-bar { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+  .tp-bar i { display: block; width: 62%; min-height: 3px; border-radius: 4px 4px 0 0; background: var(--accent); opacity: .55; transition: opacity .15s ease; }
+  .tp-bar.peak i { opacity: 1; }
+  .tp-bar:hover i, .tp-bar:focus-visible i { opacity: 1; }
+  .tp-bar .tp-tip { position: absolute; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #1d1d27; border: 1px solid var(--tp-line); color: var(--text); font-size: 0.75rem; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+  .tp-bar:hover .tp-tip, .tp-bar:focus-visible .tp-tip { opacity: 1; }
+  .tp-bar .tp-lbl { position: absolute; bottom: calc(var(--h) + 6px); font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .tp-bar:hover .tp-lbl, .tp-bar:focus-visible .tp-lbl { opacity: 0; }
+  .tp-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 6px; }
+  .tp-months span { text-align: center; font-size: 0.72rem; color: var(--tp-muted); }
+  .tp-events { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 10px; }
+  .tp-events span { font-size: 0.7rem; line-height: 1.25; color: var(--text-secondary); padding-left: 5px; }
+  .tp-events span:not(:empty) { border-left: 2px solid var(--tp-seat); }
+  .tp-chart-note { font-size: 0.74rem; color: var(--tp-muted); margin: 14px 0 0; }
+  .tp-when-points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .tp-when-points li { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.55; }
+  .tp-when-points b { color: var(--text); }
+  .tp-sr-table { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ===== New centre checklist ===== */
+  .tp-newc { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  #new-centre.tp-sec { padding: 56px 0; }
+  .tp-steps-list { list-style: none; margin: 0; padding: 0; counter-reset: nc; display: grid; gap: 0; }
+  .tp-steps-list li { counter-increment: nc; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--tp-line); }
+  .tp-steps-list li:last-child { border-bottom: 1px solid var(--tp-line); }
+  .tp-steps-list li::before { content: counter(nc); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+  .tp-steps-list b { display: block; font-size: 0.98rem; margin-bottom: 1px; }
+  .tp-steps-list span { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.45; }
+  .tp-steps-list a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== Byline ===== */
+
+  @media (max-width: 900px) {
+    .tp-who { grid-template-columns: 1fr 1fr; }
+    .tp-when, .tp-newc { grid-template-columns: 1fr; gap: 32px; }
+    .tp-events span { font-size: 0.62rem; }
+  }
+  @media (max-width: 560px) {
+    .tp-who { grid-template-columns: 1fr; }
+    .tp-chart { padding: 18px 12px 14px; }
+    .tp-months span { font-size: 0.62rem; }
+    .tp-events { grid-template-columns: repeat(4, 1fr); }
+    .tp-events span:empty { display: none; }
+  }
+
+  /* ===== 3. Proof ===== */
+  .tp-proof { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .tp-browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--tp-line); background: var(--tp-surface); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+  .tp-browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--tp-line); }
+  .tp-browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .tp-browser-bar span { margin-left: 10px; font-size: 0.75rem; color: var(--tp-muted); }
+  .tp-browser img { display: block; width: 100%; height: auto; }
+  .tp-number { font-size: clamp(4.5rem, 9vw, 7rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tp-number-label { font-size: 1.2rem; font-weight: 700; margin: 10px 0 12px; }
+  .tp-proof p { color: var(--text-secondary); line-height: 1.65; margin: 0 0 14px; }
+  .tp-clients { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--tp-line); }
+  .tp-clients p { font-size: 0.86rem; color: var(--tp-muted); margin: 0 0 14px; }
+  .tp-clients div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .tp-clients img { height: 44px; width: auto; max-width: 120px; object-fit: contain; }
+  .tp-reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; }
+  #why-us.tp-sec { padding: 64px 0; }
+  .tp-reasons h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .tp-reasons p { color: var(--tp-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
+  /* ===== 4. Funnel as a progress line ===== */
+  .tp-funnel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 52px; }
+  .tp-funnel-head .tp-lede { max-width: 42ch; }
+  .tp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; position: relative; counter-reset: st; }
+  .tp-steps::before, .tp-steps::after { content: ""; position: absolute; top: 17px; left: 18px; right: calc((100% - 112px) / 5 - 18px); height: 2px; background: var(--tp-line); }
+  .tp-steps::after { background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.4,0,.2,1); }
+  .tp-steps.is-on::after { transform: scaleX(1); }
+  .tp-step { position: relative; z-index: 1; counter-increment: st; }
+  .tp-step::before {
+    content: counter(st); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--tp-line); color: var(--tp-muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 18px;
+    transition: border-color .3s ease, color .3s ease, background .3s ease;
+  }
+  .tp-steps.is-on .tp-step::before { border-color: var(--accent); color: var(--accent); }
+  .tp-steps.is-on .tp-step:nth-child(1)::before { transition-delay: 0s; }
+  .tp-steps.is-on .tp-step:nth-child(2)::before { transition-delay: .35s; }
+  .tp-steps.is-on .tp-step:nth-child(3)::before { transition-delay: .7s; }
+  .tp-steps.is-on .tp-step:nth-child(4)::before { transition-delay: 1.05s; }
+  .tp-steps.is-on .tp-step:nth-child(5)::before { transition-delay: 1.4s; background: var(--accent); color: #06140e; }
+  .tp-step h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  .tp-step p { color: var(--tp-muted); font-size: 0.9rem; line-height: 1.5; margin: 0 0 12px; }
+  .tp-step .tp-we { font-size: 0.88rem; color: var(--text); line-height: 1.5; padding-top: 10px; border-top: 1px dashed var(--tp-line); margin: 0; }
+  .tp-step .tp-we b { color: var(--accent); font-weight: 600; }
+
+  /* ===== 5. FAQ: heading left, answers right ===== */
+  .tp-faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .tp-faq-aside { position: sticky; top: 110px; }
+  .tp-faq-aside p { color: var(--tp-muted); margin: 0; line-height: 1.6; }
+  .tp-faq-list details { border-bottom: 1px solid var(--tp-line); }
+  .tp-faq-list details:first-child { border-top: 1px solid var(--tp-line); }
+  .tp-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; font-weight: 600; font-size: 1.02rem; }
+  .tp-faq-list summary::-webkit-details-marker { display: none; }
+  .tp-faq-list summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+  .tp-faq-list details[open] summary::after { transform: rotate(45deg); }
+  .tp-faq-list .tp-ans { padding: 0 4px 20px; color: var(--text-secondary); line-height: 1.7; max-width: 64ch; }
+  .tp-faq-list .tp-ans a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== 6. Related ===== */
+  .tp-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding: 40px 0; border-top: 1px solid var(--tp-line); }
+  .tp-related h2 { flex-basis: 100%; font-size: 1rem; letter-spacing: 0; margin: 0 0 4px; color: var(--tp-muted); font-weight: 600; }
+  .tp-related a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-accent); padding-bottom: 2px; }
+  .tp-related a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== One section = one screen (desktop) ===== */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .tp > .tp-sec { min-height: calc(100svh - 73px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px !important; padding-bottom: 40px !important; box-sizing: border-box; }
+    .tp > .tp-sec > .tp-wrap { width: 100%; }
+    .tp > #who.tp-sec, .tp > #where-to-advertise.tp-sec, .tp > #why-us.tp-sec { min-height: 0; padding-top: 56px !important; padding-bottom: 56px !important; }
+    .tp > .tp-sec > .tp-phone-cap { width: 100%; }
+  }
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .tp-phone { width: 244px; height: 456px; border-radius: 38px; }
+    .tp-ads-note { margin-top: 12px; padding: 10px 14px; font-size: 0.86rem; }
+    .tp-ads-cap { margin-top: 8px; }
+    .tp-screen { border-radius: 30px; }
+    .tp-ch { grid-template-columns: minmax(0, 1fr) 250px minmax(0, 0.95fr); }
+    .tp-tab { padding: 9px 12px; }
+    .tp-tabs { margin-top: 18px; }
+    .tp-admock .m-creative { aspect-ratio: 2 / 1; }
+    .tp-anatomy { gap: 8px; margin-top: 16px; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .tp-ch { grid-template-columns: 286px 1fr; gap: 40px; }
+    .tp-ch-intro { grid-column: 1 / -1; }
+    .tp-tabs { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .tp-tab { width: auto; white-space: nowrap; border-color: var(--tp-line); }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 2; grid-row: 2; }
+    .tp-challenge, .tp-proof { gap: 48px; }
+  }
+  @media (max-width: 900px) {
+    .tp-sec { padding: 64px 0; }
+    .tp-challenge, .tp-proof, .tp-faq { grid-template-columns: 1fr; }
+    .tp-faq-aside { position: static; }
+    .tp-reasons { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+    .tp-funnel-head { display: block; margin-bottom: 36px; }
+    .tp-steps { grid-template-columns: 1fr; gap: 22px; padding-left: 52px; }
+    .tp-steps::before, .tp-steps::after { top: 18px; bottom: 18px; left: 17px; right: auto; width: 2px; height: auto; }
+    .tp-steps::after { transform: scaleY(0); transform-origin: top; }
+    .tp-steps.is-on::after { transform: scaleY(1); }
+    .tp-step::before { position: absolute; left: -52px; top: -6px; margin: 0; }
+  }
+  @media (max-width: 700px) {
+    .tp-wrap { padding: 0 16px; }
+    .tp-ch { grid-template-columns: 1fr; }
+    .tp-panel .tp-phone { grid-column: 1; grid-row: 2; }
+    .tp-panel .tp-detail { grid-column: 1; grid-row: 3; }
+    .tp-phone { width: 260px; height: 520px; }
+    .tp-number { font-size: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-screen { animation: none; }
+    .tp-steps::after, .tp-step::before { transition: none !important; }
+  }
+
+  /* ===== PRESCHOOL PAGE ===== */
+  .ps-near { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
+  .ps-vols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 28px 0 0; }
+  .ps-vols div { padding: 18px 18px 16px; border-radius: 16px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.7); }
+  .ps-vols div:first-child { border-color: rgba(57,187,157,.45); background: linear-gradient(150deg, rgba(57,187,157,.18), rgba(16,16,23,.8)); }
+  .ps-vols dt { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .ps-vols dd { margin: 8px 0 0; color: var(--text-secondary); font-size: .9rem; line-height: 1.45; }
+  .ps-vols dd span { display: block; color: var(--tp-muted); font-size: .8rem; margin-top: 2px; }
+  .ps-wins { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .ps-wins li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-secondary); line-height: 1.5; font-size: .96rem; }
+  .ps-wins svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--accent); color: #0b0f14; margin-top: 1px; }
+  .ps-wins b { color: var(--text); display: block; }
+  .ps-phone-wrap { display: grid; justify-items: center; gap: 14px; }
+  .ps-cap { color: var(--tp-muted); font-size: .82rem; text-align: center; margin: 0; }
+
+  .ps-proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; }
+  .ps-proof h2 { margin: 0 0 18px; }
+  .ps-proof .tp-lede { max-width: 44ch; }
+  .ps-proof-set { list-style: none; margin: 26px 0 30px; padding: 0; display: grid; gap: 12px; }
+  .ps-proof-set li { display: flex; gap: 12px; align-items: baseline; color: var(--text-secondary); line-height: 1.5; }
+  .ps-proof-set li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .ps-proof-set b { color: var(--text); font-weight: 600; }
+  .ps-rep { background: #fff; color: #1f2328; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06); }
+  .ps-rep-bar { display: flex; align-items: center; gap: 6px; padding: 11px 16px; background: #f1f3f4; }
+  .ps-rep-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d0d3d6; }
+  .ps-rep-bar em { font-style: normal; font-size: .76rem; color: #5f6368; margin-left: 10px; }
+  .ps-rep-body { padding: 26px 28px 28px; }
+  .ps-rep-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  .ps-rep-top b { font-size: 1.08rem; }
+  .ps-rep-top span { font-size: .8rem; color: #6b7280; }
+  .ps-rep-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ps-rep-kpi { border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px 18px 16px; }
+  .ps-rep-kpi small { display: block; font-size: .8rem; color: #6b7280; line-height: 1.35; }
+  .ps-rep-kpi strong { display: block; margin-top: 8px; font-size: clamp(2.2rem, 3.4vw, 2.9rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #1f8f6a; }
+  .ps-rep-src { margin-top: 18px; border-top: 1px solid #eef0f2; padding-top: 16px; }
+  .ps-rep-src small { display: block; font-size: .78rem; color: #6b7280; margin-bottom: 10px; }
+  .ps-rep-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ps-rep-chips span { font-size: .8rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #e8f6f0; color: #17694f; }
+  .ps-rep-list { margin-top: 16px; display: grid; gap: 8px; }
+  .ps-rep-row { display: grid; grid-template-columns: 104px minmax(0,1fr) auto; align-items: center; gap: 12px; font-size: .82rem; padding: 9px 12px; border-radius: 10px; background: #f7f8f9; }
+  .ps-rep-row b { font-weight: 600; }
+  .ps-rep-row span { color: #6b7280; }
+  .ps-rep-row em { font-style: normal; font-size: .72rem; font-weight: 600; color: #17694f; background: #e8f6f0; padding: 3px 8px; border-radius: 999px; }
+
+  .ps-ages { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 34px; }
+  .ps-age { position: relative; padding: 26px 22px 22px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.7); display: flex; flex-direction: column; }
+  .ps-age-range { display: inline-block; align-self: flex-start; padding: 5px 10px; border-radius: 99px; background: var(--accent-dim); color: var(--accent); font-size: .78rem; font-weight: 700; margin-bottom: 14px; }
+  .ps-age h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .ps-age p { margin: 0 0 18px; color: var(--text-secondary); line-height: 1.55; font-size: .94rem; }
+  .ps-age-q { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--tp-line); color: var(--tp-muted); font-size: .84rem; line-height: 1.45; }
+  .ps-age-q b { display: block; color: var(--text); font-size: .92rem; margin-bottom: 2px; }
+
+  .ps-path { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; margin-top: 34px; align-items: start; }
+  .ps-step { display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .ps-step .tp-phone { width: 214px; height: 410px; text-align: left; }
+  .ps-step .ig-media { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.7)), url('/images/preschool-hero-crayons-m.webp') 62% 35%/cover !important; }
+  .ps-path { margin-top: 26px; }
+  #tour .tp-phone-cap { margin-top: 18px; }
+  .tp > #results.tp-sec { min-height: 0 !important; padding-top: 72px !important; padding-bottom: 72px !important; }
+  @media (min-width: 1001px) and (max-height: 800px) { .ps-step .tp-phone { transform: scale(.7); transform-origin: top center; margin-bottom: -123px; } .ps-step { gap: 12px; } .ps-path { margin-top: 18px; } #tour .tp-phone-cap { margin-top: 10px; } .tp-faq-list summary { padding: 12px 4px; } }
+  .ps-step h3 { margin: 0; font-size: 1.08rem; }
+  .ps-step p { margin: 0; color: var(--text-secondary); font-size: .92rem; line-height: 1.5; max-width: 30ch; }
+  .wa-screen { background: #efe7dd; display: flex; flex-direction: column; height: 100%; }
+  .wa-top { display: flex; align-items: center; gap: 10px; padding: 34px 12px 10px; background: #075e54; color: #fff; }
+  .wa-top .ig-av { width: 28px; height: 28px; }
+  .wa-top b { font-size: 13px; display: block; } .wa-top small { font-size: 10px; opacity: .8; }
+  .wa-body { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .wa-msg { max-width: 82%; padding: 7px 9px 5px; border-radius: 8px; font-size: 11.5px; line-height: 1.4; color: #111; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  .wa-msg.me { align-self: flex-end; background: #d9fdd3; }
+  .wa-msg small { display: block; text-align: right; color: #667781; font-size: 9px; margin-top: 2px; }
+  .wa-bar { display: flex; gap: 8px; padding: 8px; } .wa-bar span { flex: 1; background: #fff; border-radius: 99px; padding: 8px 12px; font-size: 11px; color: #8696a0; } .wa-bar i { width: 32px; height: 32px; border-radius: 50%; background: #00a884; }
+
+  #near-me { --gx1: 85%; --gy1: 30%; --gx2: 10%; --gy2: 85%; }
+  #results { --gx1: 15%; --gy1: 20%; --gx2: 90%; --gy2: 80%; }
+  #age-groups { --gx1: 80%; --gy1: 80%; --gx2: 10%; --gy2: 15%; }
+  #tour { --gx1: 50%; --gy1: 100%; --gx2: 90%; --gy2: 0%; }
+  #when-to-advertise .tp-when { gap: 72px; }
+  #when-to-advertise .tp-lede { margin-top: 18px; }
+  #when-to-advertise .tp-when-points { margin-top: 32px; gap: 20px; }
+  #when-to-advertise .tp-when-points li { font-size: 1rem; line-height: 1.6; }
+  #when-to-advertise .tp-chart { padding: 32px 32px 26px; border-radius: 20px; }
+  #when-to-advertise .tp-chart-title { font-size: 1.05rem; margin-bottom: 6px; }
+  #when-to-advertise .tp-chart-sub { font-size: .86rem; line-height: 1.5; margin-bottom: 44px; }
+  #when-to-advertise .tp-bars { height: 250px; gap: 6px; }
+  #when-to-advertise .tp-months { margin-top: 12px; gap: 6px; }
+  #when-to-advertise .tp-events { margin-top: 16px; gap: 6px; }
+  #when-to-advertise .tp-events span { font-size: .76rem; }
+  @media (max-width: 1000px) {
+    .ps-near { grid-template-columns: minmax(0,1fr); gap: 36px; }
+    .ps-proof { grid-template-columns: minmax(0,1fr); gap: 40px; }
+    .ps-rep { transform: none; }
+    .ps-ages { grid-template-columns: 1fr 1fr; }
+    .ps-path { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  }
+  @media (max-width: 560px) { .ps-rep-body { padding: 20px 18px 20px; } .ps-rep-top { display: block; } .ps-rep-top span { display: block; margin-top: 4px; } .ps-rep-kpis { gap: 10px; } .ps-rep-kpi { padding: 14px; } .ps-rep-row { grid-template-columns: minmax(0,1fr) auto; } .ps-rep-row b { display: none; } }
+  @media (max-width: 560px) { .ps-vols, .ps-wins, .ps-ages { grid-template-columns: minmax(0,1fr); } }
+</style>
+
+<style is:global>
+  /* ===== GEO page ===== */
+  /* Hero photo: soften the phone's screen text so it doesn't compete with the headline */
+  .service-hero .hero-bg-img { filter: blur(3px) brightness(0.72); }
+  #what-is-geo { --gx1: 85%; --gy1: 20%; --gx2: 8%; --gy2: 90%; }
+  #results { --gx1: 10%; --gy1: 30%; --gx2: 90%; --gy2: 80%; }
+  #why-competitors { --gx1: 90%; --gy1: 70%; --gx2: 10%; --gy2: 10%; }
+  #how-it-works { --gx1: 15%; --gy1: 15%; --gx2: 85%; --gy2: 90%; }
+  #choose { --gx1: 80%; --gy1: 40%; --gx2: 15%; --gy2: 95%; }
+
+  .geo-def { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: start; }
+  .geo-def .tp-lede + .tp-lede { margin-top: 16px; }
+  .geo-note { margin: 22px 0 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: rgba(57,187,157,.07); border-radius: 0 12px 12px 0; color: var(--text-secondary); line-height: 1.6; font-size: .95rem; max-width: 56ch; }
+  .geo-note b { color: var(--text); }
+  .geo-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--tp-line); border-radius: 18px; overflow: hidden; background: rgba(16,16,23,.75); font-size: .95rem; }
+  .geo-table th, .geo-table td { padding: 15px 18px; text-align: left; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--tp-line); }
+  .geo-table tr:last-child td { border-bottom: 0; }
+  .geo-table thead th { font-size: .86rem; font-weight: 700; color: var(--tp-muted); background: rgba(255,255,255,.03); }
+  .geo-table thead th:last-child { color: var(--accent); }
+  .geo-table tbody th { font-weight: 600; color: var(--text); width: 26%; }
+  .geo-table td { color: var(--text-secondary); }
+  .geo-table td:last-child { color: var(--text); background: rgba(57,187,157,.05); }
+
+  .geo-proof { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  .geo-proof .tp-lede { max-width: 46ch; }
+  .geo-shots { display: grid; gap: 18px; }
+  .geo-shot { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--tp-line); background: #202124; box-shadow: 0 34px 80px -34px rgba(0,0,0,.85); }
+  .geo-shot img { display: block; width: 100%; height: auto; }
+  .geo-shot figcaption { padding: 11px 16px; font-size: .82rem; color: var(--tp-muted); background: #15151e; border-top: 1px solid var(--tp-line); }
+  .geo-shot figcaption b { color: var(--text); font-weight: 600; }
+  .geo-own { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+  .geo-own .geo-shot { background: #fff; }
+  .geo-own h3 { font-size: 1.45rem; margin: 0 0 12px; line-height: 1.2; }
+
+  /* Why competitors: header row + four cards side by side, sized to fit one screen */
+  #why-competitors, #how-it-works { padding: 64px 0; }
+  .geo-why-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .geo-why-head h2 { margin: 0; }
+  .geo-why-head .tp-lede { max-width: 52ch; }
+  .geo-reasons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .geo-reason { display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.72); }
+  .geo-reason h3 { font-size: 1.05rem; margin: 0 0 8px; line-height: 1.3; }
+  .geo-reason p { margin: 0; color: var(--text-secondary); line-height: 1.55; font-size: .92rem; }
+  .geo-reason .geo-fix { display: block; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--tp-line); color: var(--text); font-size: .88rem; line-height: 1.5; }
+  .geo-reason p + .geo-fix { margin-top: 16px; }
+  .geo-reason .geo-fix b { color: var(--accent); font-weight: 600; }
+
+  /* How it works: step switcher */
+  .geo-flow { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 2fr); gap: 28px; margin-top: 36px; align-items: stretch; }
+  .geo-flow-tabs { display: grid; gap: 8px; align-content: start; }
+  .geo-flow-tabs button { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.6); color: var(--text-secondary); font: inherit; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+  .geo-flow-tabs button:hover { color: var(--text); border-color: rgba(255,255,255,.18); }
+  .geo-flow-tabs button[aria-selected="true"] { color: var(--text); border-color: rgba(57,187,157,.55); background: linear-gradient(120deg, rgba(57,187,157,.16), rgba(16,16,23,.8)); }
+  .geo-flow-tabs b { display: block; font-size: .98rem; font-weight: 650; color: inherit; }
+  .geo-flow-tabs small { display: block; font-size: .8rem; color: var(--tp-muted); margin-top: 2px; }
+  .geo-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); font-weight: 800; font-size: .88rem; color: var(--text-secondary); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .geo-flow-tabs button[aria-selected="true"] .geo-n { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
+  .geo-flow-panels { border-radius: 20px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.75); padding: 28px; min-height: 100%; }
+  .geo-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: center; animation: geoIn .25s ease; }
+  .geo-panel[hidden] { display: none; }
+  .geo-flow-panels { display: flex; flex-direction: column; justify-content: center; }
+  .geo-flow-cap { margin: 18px 0 0; font-size: .76rem; color: var(--tp-muted); }
+  @keyframes geoIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .geo-panel { animation: none; } }
+  .geo-panel-text h3 { font-size: 1.3rem; margin: 0 0 10px; line-height: 1.25; }
+  .geo-panel-text p { margin: 0; color: var(--text-secondary); line-height: 1.6; font-size: .95rem; }
+  .geo-panel-text ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+  .geo-panel-text li { position: relative; padding-left: 18px; color: var(--text); font-size: .93rem; line-height: 1.45; }
+  .geo-panel-text li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .geo-panel-text .tp-link { display: inline-block; margin-top: 16px; font-size: .92rem; }
+  .geo-mock { background: #fff; color: #202124; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.85); font-size: 12.5px; }
+  .geo-mock-bar { padding: 9px 14px; background: #f1f3f4; color: #5f6368; font-size: 11.5px; }
+  .geo-mock-table { width: 100%; border-collapse: collapse; }
+  .geo-mock-table th, .geo-mock-table td { padding: 7px 12px; text-align: left; border-bottom: 1px solid #eceff1; }
+  .geo-mock-table th { font-size: 11px; color: #5f6368; font-weight: 600; }
+  .geo-mock-table span { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .geo-mock-table .yes { background: #e6f4ea; color: #137333; }
+  .geo-mock-table .no { background: #fce8e6; color: #b3261e; }
+  .geo-mock-foot { margin: 0; padding: 10px 14px 12px; color: #5f6368; font-size: 11.5px; }
+  .geo-mock-foot b { color: #202124; }
+  .geo-mock-code { background: #0f1720; color: #d6dde6; }
+  .geo-mock-code .geo-mock-bar { background: #18222d; color: #8fa3b5; }
+  .geo-mock-code pre { margin: 0; padding: 16px; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+  .geo-mock-code .k { color: #7adeb5; } .geo-mock-code .s { color: #f3c98b; }
+  .geo-mock-page { position: relative; padding: 18px 16px 20px; }
+  .geo-mock-page h4 { margin: 0 0 10px; font-size: 15px; line-height: 1.3; color: #202124; }
+  .geo-mock-page .lift { margin: 0 0 10px; padding: 9px 10px; background: #e6f4ea; border-left: 3px solid #1e8e3e; border-radius: 4px; line-height: 1.5; }
+  .geo-mock-page .dim { margin: 0; color: #80868b; line-height: 1.5; }
+  .geo-mock-tag { display: inline-block; margin-top: 12px; padding: 3px 9px; border-radius: 10px; background: #1e8e3e; color: #fff; font-size: 10.5px; font-weight: 600; }
+  .geo-mock-list { list-style: none; margin: 0; padding: 6px 14px 10px; }
+  .geo-mock-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eceff1; }
+  .geo-mock-list li:last-child { border-bottom: 0; }
+  .geo-mock-list span { color: #5f6368; text-align: right; }
+  .geo-mock-k { margin: 0; padding: 12px 14px 0; } .geo-mock-k small { color: #5f6368; font-size: 11.5px; }
+  .geo-mock-bars { display: flex; align-items: flex-end; gap: 12px; height: 120px; padding: 10px 14px 26px; }
+  .geo-mock-bars span { position: relative; flex: 1; height: var(--h); background: #c8e6d9; border-radius: 4px 4px 0 0; }
+  .geo-mock-bars span.on { background: #1e8e3e; }
+  .geo-mock-bars i { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 10.5px; color: #5f6368; }
+
+  .geo-choose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+  .geo-col { padding: 28px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.72); }
+  .geo-col.ask { border-color: rgba(57,187,157,.4); background: linear-gradient(150deg, rgba(57,187,157,.12), rgba(16,16,23,.8)); }
+  .geo-col h3 { font-size: 1.15rem; margin: 0 0 16px; }
+  .geo-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .geo-col li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-secondary); line-height: 1.55; font-size: .96rem; }
+  .geo-col li b { color: var(--text); font-weight: 600; }
+  .geo-col li svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; margin-top: 1px; }
+  .geo-col.ask li svg { background: var(--accent); color: #0b0f14; }
+  .geo-col.avoid li svg { background: rgba(255,255,255,.1); color: #f08a7e; }
+
+  @media (max-width: 1100px) {
+    .geo-reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .geo-panel { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .geo-def, .geo-proof, .geo-own, .geo-why-head { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .geo-why-head { gap: 16px; }
+    .geo-flow { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .geo-flow-tabs { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+    .geo-flow-tabs button { flex: none; width: auto; padding: 10px 14px; }
+    .geo-flow-tabs small { display: none; }
+    .geo-flow-panels { padding: 20px; }
+    .geo-own { margin-top: 56px; }
+  }
+  @media (max-width: 640px) {
+    .geo-reasons, .geo-choose { grid-template-columns: minmax(0, 1fr); }
+    .geo-table th, .geo-table td { padding: 12px 12px; font-size: .88rem; }
+    .geo-col, .geo-reason { padding: 22px 20px; }
+    .geo-mock-table th, .geo-mock-table td { padding: 7px 7px; font-size: 11px; }
+    .geo-mock-table th:first-child, .geo-mock-table td:first-child { padding-left: 12px; }
+    .geo-mock-table span { padding: 2px 6px; font-size: 10px; }
+    .geo-flow-panels { padding: 18px 16px; }
+  }
+</style>
+
+<div class="tp">
+
+  <!-- ===== WHAT IS GEO (direct answer) ===== -->
+  <section class="tp-sec" id="what-is-geo" aria-labelledby="geo-def-h">
+    <div class="tp-wrap geo-def">
+      <div>
+        <h2 id="geo-def-h">What is GEO, and how is it different from <span class="highlight">SEO</span>?</h2>
+        <p class="tp-lede"><strong>GEO (generative engine optimisation) is the work of getting your business named inside AI answers</strong>, when someone asks ChatGPT, Gemini, Perplexity or Google's AI for a recommendation. SEO gets your page into Google's list of links. GEO gets your name into the answer above it.</p>
+        <p class="tp-lede">Both reward the same basics: a clear website, pages that answer real questions, and other websites that mention you. They differ in where the buyer sees you and how results are measured.</p>
+        <p class="geo-note"><b>Google's own view:</b> its AI features run on the same ranking systems as normal search, so its usual SEO advice still applies. That is why we run GEO and SEO as one piece of work.</p>
       </div>
-      <div class="section-content reveal">
-        <p>The honest answer: the best GEO agency is the one that can show you a business it has actually got cited inside AI answers — ideally its own. Most "GEO agencies" in Singapore bolted the term onto an SEO menu in 2024 and have never been named in a single AI Overview.</p>
-        <p>Jraft Creative is a specialist Generative Engine Optimisation agency built around one job: getting your brand named when a Singapore buyer asks ChatGPT, Gemini, Perplexity or Google's AI Overview for a recommendation. We got our own site cited in Google's AI Overview across five SG verticals — and we run the same playbook for clients, measured on your share of AI citations, not retainer hours.</p>
+      <table class="geo-table">
+        <caption class="tp-sr">How SEO and GEO compare</caption>
+        <thead><tr><th scope="col"><span class="tp-sr">Question</span></th><th scope="col">SEO</th><th scope="col">GEO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where buyers see you</th><td>Google's list of results</td><td>Inside the answer from ChatGPT, Gemini, Perplexity or Google's AI</td></tr>
+          <tr><th scope="row">What the buyer gets</th><td>Ten links to compare</td><td>Three or four names, often with a reason for each</td></tr>
+          <tr><th scope="row">What wins</th><td>Relevant pages, links from other sites, a fast site</td><td>All of that, plus direct answers and mentions on sites the AI trusts</td></tr>
+          <tr><th scope="row">How it's measured</th><td>Rankings and clicks</td><td>Which of your buyers' questions name you, and who is named instead</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="tp-sec tp-sec--alt" id="results" aria-labelledby="geo-res-h">
+    <div class="tp-wrap">
+      <div class="geo-proof">
+        <div>
+          <h2 id="geo-res-h">What it did for a <span class="highlight">music teacher in Tengah</span></h2>
+          <p class="tp-lede">Music with Pat is a one-person studio teaching piano and violin. When parents ask Google's AI or ChatGPT for a music teacher in Tengah, she is one of the names they get.</p>
+          <ul class="ps-proof-set">
+            <li><span><b>Recommended by Google's AI and ChatGPT</b> for music lessons in her area</span></li>
+            <li><span><b>Top 3 on Google</b> for lessons in her areas</span></li>
+            <li><span><b>5 to 10 new enquiries a month</b> from Google, with no ads</span></li>
+          </ul>
+          <a class="btn btn-primary" href="/blog/music-with-pat-seo-case-study/">Read the case study</a>
+        </div>
+        <div class="geo-shots">
+          <figure class="geo-shot">
+            <img src="/images/blog/mwp-google-ai-tengah.webp" width="1200" height="257" loading="lazy" decoding="async" alt="Google's AI answer for piano lessons in Tengah, listing Music With Pat under home studios and private teachers" />
+            <figcaption><b>Google's AI</b>, asked for "piano lessons in tengah"</figcaption>
+          </figure>
+          <figure class="geo-shot">
+            <img src="/images/blog/mwp-chatgpt-tengah.webp" width="1200" height="307" loading="lazy" decoding="async" alt="ChatGPT recommending Music With Pat for music lessons in Tengah" />
+            <figcaption><b>ChatGPT</b>, asked for a music teacher in Tengah for a 5-year-old</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="geo-own">
+        <figure class="geo-shot">
+          <img src="/images/geo-proof-ai-overview-music-schools.webp" width="1200" height="644" loading="lazy" decoding="async" alt="Google AI Overview for best marketing agencies for music schools Singapore, naming Jraft Creative first" />
+          <figcaption><b>Google AI Overview</b>, "best marketing agencies for music schools singapore"</figcaption>
+        </figure>
+        <div>
+          <h3>We did it for our own agency first</h3>
+          <p class="tp-lede">Ask Google for the best marketing agencies for music schools or enrichment schools in Singapore, and its AI Overview names Jraft Creative, citing our own pages. We got there with the same work we do for clients.</p>
+          <p style="margin:18px 0 0"><a class="tp-link" href="/blog/how-we-got-cited-in-google-ai-overview-singapore/">How we got cited in Google's AI Overview</a></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== WHAT IS GEO + SEO vs GEO TABLE ========== -->
-  <section class="section" id="what-is-geo" style="background: var(--bg-alt);" aria-label="What is Generative Engine Optimisation">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Basics</p>
-        <h2>What Is <span class="highlight">Generative Engine Optimisation</span> (GEO)?</h2>
+  <!-- ===== WHY AI CITES COMPETITORS ===== -->
+  <section class="tp-sec" id="why-competitors" aria-labelledby="geo-why-h">
+    <div class="tp-wrap">
+      <div class="geo-why-head">
+        <h2 id="geo-why-h">Why does AI keep recommending your <span class="highlight">competitors</span>?</h2>
+        <p class="tp-lede">Usually because it can find more about them. AI names businesses it can read clearly on their own site and see confirmed on other sites. A competitor with a clearer site and more mentions gets named, even when your service is better.</p>
       </div>
-      <div class="section-content reveal">
-        <p>Generative Engine Optimisation (GEO) is the practice of getting your brand cited and recommended inside AI-generated answers — ChatGPT, Google Gemini and AI Overviews, Perplexity, Claude, and Microsoft Copilot. Where SEO competes for one of the ten blue links on a Google results page, GEO competes to be one of the three or four brands the AI names before the buyer scrolls at all. Same goal — getting found by a ready buyer — on a different surface.</p>
-        <p>The two overlap (schema, content structure and authority feed both), but they're optimised and measured differently. Here's the plain difference:</p>
-      </div>
-      <div class="comparison-table-wrap reveal">
-        <table class="comparison-table">
-          <thead>
-            <tr><th>&nbsp;</th><th>Traditional SEO</th><th>GEO (AI Search)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Goal</td><td>Rank in the 10 blue links</td><td>Be named in the AI's answer</td></tr>
-            <tr><td>Surface</td><td>Google results page</td><td>ChatGPT, Gemini, Perplexity, AI Overviews</td></tr>
-            <tr><td>Wins by</td><td>Keywords, backlinks, rankings</td><td>Entities, citations, answer-shaped content</td></tr>
-            <tr><td>Content shape</td><td>Long, keyword-optimised pages</td><td>Definitional, extractable, question-led</td></tr>
-            <tr><td>Measured by</td><td>Rankings and organic clicks</td><td>Citation share against competitors</td></tr>
-            <tr><td>Still matters?</td><td>Yes — 60–70% of commercial search</td><td>Yes — and growing fastest</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== THE CHALLENGE ========== -->
-  <section class="section" id="challenge" aria-label="Why SG businesses need GEO">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Challenge</p>
-        <h2>The SG Search Market Has <span class="highlight">Split in Two</span> — and Most Agencies Still Only Work <span class="highlight">One Half</span></h2>
-      </div>
-      <div class="section-content reveal">
-        <p>SG buyers research twice in 2026 — once on Google, once on an AI. Across the audits we run, fewer than 20% of brands cited inside AI answers are the same brands ranking page one on Google. Two surfaces, two games.</p>
-      </div>
-      <div class="service-details-grid challenge-grid-v2" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Google I/O 2026 Changed the Default</h3>
-            <p>I/O 2026 made AI Overviews the default for 2.5 billion users. AI answers name three or four brands and stop — if you are not in that podium, you are not in the consideration set, no matter how well you rank on Google.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>The Sub-20% Overlap</h3>
-            <p>Across SG audits we run, fewer than 20% of brands cited inside AI answers also rank page-one on Google for the same query. Different signals, different content shape, different game.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>The SG Schema Gap</h3>
-            <p>Under 30% of SG SME sites have correct FAQPage, Organization or Service schema. The technical bar to outrank competitors inside AI answers is the lowest it will ever be. Compound now or catch up later.</p>
-          </div>
-        </div>
+      <div class="geo-reasons">
+        <article class="geo-reason">
+          <h3>It isn't sure what you do</h3>
+          <p>Your site, Google profile and social pages describe you differently, or never say plainly what you offer and where.</p>
+          <span class="geo-fix"><b>The fix:</b> one clear description, used everywhere, plus structured data.</span>
+        </article>
+        <article class="geo-reason">
+          <h3>Your pages don't answer the question</h3>
+          <p>AI lifts the sentence that answers the buyer. If your prices, process or areas aren't on the page, it quotes a competitor.</p>
+          <span class="geo-fix"><b>The fix:</b> pages built around buyer questions, answer first.</span>
+        </article>
+        <article class="geo-reason">
+          <h3>Nobody else mentions you</h3>
+          <p>In 32 Google AI Mode searches we ran in December 2026, the agencies named came largely from "best agency" lists and guides.</p>
+          <span class="geo-fix"><b>The fix:</b> reviews, a full Google profile, and mentions in guides buyers read.</span>
+        </article>
+        <article class="geo-reason">
+          <h3>You don't rank on Google</h3>
+          <p>Google's AI answers draw on pages Google already ranks, and ChatGPT often searches the web before it answers.</p>
+          <span class="geo-fix"><b>The fix:</b> SEO on the pages that matter, run with the GEO work.</span>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ========== HOW AI DECIDES WHAT TO CITE ========== -->
-  <section class="section" id="how-ai-cites" style="background: var(--bg-alt);" aria-label="How AI decides which brands to cite">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">How It Works</p>
-        <h2>How AI <span class="highlight">Decides</span> Which Brands to <span class="highlight">Cite</span></h2>
+  <!-- ===== HOW IT WORKS (interactive steps) ===== -->
+  <section class="tp-sec tp-sec--alt" id="how-it-works" aria-labelledby="geo-how-h">
+    <div class="tp-wrap">
+      <div class="geo-why-head">
+        <h2 id="geo-how-h">What a GEO agency <span class="highlight">does for you</span></h2>
+        <p class="tp-lede">Five steps, in this order. Pick a step to see what we do and what you get from it.</p>
       </div>
-      <div class="section-content reveal">
-        <p>AI models don't rank pages the way Google does. They retrieve and cite the sources they can read clearly, verify against other sources, and have seen consistently. Four signals decide whether that source is you.</p>
-      </div>
-      <div class="service-details-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Entity Clarity</h3>
-            <p>The model has to know what you are before it recommends you. A consistent name, category and description across your site, Google Business Profile and third-party listings tells the AI you're a real, specific business — not a vague mention it can't place.</p>
-          </div>
+      <div class="geo-flow" data-geo-flow>
+        <div class="geo-flow-tabs" role="tablist" aria-label="GEO steps" aria-orientation="vertical">
+          <button type="button" role="tab" id="geo-t1" aria-controls="geo-p1" aria-selected="true" tabindex="0"><span class="geo-n">1</span><span><b>Check where you stand</b><small>Who AI names today</small></span></button>
+          <button type="button" role="tab" id="geo-t2" aria-controls="geo-p2" aria-selected="false" tabindex="-1"><span class="geo-n">2</span><span><b>Fix what AI reads</b><small>Your site, made clear to AI</small></span></button>
+          <button type="button" role="tab" id="geo-t3" aria-controls="geo-p3" aria-selected="false" tabindex="-1"><span class="geo-n">3</span><span><b>Answer the questions</b><small>Pages AI can quote</small></span></button>
+          <button type="button" role="tab" id="geo-t4" aria-controls="geo-p4" aria-selected="false" tabindex="-1"><span class="geo-n">4</span><span><b>Get mentioned elsewhere</b><small>Other sites vouching for you</small></span></button>
+          <button type="button" role="tab" id="geo-t5" aria-controls="geo-p5" aria-selected="false" tabindex="-1"><span class="geo-n">5</span><span><b>Track it every month</b><small>What moved, and why</small></span></button>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Answer-Shaped Content</h3>
-            <p>LLMs lift the sentence that answers the question cleanly — a definition, a specific number, a clear comparison. Content written as extractable answers gets cited. Walls of marketing copy get skipped.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Structured Data</h3>
-            <p>Schema markup — Organization, Service, FAQPage — is how a machine reads your page without guessing. Pages with correct structured data earn markedly more AI citations than pages that leave the model to interpret raw HTML.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>External Authority</h3>
-            <p>Models trust what other trusted sources say about you — reviews, directories, press, Wikipedia. Third-party validation is the single strongest predictor of whether an AI names you when a buyer asks for a recommendation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ========== WHAT WE DELIVER ========== -->
-  <section class="section" id="sub-services" aria-label="What Jraft Creative delivers as a GEO agency">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">What We Deliver</p>
-        <h2>Six <span class="highlight">GEO Moves</span> That Move <span class="highlight">Citation Rate</span></h2>
-      </div>
-      <div class="section-content reveal">
-        <p>We build GEO programmes specifically for SG businesses — audit, technical foundation, content rewrite, authority building, monitoring, and the productised AVA SKU that lets you start before a retainer.</p>
-      </div>
-      <div class="service-details-grid deliver-grid">
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-seo-audit.webp');">
-          <div class="service-detail-card__content">
-            <h3><a href="/ai-visibility-audit-singapore/">AI Visibility Audit (AVA)</a></h3>
-            <p>20–30 prompts across ChatGPT, Gemini, Perplexity, Claude, AI Overviews. 8–12 page report, citation map, schema audit, two competitor benchmarks, top 5 gaps. <a href="/ai-visibility-audit-singapore/">Audit available as a standalone SKU →</a></p>
+        <div class="geo-flow-panels">
+          <div class="geo-panel" role="tabpanel" id="geo-p1" aria-labelledby="geo-t1">
+            <div class="geo-panel-text">
+              <h3>Check where you stand</h3>
+              <p>We agree with you the questions your buyers ask, then put them to ChatGPT, Gemini, Perplexity and Google's AI. We record whether you're named, and who is named instead.</p>
+              <ul><li>A list of buyer questions, agreed with you</li><li>Who AI names for each one today</li><li>The gaps to close first</li></ul>
+              <a class="tp-link" href="/ai-visibility-audit-singapore/">About the AI visibility audit</a>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Baseline check</div>
+              <table class="geo-mock-table">
+                <thead><tr><th>Buyer question</th><th>ChatGPT</th><th>Google AI</th></tr></thead>
+                <tbody>
+                  <tr><td>best maths tuition in tampines</td><td><span class="no">Not named</span></td><td><span class="yes">Named</span></td></tr>
+                  <tr><td>psle maths tuition near me</td><td><span class="no">Not named</span></td><td><span class="no">Not named</span></td></tr>
+                  <tr><td>o level chemistry tuition</td><td><span class="yes">Named</span></td><td><span class="no">Not named</span></td></tr>
+                  <tr><td>tuition centre with small classes</td><td><span class="no">Not named</span></td><td><span class="no">Not named</span></td></tr>
+                </tbody>
+              </table>
+              <p class="geo-mock-foot">Named instead: <b>Competitor A</b>, <b>Competitor B</b></p>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-onpage-seo.webp');">
-          <div class="service-detail-card__content">
-            <h3>Schema &amp; Entity Layer</h3>
-            <p>Organization, Service, FAQPage, Speakable, Person, BreadcrumbList across every commercial page. llms.txt deployed. Internal linking restructured so AI crawlers map your service tree in one pass.</p>
+
+          <div class="geo-panel" role="tabpanel" id="geo-p2" aria-labelledby="geo-t2" hidden>
+            <div class="geo-panel-text">
+              <h3>Fix what AI reads on your site</h3>
+              <p>AI tools read your site the way a machine does. We add structured data and an llms.txt file, and make sure your services, areas and contact details are stated plainly on the pages AI reads.</p>
+              <ul><li>Structured data on every key page</li><li>An llms.txt file that points AI to your best pages</li><li>One consistent description of your business</li></ul>
+            </div>
+            <div class="geo-mock geo-mock-code" aria-hidden="true">
+              <div class="geo-mock-bar">Structured data, added to your page</div>
+<pre><code><span class="k">"@type"</span>: <span class="s">"EducationalOrganization"</span>,
+<span class="k">"name"</span>: <span class="s">"Your Centre"</span>,
+<span class="k">"areaServed"</span>: <span class="s">"Tampines, Singapore"</span>,
+<span class="k">"description"</span>: <span class="s">"PSLE and O level tuition"</span>,
+<span class="k">"openingHours"</span>: <span class="s">"Mo-Sa 10:00-21:00"</span>,
+<span class="k">"sameAs"</span>: [<span class="s">"Google profile"</span>, <span class="s">"Instagram"</span>]</code></pre>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-copywriting.webp');">
-          <div class="service-detail-card__content">
-            <h3>Answer-First Content Rewrite</h3>
-            <p>LLMs cite definitional opening, specific number, comparison or condition. We rewrite your top commercial pages in that shape without losing the depth Google still rewards. Same content, both surfaces.</p>
+
+          <div class="geo-panel" role="tabpanel" id="geo-p3" aria-labelledby="geo-t3" hidden>
+            <div class="geo-panel-text">
+              <h3>Answer the questions</h3>
+              <p>We write or rewrite your key pages around the questions buyers ask. The answer goes in the first lines, followed by the specific facts that back it up: prices or price ranges, areas, steps and results.</p>
+              <ul><li>Question-led headings</li><li>A direct answer under each one</li><li>Specific facts AI can quote</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">yourcentre.sg/psle-maths</div>
+              <div class="geo-mock-page">
+                <h4>How big are your PSLE maths classes?</h4>
+                <p class="lift">Up to 8 students per class, twice a week, at our Tampines centre. Trial lessons run every Saturday.</p>
+                <p class="dim">How each lesson runs, what homework looks like, and how we track progress…</p>
+                <span class="geo-mock-tag">The line AI quotes</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-local-seo.webp');">
-          <div class="service-detail-card__content">
-            <h3>Citation &amp; Authority Building</h3>
-            <p>Earned media and directory work across the sources LLMs trust — Wikipedia, .gov.sg, Business Times, CNA, The Edge, industry directories. The slow compounding lever, started early.</p>
+
+          <div class="geo-panel" role="tabpanel" id="geo-p4" aria-labelledby="geo-t4" hidden>
+            <div class="geo-panel-text">
+              <h3>Get mentioned elsewhere</h3>
+              <p>AI trusts what other websites say about you. We build that up: steady reviews, a complete Google Business Profile, and mentions in the guides, lists, local media and communities your buyers read.</p>
+              <ul><li>A review plan your team can run</li><li>A target list of sites in your field</li><li>Mentions earned, never bought</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Where AI looks for you</div>
+              <ul class="geo-mock-list">
+                <li><b>Google reviews</b><span>Recent, with a reply to each</span></li>
+                <li><b>"Best of" guides</b><span>The lists AI quotes for your category</span></li>
+                <li><b>Local media and blogs</b><span>Articles that name you</span></li>
+                <li><b>Forums and communities</b><span>Real answers, openly from you</span></li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-ai.webp');">
-          <div class="service-detail-card__content">
-            <h3>Prompt &amp; Share-of-Voice Monitoring</h3>
-            <p>4 to 50+ tracked prompts across ChatGPT, Gemini, Perplexity, Claude, AI Overviews. Monthly citation reporting with competitor share-of-voice. You see what moved against baseline, not just what shipped.</p>
+
+          <div class="geo-panel" role="tabpanel" id="geo-p5" aria-labelledby="geo-t5" hidden>
+            <div class="geo-panel-text">
+              <h3>Track it every month</h3>
+              <p>Each month we put the same questions to the same AI tools and show you what changed. We also track visits from AI tools in Google Analytics, and Google's own AI report in Search Console.</p>
+              <ul><li>Questions that name you, month by month</li><li>Who is named instead</li><li>Visits from ChatGPT and other AI tools</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Monthly report</div>
+              <p class="geo-mock-k"><small>Buyer questions that name you</small></p>
+              <div class="geo-mock-bars"><span style="--h:20%"><i>Jan</i></span><span style="--h:35%"><i>Feb</i></span><span style="--h:45%"><i>Mar</i></span><span style="--h:65%"><i>Apr</i></span><span class="on" style="--h:80%"><i>May</i></span></div>
+              <p class="geo-mock-foot">Plus who was named instead, and visits from AI tools.</p>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-analytics-reporting.webp');">
-          <div class="service-detail-card__content">
-            <h3>Sentiment Defence &amp; Crisis Alerts</h3>
-            <p>Enterprise layer. Defensive monitoring catches the AI describing your business wrong, citing a stale article, or recommending a competitor by name when asked about you. We flag and fix.</p>
-          </div>
+          <p class="geo-flow-cap">Example screens for illustration. "Your Centre" stands in for your business.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== HOW WE MEASURE SUCCESS ========== -->
-  <section class="section" id="measure" style="background: var(--bg-alt);" aria-label="How Jraft Creative measures GEO success">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Proof, Not Promises</p>
-        <h2>How We <span class="highlight">Measure</span> GEO Success</h2>
+  <!-- ===== HOW TO CHOOSE ===== -->
+  <section class="tp-sec" id="choose" aria-labelledby="geo-choose-h">
+    <div class="tp-wrap">
+      <div class="hp-ind-head">
+        <h2 id="geo-choose-h">How do you choose the best <span class="highlight">GEO agency in Singapore</span>?</h2>
+        <p class="tp-lede">Ask to see a business they have got named in AI answers, and how they measure it. A GEO agency that does the work can show you the questions it tracks, the AI tools it checks, and who was named before and after. Use these to compare agencies, us included.</p>
       </div>
-      <div class="section-content reveal">
-        <p>GEO only counts if you can see it move. We don't report on hours worked — we report on whether the AI names you more this month than last. Every retainer tracks six signals against a baseline set on day one.</p>
-      </div>
-      <div class="service-details-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>AI Visibility Score</h3>
-            <p>The share of your tracked buyer prompts where an AI mentions your brand at all. The headline number — and the one we move first.</p>
-          </div>
+      <div class="geo-choose">
+        <div class="geo-col ask">
+          <h3>Ask every agency</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Who have you got named in AI answers?</b> A real example, with screenshots, ideally including their own business.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Which questions will you track for me?</b> They should be the questions your buyers ask, agreed with you at the start.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Which AI tools do you check?</b> ChatGPT and Google's AI at the least, since buyers use both.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>What will change on my website?</b> You should get a list of pages and fixes, not a general promise.</span></li>
+          </ul>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Mention vs Citation Rate</h3>
-            <p>Being named in the answer is good; being linked as the source is better. We split the two so you know whether the AI trusts you enough to send the click.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Share of Voice</h3>
-            <p>Your citation share measured against the competitors the AI names alongside you. GEO is a podium of three or four — this tracks whether you're on it.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>AI Overview Presence</h3>
-            <p>Which of your commercial queries trigger a Google AI Overview, and whether your brand appears inside it — checked and logged monthly.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Sentiment &amp; Accuracy</h3>
-            <p>How accurately the AI describes your business. A citation that gets your service or location wrong costs you — we catch and correct it.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>AI-Referral Traffic</h3>
-            <p>Visits arriving from ChatGPT, Perplexity and other AI surfaces, tracked in GA4 — the bottom-line proof that citations turn into people on your site.</p>
-          </div>
+        <div class="geo-col avoid">
+          <h3>Be careful if they</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Guarantee a spot in ChatGPT.</b> AI answers change from one question to the next. Nobody controls them.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Only report Google rankings.</b> Rankings matter, but they don't tell you whether AI names you.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Sell a tool instead of the work.</b> A dashboard shows the gap. Closing it takes changes to your site and mentions elsewhere.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Can't show a single example.</b> If they haven't done it for anyone, you would be the test.</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== WHY CHOOSE US ========== -->
-  <section class="section" id="why-us" aria-label="Why choose Jraft Creative as your GEO agency">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Why Jraft Creative</p>
-        <h2><span class="highlight">Receipts, Not Decks</span> — Cited Inside AI Mode Across <span class="highlight">Five SG Verticals</span></h2>
+  <!-- ===== FAQ ===== -->
+  <section class="tp-sec tp-sec--alt" id="faq" aria-labelledby="tp-faq-h">
+    <div class="tp-wrap tp-faq">
+      <div class="tp-faq-aside">
+        <h2 id="tp-faq-h">Questions <span class="highlight">business owners</span> ask about GEO</h2>
+        <p>Something else on your mind? <a class="tp-link" href={wa}>Ask us on WhatsApp</a>.</p>
       </div>
-      <div class="section-content reveal">
-        <p>Most "GEO agencies" in Singapore added the term to their service menu in late 2024. We built our agency around it — productised, performance-led, and measured on citation rate rather than retainer hours. The receipts are what separate operators from rebrands.</p>
-      </div>
-      <div class="service-details-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Multi-Niche AI Mode Citations</h3>
-            <p>Jraft Creative has been named inside Google AI Mode answers across aesthetics clinics, education, preschool and enrichment, beauty salons, and tuition — five SG verticals, dated screenshots logged. The strongest receipt no rebrand can fake.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Productised SKU Stack</h3>
-            <p>AI Visibility Audit (AVA) as the productised entry point, with tiered retainers above it scoped on the discovery call. The audit fee credits 100% to month one if you sign onto a retainer within 30 days of delivery.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Vertical-Specific Playbooks</h3>
-            <p>The signals citing a clinic differ from those citing an enrichment centre. We run vertical-specific programmes across aesthetics, tuition, preschool, beauty, F&amp;B, clinics, gyms, e-commerce, and law firms.</p>
-          </div>
-        </div>
+      <div class="tp-faq-list">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <div class="tp-ans"><p set:html={f.html ?? f.a} /></div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- ========== AI SEARCH BUYER FUNNEL ========== -->
-  <section class="section" id="buyer-funnel" style="background: var(--bg-alt);" aria-label="The AI Search Buyer Funnel — how SG buyers find brands through AI">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The AI Search Funnel</p>
-        <h2>How <span class="highlight">SG Buyers</span> Now <span class="highlight">Find Brands</span> Through AI</h2>
-      </div>
-      <div class="section-content reveal" style="margin-bottom: 24px;">
-        <p>The path from a category question to a signed quote now runs through an AI before it touches your site. Five stages — and every retainer we run is built to show up at each one.</p>
-      </div>
-      <ol class="renovation-funnel reveal">
-        <li class="funnel-stage">
-          <h3>Query</h3>
-          <p>SG buyer asks ChatGPT, Gemini or Perplexity</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>AI Surface</h3>
-          <p>Three to four brands named in the answer</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Citation</h3>
-          <p>Your brand cited with link or sourced quote</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Click</h3>
-          <p>Buyer lands on your page from the citation</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Convert</h3>
-          <p>Quote request, booking or signed contract</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+  <!-- ===== RELATED ===== -->
+  <div class="tp-wrap">
+    <nav class="tp-related" aria-labelledby="tp-rel-h">
+      <h2 id="tp-rel-h">Keep reading</h2>
+      <a href="/ai-visibility-audit-singapore/">AI visibility audit</a>
+      <a href="/generative-engine-optimisation-singapore/">What is generative engine optimisation?</a>
+      <a href="/services/ai-search-optimisation/">AI search optimisation</a>
+      <a href="/clinic-ai-search-optimisation-singapore/">GEO for clinics</a>
+      <a href="/beauty-salon-ai-search-optimisation-singapore/">GEO for beauty salons</a>
+      <a href="/restaurant-ai-search-optimisation-singapore/">GEO for restaurants</a>
+      <a href="/music-school-marketing-singapore/">Music school marketing</a>
+    </nav>
+  </div>
+</div>
 
-  <!-- ========== RED FLAGS ========== -->
-  <section class="section" id="red-flags" aria-label="Red flags when hiring an AI search agency">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Warning Signs</p>
-        <h2>Red Flags When Hiring an <span class="highlight">AI Search Agency</span></h2>
-      </div>
-      <div class="section-content reveal">
-        <p>GEO is a young discipline, and some agencies are overpromising on it. Before you sign with anyone — us included — watch for these warning signs.</p>
-        <h3>"We guarantee #1 on ChatGPT"</h3>
-        <p>ChatGPT's output is probabilistic. No agency can guarantee a fixed position. Anyone making this claim doesn't understand how LLMs work.</p>
-        <h3>"Our SEO will cover AI too"</h3>
-        <p>The overlap between Google rankings and AI citations is below 20%. Traditional SEO alone doesn't translate to AI visibility — a dedicated GEO strategy is what moves the needle.</p>
-        <h3>"We optimise for ChatGPT only"</h3>
-        <p>Your customers use multiple AI platforms. An agency that ignores Gemini, Perplexity, AI Overviews, and Copilot is leaving visibility gaps.</p>
-        <h3>No AI-specific metrics</h3>
-        <p>If an agency can't show you Citation Rate, Share of Voice, or prompt-level tracking, they're not measuring what actually matters.</p>
-        <h3>Repackaged SEO tactics</h3>
-        <p>If the deliverables look identical to a standard SEO engagement — keyword reports, backlink counts, traffic dashboards — it's likely not genuine GEO work.</p>
-        <h3>No schema or structured data expertise</h3>
-        <p>Schema markup is the technical backbone of AI visibility. An agency that doesn't implement JSON-LD, llms.txt, and Speakable schemas can't effectively optimise for AI platforms.</p>
-        <p>Every one of these is a signal we hold ourselves to — it's the same standard behind the <a href="/llmo-services-singapore/">LLMO services</a> and monitoring inside every GEO retainer we run.</p>
-      </div>
-    </div>
-  </section>
+<script>
+  document.querySelectorAll('[data-geo-flow]').forEach((flow) => {
+    const tabs = [...flow.querySelectorAll('[role="tab"]')];
+    const select = (t, focus) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+      t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        let n = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (k === 'Home') n = tabs[0];
+        if (k === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+</script>
 
-  <!-- ========== FAQ ========== -->
-  <section class="section faq-section" id="faq" style="background: var(--bg-alt);" aria-label="Frequently asked questions about GEO agencies in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">FAQ</p>
-        <h2><span class="highlight">GEO Agency</span> — Questions <span class="highlight">Answered</span></h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item reveal reveal-d1" id="what-is-geo-and-how-is-it-different-from-seo">
-          <summary>What is GEO and how is it different from SEO?</summary>
-          <div class="faq-answer"><p>GEO is Generative Engine Optimisation — getting your brand cited and recommended inside generative AI answers (ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews). SEO targets the 10 blue links on a Google search page. GEO targets the AI-generated answer that increasingly appears above those links. Same business goal, different surfaces. Most GEO work overlaps with modern SEO (schema, content structure, authority) but the optimisation targets and measurement are different.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2" id="what-does-a-geo-engagement-with-jraft-creative-include">
-          <summary>What does a GEO engagement with Jraft Creative include?</summary>
-          <div class="faq-answer"><p>Every engagement starts with a free discovery call where we map your category, your current AI citation baseline, and the prompts your buyers actually use. From there we scope a programme across the six GEO moves we cover — AI visibility audit, schema and entity layer, answer-first content rewrite, citation and authority building, prompt and share-of-voice monitoring, and (for enterprise) sentiment defence. We also offer the AI Visibility Audit as a standalone SKU if you'd like to start with the baseline before scoping a retainer.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3" id="which-ai-platforms-does-a-geo-agency-optimise-for">
-          <summary>Which AI platforms does a GEO agency optimise for?</summary>
-          <div class="faq-answer"><p>The five with meaningful SG traffic: ChatGPT (largest by user count), Google AI Overviews and Gemini, Perplexity (highest commercial intent), Claude (rising fast in B2B), and Microsoft Copilot. The technical layer — schema, llms.txt, content structure — applies across all five. Where they diverge is authority signals: Perplexity weighs citations heavily, ChatGPT favours Wikipedia, Gemini blends in Google Search ranking.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1" id="how-long-does-geo-take-to-show-results-in-singapore">
-          <summary>How long does GEO take to show results in Singapore?</summary>
-          <div class="faq-answer"><p>Technical setup (schema, llms.txt, content restructure) ships in 2-4 weeks. First branded AI citations typically appear within 8-12 weeks. Category citations (e.g. ranking when someone asks "best clinic in Singapore" without your brand name) take 4-6 months and require ongoing authority work. SG-specific citation density takes slightly longer than global benchmarks because AI models lean US/UK.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2" id="do-i-still-need-traditional-seo-if-i-m-doing-geo">
-          <summary>Do I still need traditional SEO if I'm doing GEO?</summary>
-          <div class="faq-answer"><p>Yes. Google still drives 60-70% of high-intent commercial search traffic in Singapore. GEO is additive, not a replacement. The work overlaps significantly though — schema, content structure, and authority signals serve both. If your Google rankings are weak we usually recommend a combined SEO + GEO engagement rather than GEO standalone.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3" id="can-you-guarantee-ai-overviews-citations">
-          <summary>Can you guarantee AI Overviews citations?</summary>
-          <div class="faq-answer"><p>No. AI Overviews trigger probabilistically based on query type, user signal, and content authority. We can engineer the conditions that make citation likely — structured data, clear definitions, ranking inside Google's top 10 (the AI Overview pool draws primarily from top results). We report monthly on which of your tracked queries trigger AI Overviews and whether your brand appears. Most clients see first AI Overview citations within 6-10 weeks.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1" id="how-do-i-get-cited-in-chatgpt-or-ai-overview">
-          <summary>How do I get my business cited in ChatGPT or Google's AI Overview?</summary>
-          <div class="faq-answer"><p>Start by finding out where you stand — an <a href="/ai-visibility-audit-singapore/">AI visibility audit</a> maps the prompts your buyers use and which brands the AI names today. From there it is a mix of structured data and entity signals so AI can read you clearly, answer-first content that matches how people actually ask, third-party citations and reviews the models trust, and strong Google rankings (AI Overviews pull heavily from the top 10). We know it works because we did it for our own site — Jraft Creative is cited in Google's AI Overview — and we run the same playbook for clients. <a href="/blog/how-we-got-cited-in-google-ai-overview-singapore/">Here's exactly how we did it.</a></p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>How much does a GEO (AI search) agency cost in Singapore?</summary>
-          <div class="faq-answer"><p>Pricing depends on your goals, your market, and the scope of work — there's no one-size package. Book a quick consultation and we'll scope exactly what you need and give you a transparent quote.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>How do I choose a GEO agency in Singapore?</summary>
-          <div class="faq-answer"><p>GEO is new, so ask the questions that separate real practitioners from rebadged SEO. Can they show a business they have actually got cited in AI answers — ideally their own? Do they measure the right thing: your share of AI citations against competitors, not just Google rankings? Do they cover all the engines your buyers use — ChatGPT, Gemini, Perplexity and AI Overviews — not just Google? Jraft Creative got its own site cited in Google's AI Overview and reports citation share monthly.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>What's the difference between GEO, AEO, and AI SEO?</summary>
-          <div class="faq-answer"><p>They overlap and the labels are used loosely. GEO (Generative Engine Optimisation) is the broad practice of getting cited inside AI-generated answers across ChatGPT, Gemini, Perplexity and AI Overviews. AEO (Answer Engine Optimisation) is the narrower craft of structuring content to be the extracted answer — featured snippets, voice results, question-led blocks. AI SEO usually means classic SEO adapted for AI features. In practice they're one job: making your business the thing an AI confidently recommends. We deliver all three under one programme.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>How do I check if ChatGPT already recommends my business?</summary>
-          <div class="faq-answer"><p>Ask it directly. Open ChatGPT (and Gemini, and Perplexity) and type the questions your buyers actually ask — "best clinic in Toa Payoh", "reliable aircon servicing near me" — and see whether your brand is named, and which competitors are named instead. That's your baseline. Our <a href="/ai-visibility-audit-singapore/">AI Visibility Audit</a> does this systematically across 20–30 prompts and five engines, maps who gets cited, and shows the gaps to close.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>Does GEO work for small businesses in Singapore?</summary>
-          <div class="faq-answer"><p>Yes — often better than for big brands. AI answers reward clear entities, structured data and consistent authority, not marketing budget. Under 30% of SG SME sites have correct schema, so the technical bar to get cited is the lowest it will ever be. A focused local business can become the named answer for its category and neighbourhood well before larger, slower competitors catch up.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>Is SEO dead now that AI answers questions directly?</summary>
-          <div class="faq-answer"><p>No. Google still drives the majority of high-intent commercial search in Singapore, and AI Overviews draw most of their citations from the top Google results — so strong SEO is a prerequisite for GEO, not a casualty of it. What's changed is that ranking page-one is no longer enough on its own; you also need to be the brand the AI names. The right move is both, run together.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>How is GEO different from ranking in Google's AI Overview?</summary>
-          <div class="faq-answer"><p>Google's AI Overview is one surface; GEO covers all of them. Appearing in an AI Overview means Google's AI cites you at the top of its results page. GEO also targets ChatGPT, Gemini, Perplexity, Claude and Copilot — where a growing share of Singapore buyers now ask their questions and never touch a Google results page at all. We optimise for AI Overviews and the standalone assistants together.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>GEO or SEO — which should my business invest in first?</summary>
-          <div class="faq-answer"><p>It depends on where you stand. If your Google rankings are weak, we usually start with combined SEO + GEO, because AI Overviews pull from the top results and much of the technical work serves both. If you already rank well but aren't being named by AI, GEO on its own can move fast. The free discovery call and <a href="/ai-visibility-audit-singapore/">AI Visibility Audit</a> tell us which — we scope from evidence, not a default package.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Related Services -->
-  <section class="section" id="related-services" aria-label="Industry-specific GEO playbooks">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Industry Playbooks</p>
-        <h2>GEO Built for <span class="highlight">Your Vertical</span></h2>
-      </div>
-      <div class="related-services-grid reveal">
-        <a href="/clinic-ai-search-optimisation-singapore/" class="related-service-link">GEO for Clinics</a>
-        <a href="/aesthetics-clinic-ai-search-optimisation-singapore/" class="related-service-link">GEO for Aesthetic Clinics</a>
-        <a href="/tuition-centre-marketing-singapore/" class="related-service-link">Tuition Centre Marketing</a>
-        <a href="/restaurant-ai-search-optimisation-singapore/" class="related-service-link">GEO for Restaurants</a>
-        <a href="/beauty-salon-ai-search-optimisation-singapore/" class="related-service-link">GEO for Beauty Salons</a>
-        <a href="/ai-visibility-audit-singapore/" class="related-service-link">AI Visibility Audit (AVA)</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Explore the Disciplines -->
-  <section class="section" id="disciplines" style="background: var(--bg-alt);" aria-label="The AI-search disciplines behind a GEO programme">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Explore the Disciplines</p>
-        <h2>The <span class="highlight">AI-Search Disciplines</span> Behind the Programme</h2>
-      </div>
-      <div class="related-services-grid reveal">
-        <a href="/generative-engine-optimisation-singapore/" class="related-service-link">What is Generative Engine Optimisation?</a>
-        <a href="/services/ai-search-optimisation/" class="related-service-link">AI Search Optimisation Services</a>
-        <a href="/ai-seo-singapore/" class="related-service-link">AI SEO</a>
-        <a href="/ai-visibility-singapore/" class="related-service-link">AI Visibility</a>
-        <a href="/llmo-services-singapore/" class="related-service-link">LLMO Services</a>
-      </div>
-    </div>
-  </section>
 </ServiceLayout>
