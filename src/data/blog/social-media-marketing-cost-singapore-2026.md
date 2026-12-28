@@ -43,7 +43,7 @@ There are **two separate costs** in social media marketing, and they go to two d
 
 The first is the **management fee** — what you pay a person or agency to plan the content, create it, post it, and reply to comments and messages. This is skill and time.
 
-The second, which is optional, is **ad spend** — money that goes to Meta or TikTok to boost a post or run a paid campaign so more people see it. You set this, you control it, and you can switch it off any day.
+The second, which is optional, is **ad spend** — money that goes to Meta or TikTok to boost a post or run a paid campaign so more people see it. You set this, you control it, and you can switch it off any day. (For TikTok specifically, see [what TikTok ads cost in Singapore](/blog/tiktok-ads-cost-singapore/).)
 
 When someone tells you "I pay $1,500 a month for social media," you don't actually know what they mean until you know the split. Is that all management, with organic posting only? Or $1,000 management and $500 boosting? These are different setups. Keep the two apart and everything below makes sense.
 
