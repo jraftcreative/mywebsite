@@ -4,7 +4,7 @@ description: "Five real reasons a Singapore business doesn't show up on Google â
 date: 2026-09-09
 lastModified: 2026-09-09
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "SEO"
 image: "/images/blog/why-not-showing-up-on-google-singapore.webp"
 imageAlt: "A person holding a tablet showing the Google Search homepage"

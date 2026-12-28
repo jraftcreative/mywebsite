@@ -4,7 +4,7 @@ description: "A plain breakdown of SEO pricing in Singapore — audits, local SE
 date: 2026-08-16
 lastModified: 2026-08-16
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "SEO"
 image: "/images/blog/seo-cost-singapore-2026.webp"
 imageAlt: "SEO cost breakdown for Singapore businesses in 2026"

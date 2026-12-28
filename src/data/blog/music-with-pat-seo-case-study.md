@@ -4,7 +4,7 @@ description: "A one-person music studio in Singapore gets 5 to 10 enquiries a mo
 date: 2026-12-09
 lastModified: 2026-12-15
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "SEO"
 image: "/images/blog/music-with-pat-seo-case-study.webp"
 imagePosition: "center top"

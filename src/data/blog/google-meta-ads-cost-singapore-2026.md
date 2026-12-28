@@ -4,7 +4,7 @@ description: "A plain breakdown of Google and Meta ad costs in Singapore — ad 
 date: 2026-08-25
 lastModified: 2026-08-25
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Ads"
 image: "/images/blog/google-meta-ads-cost-singapore-2026.webp"
 imageAlt: "Google and Meta ads cost breakdown for Singapore businesses in 2026"

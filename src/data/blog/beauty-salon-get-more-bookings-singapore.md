@@ -4,7 +4,7 @@ description: "Beauty clients find and book salons online. Here's what Singapore 
 date: 2026-04-09
 lastModified: 2026-04-09
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Industry Insights"
 image: "/images/blog/beauty-salon-bookings-singapore.webp"
 imageAlt: "Hair stylist cutting a client's hair at a modern Singapore beauty salon"

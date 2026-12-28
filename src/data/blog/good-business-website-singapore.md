@@ -4,7 +4,7 @@ description: "Find out what Singapore customers actually look for in a business 
 date: 2026-02-27
 lastModified: 2026-02-27
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Business Tips"
 image: "/images/blog/good-business-website-singapore.webp"
 imageAlt: "What Singapore customers expect from a business website"

@@ -4,7 +4,7 @@ description: "GEO (Generative Engine Optimisation) is how brands get recommended
 date: 2026-03-17
 lastModified: 2026-10-08
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/what-is-geo-ai-search.webp"
 imageAlt: "AI search optimisation concept showing how brands get recommended by ChatGPT, Gemini, and Perplexity"

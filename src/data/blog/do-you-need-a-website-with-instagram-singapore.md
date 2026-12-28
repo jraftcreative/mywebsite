@@ -4,7 +4,7 @@ description: "If your Singapore business runs on Instagram, do you still need a 
 date: 2026-10-06
 lastModified: 2026-10-06
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Web Design"
 image: "/images/blog/do-you-need-a-website-with-instagram-singapore.webp"
 imageAlt: "A Singapore small business owner comparing their Instagram page and website on a laptop and phone"

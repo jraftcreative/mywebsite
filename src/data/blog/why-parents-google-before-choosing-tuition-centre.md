@@ -4,7 +4,7 @@ description: "Singapore parents research tuition centres online before visiting.
 date: 2026-04-06
 lastModified: 2026-04-06
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Industry Insights"
 image: "/images/blog/parents-google-tuition-centre-singapore.webp"
 imageAlt: "Asian mother helping daughter study online, representing how parents research tuition centres"

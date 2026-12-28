@@ -4,7 +4,7 @@ description: "What social media marketing really costs in Singapore in 2026 — 
 date: 2026-09-24
 lastModified: 2026-09-24
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Social Media"
 image: "/images/blog/social-media-marketing-cost-singapore-2026.webp"
 imageAlt: "Social media marketing cost breakdown for Singapore small businesses in 2026"

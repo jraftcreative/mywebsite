@@ -4,7 +4,7 @@ description: "Should you spend your ad budget on Google or Meta? A practical bre
 date: 2026-03-28
 lastModified: 2026-03-28
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Advertising"
 image: "/images/blog/google-ads-vs-meta-ads-singapore.webp"
 imageAlt: "Laptop showing advertising analytics dashboard for comparing Google Ads and Meta Ads performance"

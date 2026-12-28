@@ -4,7 +4,7 @@ description: "SEO and GEO aren't either/or. A plain-English breakdown of what ea
 date: 2026-07-17
 lastModified: 2026-07-17
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/what-is-geo-ai-search.webp"
 imageAlt: "A person asking an AI assistant for a recommendation on their phone — the shift from classic Google search results to AI-generated answers that GEO optimises for"

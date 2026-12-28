@@ -4,7 +4,7 @@ description: "A detailed breakdown of website design and development costs in Si
 date: 2025-12-05
 lastModified: 2025-12-05
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Web Design"
 image: "/images/blog/website-cost-singapore-2026.webp"
 imageAlt: "Website cost breakdown for Singapore businesses in 2026"

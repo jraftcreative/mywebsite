@@ -4,7 +4,7 @@ description: "Singapore parents use ChatGPT and Gemini to find tuition. How tuit
 date: 2026-03-19
 lastModified: 2026-10-08
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/ai-search-tuition-centres-singapore.webp"
 imageAlt: "Singapore tuition centre optimising for AI search recommendations from ChatGPT and Gemini"

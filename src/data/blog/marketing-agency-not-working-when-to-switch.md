@@ -4,7 +4,7 @@ description: "Paying an agency every month but not sure it's doing anything? How
 date: 2026-05-21
 lastModified: 2026-05-21
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Business Tips"
 image: "/images/blog/marketing-agency-not-working-singapore.webp"
 imageAlt: "Marketing performance data and analytics on a computer screen"

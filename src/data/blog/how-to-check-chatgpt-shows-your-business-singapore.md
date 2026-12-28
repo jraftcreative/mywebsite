@@ -4,7 +4,7 @@ description: "A 10-minute self-check to see if ChatGPT recommends your business 
 date: 2026-06-06
 lastModified: 2026-06-06
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/chatgpt-visibility-check-singapore.webp"
 imageAlt: "Singapore business owner checking whether their brand appears in ChatGPT search results"

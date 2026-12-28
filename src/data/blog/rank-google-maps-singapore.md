@@ -4,7 +4,7 @@ description: "The map pack is where most local customers decide. Here's how Goog
 date: 2026-07-31
 lastModified: 2026-07-31
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "SEO"
 image: "/images/blog/rank-google-maps-singapore.webp"
 imageAlt: "A hand holding a phone showing the Google Maps app — how customers find and choose local businesses before they ever visit"

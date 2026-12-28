@@ -4,7 +4,7 @@ description: "What tuition centres and preschools in Singapore pay for marketing
 date: 2026-12-15
 lastModified: 2026-12-15
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Ads"
 image: "/images/blog/tuition-preschool-marketing-cost-singapore.webp"
 imageAlt: "Students studying together at a tuition centre desk in Singapore"

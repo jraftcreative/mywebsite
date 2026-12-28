@@ -4,7 +4,7 @@ description: "A no-nonsense guide to social media marketing for Singapore small 
 date: 2026-02-18
 lastModified: 2026-02-18
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Social Media"
 image: "/images/blog/social-media-marketing-singapore.webp"
 imageAlt: "Social media marketing guide for Singapore businesses"

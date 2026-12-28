@@ -4,7 +4,7 @@ description: "A lean marketing playbook for new Singapore businesses — what to
 date: 2026-11-04
 lastModified: 2026-11-04
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Business Tips"
 image: "/images/blog/market-new-business-singapore.webp"
 imageAlt: "A small business owner working at a laptop with product packaging on the desk"

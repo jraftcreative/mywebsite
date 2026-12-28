@@ -4,7 +4,7 @@ description: "What GEO / AI search optimisation costs in Singapore in 2026 — w
 date: 2026-10-13
 lastModified: 2026-10-13
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/geo-ai-search-optimisation-cost-singapore-2026.webp"
 imageAlt: "A Singapore business owner reviewing how their brand appears in AI search answers"

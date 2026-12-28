@@ -4,7 +4,7 @@ description: "The exact signals Google's AI Overview weighs when it decides whic
 date: 2026-07-03
 lastModified: 2026-07-03
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/get-cited-google-ai-overview-singapore.webp"
 imageAlt: "A smartphone showing an AI app folder with Gemini and ChatGPT — the AI assistants that now recommend businesses to Singapore buyers"

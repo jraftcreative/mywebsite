@@ -4,7 +4,7 @@ description: "A Singapore brow embroidery studio went from 33 to 108 enquiries a
 date: 2026-11-25
 lastModified: 2026-12-15
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Ads"
 image: "/images/blog/brow-studio-paid-ads-case-study-singapore.webp"
 imageAlt: "Beautician trimming a client's eyebrows with scissors at a Singapore brow studio"

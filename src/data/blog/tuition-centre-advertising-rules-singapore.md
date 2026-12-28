@@ -4,7 +4,7 @@ description: "Is there an MOE advertising code for tuition centres? What rules a
 date: 2026-12-01
 lastModified: 2026-12-01
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Business Tips"
 image: "/images/blog/parents-google-tuition-centre-singapore.webp"
 imageAlt: "Asian mother helping her daughter study at home in Singapore"

@@ -7,6 +7,8 @@ const BUILD_LASTMOD = new Date().toISOString();
 
 const REDIRECTS = {
   '/services/': '/#services',
+  // About Jeremy merged into /about/ founder section (28 Dec 2026): page was crawled-not-indexed, duplicated /about/.
+  '/about/jeremy/': '/about/',
   // SEO cannibalisation fixes (Ben audit C4) — legacy landing pages
   // 301 to canonical service hubs so we stop splitting rankings.
   '/seo-services-singapore/': '/services/seo-performance/',

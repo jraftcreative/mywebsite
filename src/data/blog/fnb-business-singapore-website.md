@@ -4,7 +4,7 @@ description: "Singapore's F&B industry is fiercely competitive. Here's why resta
 date: 2026-02-03
 lastModified: 2026-02-03
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Industry Insights"
 image: "/images/blog/fnb-business-singapore-website.webp"
 imageAlt: "Singapore F&B business website benefits"

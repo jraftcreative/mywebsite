@@ -4,7 +4,7 @@ description: "Hiring a marketing agency is a big decision. What Singapore busine
 date: 2026-04-01
 lastModified: 2026-04-01
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Business Tips"
 image: "/images/blog/choose-digital-marketing-agency-singapore.webp"
 imageAlt: "Marketing team working in a modern office with strategy planning on a chalkboard wall"

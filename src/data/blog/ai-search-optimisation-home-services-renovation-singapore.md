@@ -4,7 +4,7 @@ description: "How Singapore renovation, interior design, and home-service firms 
 date: 2026-10-27
 lastModified: 2026-10-27
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/ai-search-home-services-renovation-singapore.webp"
 imageAlt: "A couple reviewing floor plans together in a room under renovation, planning their home improvement project"

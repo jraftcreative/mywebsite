@@ -4,7 +4,7 @@ description: "How Singapore restaurants can get recommended by ChatGPT, Gemini, 
 date: 2026-03-19
 lastModified: 2026-10-08
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/ai-search-restaurants-singapore.webp"
 imageAlt: "Singapore restaurant optimising for AI search recommendations across ChatGPT and Google Gemini"

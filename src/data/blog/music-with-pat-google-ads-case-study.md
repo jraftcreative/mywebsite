@@ -4,7 +4,7 @@ description: "Wondering if a marketing agency is worth it for a small business i
 date: 2026-08-18
 lastModified: 2026-12-15
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Ads"
 image: "/images/blog/music-with-pat-google-ads-case-study.webp"
 imageAlt: "Music with Pat, a Singapore private piano teacher — a marketing agency case study by Jraft Creative"

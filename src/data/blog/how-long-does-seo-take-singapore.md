@@ -4,7 +4,7 @@ description: "A realistic, month-by-month timeline for SEO results in Singapore 
 date: 2026-09-17
 lastModified: 2026-09-17
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "SEO"
 image: "/images/blog/how-long-does-seo-take-singapore.webp"
 imageAlt: "A hand-drawn line graph rising from past to future on a desk, next to a weekly planner"

@@ -4,7 +4,7 @@ description: "Common SEO errors that cost Singapore SMEs organic traffic and lea
 date: 2026-01-10
 lastModified: 2026-01-10
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "SEO"
 image: "/images/blog/seo-mistakes-singapore-businesses.webp"
 imageAlt: "SEO mistakes that Singapore businesses should avoid"

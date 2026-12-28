@@ -4,7 +4,7 @@ description: "Clients now ask ChatGPT and Google AI which salon to book. Here's 
 date: 2026-11-20
 lastModified: 2026-11-20
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/salon-recommended-by-chatgpt-singapore.webp"
 imageAlt: "Salon client checking her phone while a stylist blow-dries her hair"

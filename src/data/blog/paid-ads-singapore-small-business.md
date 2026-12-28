@@ -4,7 +4,7 @@ description: "Organic reach alone won't cut it. Why Singapore SMEs need paid adv
 date: 2026-03-14
 lastModified: 2026-03-14
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Advertising"
 image: "/images/blog/paid-ads-singapore-small-business.webp"
 imageAlt: "Paid advertising strategy for Singapore small businesses"

@@ -4,7 +4,7 @@ description: "The year-end playbook for Singapore businesses — what to line up
 date: 2026-10-20
 lastModified: 2026-10-20
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Business Tips"
 image: "/images/blog/year-end-marketing-singapore.webp"
 imageAlt: "A Singapore small business preparing its marketing for the year-end festive shopping season"

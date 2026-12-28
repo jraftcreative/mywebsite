@@ -4,7 +4,7 @@ description: "Sending ad traffic to your homepage is burning your budget. Here's
 date: 2026-05-03
 lastModified: 2026-05-03
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "Paid Ads"
 image: "/images/blog/landing-page-ads-wasting-money.webp"
 imageAlt: "Laptop screen showing a high-converting landing page design"

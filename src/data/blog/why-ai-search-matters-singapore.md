@@ -4,7 +4,7 @@ description: "Singapore has the world's second highest AI adoption rate. How AI 
 date: 2026-03-17
 lastModified: 2026-10-08
 author: "Jeremy Cheong"
-authorUrl: "/about/jeremy/"
+authorUrl: "/about/#story"
 category: "AI & SEO"
 image: "/images/blog/ai-search-singapore-businesses.webp"
 imageAlt: "Singapore business district representing AI search adoption and digital transformation"
