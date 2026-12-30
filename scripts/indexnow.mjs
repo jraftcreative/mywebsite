@@ -15,7 +15,7 @@ if (process.argv.includes('--all')) {
 }
 urls = [...new Set(urls)].filter((u) => new URL(u).host === HOST);
 if (!urls.length) { console.error('No URLs given.'); process.exit(1); }
-const r = await fetch('https://api.indexnow.org/indexnow', {
+const r = await fetch('https://www.bing.com/indexnow', {
   method: 'POST',
   headers: { 'content-type': 'application/json; charset=utf-8' },
   body: JSON.stringify({ host: HOST, key: KEY, keyLocation: 'https://' + HOST + '/' + KEY + '.txt', urlList: urls }),
