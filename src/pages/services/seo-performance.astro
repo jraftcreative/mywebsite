@@ -1,14 +1,65 @@
 ---
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 
+const wa = "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20know%20how%20my%20business%20can%20rank%20on%20Google.";
+
+const faqs = [
+  {
+    q: "How much does SEO cost per month in Singapore?",
+    a: "It depends on how much work your site needs. The main things that change the cost are how many services and areas you want to rank for, how competitive those searches are, how many pages need writing or fixing, and whether you need local SEO for a shop or clinic. Book a consultation and we'll scope it and give you a clear quote. For how the market prices SEO, see our SEO cost guide.",
+    html: "It depends on how much work your site needs. The main things that change the cost are how many services and areas you want to rank for, how competitive those searches are, how many pages need writing or fixing, and whether you need local SEO for a shop or clinic. Book a consultation and we'll scope it and give you a clear quote. For how the market prices SEO, see our <a class=\"tp-link\" href=\"/blog/seo-cost-singapore-2026/\">SEO cost guide for Singapore</a>."
+  },
+  {
+    q: "How long does SEO take to work?",
+    a: "Plan on a few months, not a few weeks. Technical fixes can show up within weeks, but ranking for searches your competitors also want takes longer. Music with Pat's website went live in February 2026, and within about five months Google was bringing her a steady flow of enquiries.",
+    html: "Plan on a few months, not a few weeks. Technical fixes can show up within weeks, but ranking for searches your competitors also want takes longer. <a class=\"tp-link\" href=\"/blog/music-with-pat-seo-case-study/\">Music with Pat's</a> website went live in February 2026, and within about five months Google was bringing her a steady flow of enquiries. More in our guide on <a class=\"tp-link\" href=\"/blog/how-long-does-seo-take-singapore/\">how long SEO takes</a>."
+  },
+  {
+    q: "Can you guarantee first page rankings?",
+    a: "No, and be careful of any SEO company in Singapore that does. Google decides rankings, and nobody outside Google controls them. What we can show you is the plan, the work done each month, and the searches, clicks and enquiries that came from it."
+  },
+  {
+    q: "Should I hire an SEO consultant or an SEO agency?",
+    a: "A freelance SEO consultant suits you if you have someone in-house to write pages and make site changes, and you mainly need advice. An agency suits you if you want the work done for you: the fixes, the pages, the local listings and the reporting. We work as a small team, so you deal with the people doing the work."
+  },
+  {
+    q: "Do you do local SEO and Google Business Profile?",
+    a: "Yes. For a clinic, shop, centre or any business serving a part of Singapore, local SEO is often the quickest win. We complete and tidy your Google Business Profile, set up a simple way to ask for reviews, keep your name, address and number the same everywhere, and build pages for the areas you serve."
+  },
+  {
+    q: "Do I need a new website before starting SEO?",
+    a: "Usually not. Most sites can be fixed and improved as they are. If yours is very slow, hard to use on a phone, or built in a way Google struggles to read, we'll tell you after the audit and explain what a rebuild would change.",
+    html: "Usually not. Most sites can be fixed and improved as they are. If yours is very slow, hard to use on a phone, or built in a way Google struggles to read, we'll tell you after the audit and explain what a <a class=\"tp-link\" href=\"/services/website-development/\">rebuild</a> would change."
+  },
+  {
+    q: "Should I do SEO or Google Ads?",
+    a: "Google Ads puts you on the page the day it starts and stops when you stop paying. SEO is slower to start and keeps bringing in enquiries without paying per click. Many businesses run ads while SEO builds, then spend less on ads as rankings come in. Music with Pat did exactly that.",
+    html: "<a class=\"tp-link\" href=\"/google-ads-agency-singapore/\">Google Ads</a> puts you on the page the day it starts and stops when you stop paying. SEO is slower to start and keeps bringing in enquiries without paying per click. Many businesses run ads while SEO builds, then spend less on ads as rankings come in. Music with Pat did exactly that."
+  },
+  {
+    q: "Does SEO help me show up in ChatGPT and Google's AI answers?",
+    a: "Yes, it's the base for it. Google says its AI Overviews and AI Mode run on the same ranking systems as normal search, and ChatGPT often searches the web before it answers. Getting named in AI answers takes some extra work on top, which we call GEO.",
+    html: "Yes, it's the base for it. Google says its AI Overviews and AI Mode run on the same ranking systems as normal search, and ChatGPT often searches the web before it answers. Getting named in AI answers takes some extra work on top, which we call <a class=\"tp-link\" href=\"/geo-agency-singapore/\">GEO</a>."
+  },
+  {
+    q: "What's in the monthly SEO report?",
+    a: "The searches you showed up for, your clicks and positions from Google Search Console, the enquiries that came from Google, what we changed that month and what we're doing next. Written in plain English, with the numbers that matter to your business at the top."
+  },
+  {
+    q: "What kinds of businesses do you do SEO for?",
+    a: "Singapore service businesses, mostly: tuition and enrichment centres, preschools, music schools, clinics, beauty salons, restaurants, interior designers and other local businesses. What people search for differs a lot from one industry to the next, so we start from the searches in yours."
+  }
+];
+
 const schemaData = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "SEO & Performance Optimisation",
-    "description": "Professional SEO services in Singapore including technical SEO audits, on-page optimisation, speed and Core Web Vitals, analytics and reporting, and local SEO.",
+    "name": "SEO Agency Singapore",
+    "description": "SEO services for Singapore businesses: technical fixes, pages built around real searches, local SEO and Google Business Profile, links and mentions, and monthly reporting.",
     "provider": {
       "@type": "Organization",
+      "@id": "https://jraftcreative.com/#organization",
       "name": "Jraft Creative",
       "url": "https://jraftcreative.com/",
       "logo": "https://jraftcreative.com/images/logo.png",
@@ -22,535 +73,581 @@ const schemaData = [
       }
     },
     "areaServed": { "@type": "Country", "name": "Singapore" },
-    "serviceType": "Search Engine Optimisation"
+    "serviceType": "Search Engine Optimisation (SEO)"
   },
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "How long does SEO take to show results?", "acceptedAnswer": { "@type": "Answer", "text": "SEO is a long-term strategy. Most businesses start seeing noticeable improvements in organic traffic within 3–6 months. Competitive keywords may take longer, but quick wins like fixing technical issues can show results within weeks." } },
-      { "@type": "Question", "name": "Can you guarantee first page rankings?", "acceptedAnswer": { "@type": "Answer", "text": "No legitimate SEO agency can guarantee specific rankings — Google's algorithm considers hundreds of factors. What we guarantee is a data-driven approach, transparent reporting, and continuous optimisation to improve your search visibility over time." } },
-      { "@type": "Question", "name": "What's included in the monthly SEO report?", "acceptedAnswer": { "@type": "Answer", "text": "Our reports cover keyword rankings, organic traffic trends, top-performing pages, backlink profile, Core Web Vitals scores, and actionable recommendations. Reporting cadence and strategy-call frequency are scoped to your engagement on the discovery call." } },
-      { "@type": "Question", "name": "How is SEO different from paid ads?", "acceptedAnswer": { "@type": "Answer", "text": "SEO drives free organic traffic by improving your site's visibility in search results — results compound over time. Paid ads deliver immediate traffic but stop the moment you pause spending. Most businesses benefit from combining both strategies." } },
-      { "@type": "Question", "name": "Do I need a new website before starting SEO?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. We can optimise most existing websites. However, if your site has serious technical issues, slow performance, or an outdated design, we may recommend improvements first. Our technical audit will identify exactly what needs fixing." } },
-      { "@type": "Question", "name": "How much does an SEO agency cost in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Pricing depends on your goals, your market, and the scope of work — there's no one-size package. Book a quick consultation and we'll scope exactly what you need and give you a transparent quote." } },
-      { "@type": "Question", "name": "How do I choose the best SEO agency in Singapore?", "acceptedAnswer": { "@type": "Answer", "text": "Look for four things: a clear, data-driven approach (not guaranteed-rankings promises — no legitimate agency can guarantee positions), transparent monthly reporting, real results you can verify, and whether they optimise for AI search (Google's AI Overview, ChatGPT, Gemini) rather than classic Google rankings alone. Ask for a free audit first so you can judge the thinking before you commit." } },
-      { "@type": "Question", "name": "Do you optimise for AI search and Google's AI Overview (GEO)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — it is a core part of our SEO. Beyond classic Google rankings, we optimise so your business is cited in AI answers across Google's AI Overview, ChatGPT, Gemini and Perplexity. We practise what we sell: Jraft Creative got its own site cited in Google's AI Overview, and we apply the same GEO approach for clients." } },
-      { "@type": "Question", "name": "What is SEO?", "acceptedAnswer": { "@type": "Answer", "text": "SEO — Search Engine Optimisation — is the practice of improving your website so it appears higher in unpaid Google results when people search for what you offer. It covers three areas: technical SEO (making the site fast and easy for Google to read), on-page SEO (making each page clearly relevant to a search), and off-page SEO (building the authority and links that earn trust). In 2026 it also means optimising to be cited in AI answers like Google's AI Overview." } },
-      { "@type": "Question", "name": "Why is SEO important for a Singapore business?", "acceptedAnswer": { "@type": "Answer", "text": "Because most buying decisions in Singapore start with a search, and most searchers never look past page one. SEO puts you in front of people at the exact moment they're looking to buy — and unlike ads, the traffic doesn't stop when you stop paying. For local businesses, it also captures the 'near me' map-pack searches that drive walk-ins and calls." } },
-      { "@type": "Question", "name": "Is SEO a short-term or long-term strategy?", "acceptedAnswer": { "@type": "Answer", "text": "Long-term. Technical fixes can produce quick wins in weeks, but building rankings and authority for competitive terms takes months and compounds over time. That's the trade-off versus paid ads: SEO is slower to start but keeps working — and getting cheaper per lead — the longer you invest. Anyone promising overnight rankings is selling something that won't last." } },
-      { "@type": "Question", "name": "Should I invest in SEO or Google Ads?", "acceptedAnswer": { "@type": "Answer", "text": "Most businesses benefit from both. Google Ads buys immediate visibility while your SEO builds — useful at launch or for time-sensitive offers. SEO earns durable, compounding traffic that lowers your cost per lead over time. A common approach is ads for speed now, SEO for the long game, then shift the mix as your organic rankings climb. We'll advise the right split on the discovery call." } },
-      { "@type": "Question", "name": "Are backlinks still important in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — quality backlinks are still one of Google's strongest trust signals, and they increasingly influence which brands AI engines cite too. What's changed is that quality and relevance matter far more than volume. A handful of links from reputable, on-topic Singapore sources beats hundreds of cheap directory links, which can actively harm you. We build authority the durable way, not the spammy way." } },
-      { "@type": "Question", "name": "What types of businesses do you do SEO for?", "acceptedAnswer": { "@type": "Answer", "text": "We run vertical-specific SEO across clinics and aesthetics, tuition and enrichment, preschools, F&B and restaurants, beauty and hair salons, spas, gyms and fitness studios, music schools, interior designers, and more. The signals that rank a clinic differ from those that rank a tuition centre, so we use industry-specific playbooks rather than a one-size template." } },
-      { "@type": "Question", "name": "Do you do local SEO and Google Business Profile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. For any business with a physical location or a service area, local SEO is often the fastest win. We optimise your Google Business Profile, build consistent local citations, set up a review strategy, and target the map pack for 'near me' and location-based searches — the highest-intent, closest-to-conversion traffic there is." } }
-    ]
+    "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jraftcreative.com/" },
-      { "@type": "ListItem", "position": 2, "name": "SEO & Performance", "item": "https://jraftcreative.com/services/seo-performance/" }
+      { "@type": "ListItem", "position": 2, "name": "SEO Agency Singapore", "item": "https://jraftcreative.com/services/seo-performance/" }
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ImageObject",
-    "url": "https://jraftcreative.com/images/service-seo-performance.webp",
-    "caption": "Google search on a screen — SEO agency Singapore for technical SEO, on-page, local SEO and rankings.",
-    "description": "Hero image for Jraft Creative's SEO and performance agency landing page in Singapore. Visual identity supporting the search engine optimisation service covering technical audits, on-page optimisation, local SEO, content, authority building and Core Web Vitals."
   }
 ];
 ---
 
-<style is:global>
-  /* Hide the global background grid pattern on this page only */
-  .animated-bg__grid { display: none; }
-
-  /* More-prominent related-service pills — match challenge-card-v2 green treatment */
-  #related-services .related-service-link {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.35);
-    color: var(--text);
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-  }
-  #related-services .related-service-link:hover {
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.22) 0%, rgba(73, 184, 137, 0.1) 100%), rgba(20, 28, 32, 0.7);
-    border-color: rgba(73, 184, 137, 0.6);
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -8px rgba(73, 184, 137, 0.3);
-  }
-
-  /* Separate the CTA section from related-services with bg-alt */
-  .service-cta-section {
-    background: var(--bg-alt) !important;
-  }
-
-  /* Force 3x2 grid on desktop for the deliver section per locked landing-page pattern */
-  #sub-services .deliver-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  #sub-services {
-    padding-top: 72px;
-    padding-bottom: 72px;
-  }
-  @media (max-width: 900px) {
-    #sub-services .deliver-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 600px) {
-    #sub-services .deliver-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* AI Search Buyer Funnel — 5-stage horizontal flow with green accents */
-  .renovation-funnel {
-    list-style: none;
-    padding: 0;
-    margin: 56px 0 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 48px;
-    counter-reset: funnel;
-  }
-  .funnel-stage {
-    position: relative;
-    text-align: center;
-    padding: 28px 20px;
-    background: linear-gradient(135deg, rgba(73, 184, 137, 0.14) 0%, rgba(73, 184, 137, 0.06) 100%), rgba(20, 28, 32, 0.6);
-    border: 1px solid rgba(73, 184, 137, 0.28);
-    border-radius: 12px;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .funnel-stage:hover {
-    transform: translateY(-4px);
-    border-color: rgba(73, 184, 137, 0.55);
-    box-shadow: 0 16px 40px -16px rgba(73, 184, 137, 0.3);
-  }
-  .funnel-stage h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 0 0 8px 0;
-    letter-spacing: -0.01em;
-  }
-  .funnel-stage p {
-    font-size: 0.82rem;
-    color: var(--text);
-    line-height: 1.5;
-    margin: 0;
-  }
-  .funnel-stage:not(:last-child)::after {
-    content: '→';
-    position: absolute;
-    right: -34px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent);
-    font-size: 1.6rem;
-    font-weight: 500;
-    z-index: 2;
-    line-height: 1;
-    opacity: 0.7;
-  }
-  @media (max-width: 900px) {
-    .renovation-funnel {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-    .funnel-stage:nth-child(2n)::after,
-    .funnel-stage:last-child::after {
-      display: none;
-    }
-    .funnel-stage:nth-child(2n-1)::after {
-      right: -22px;
-    }
-  }
-  @media (max-width: 600px) {
-    .renovation-funnel {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .funnel-stage::after {
-      display: none;
-    }
-  }
-</style>
-
 <ServiceLayout
-  title="SEO Agency Singapore — SEO & Performance | Jraft Creative"
-  description="SEO agency in Singapore — technical audits, on-page optimisation, local SEO, and Core Web Vitals. Book a free SEO audit."
+  title="SEO Agency Singapore | SEO Singapore | Jraft Creative"
+  description="SEO agency in Singapore. We fix what holds your site back, build pages around what customers search, get you onto Google Maps and report the enquiries."
   canonical="https://jraftcreative.com/services/seo-performance/"
-  ogTitle="SEO Agency Singapore — SEO & Performance | Jraft Creative"
-  ogDescription="Technical SEO, on-page optimisation, local SEO, and performance monitoring. Book a free SEO audit and we'll come back with a tailored plan."
+  ogTitle="SEO Agency Singapore | Jraft Creative"
+  ogDescription="SEO services for Singapore businesses: technical fixes, pages built on real searches, local SEO and monthly reports on the enquiries Google brings in."
   ogImage="https://jraftcreative.com/images/og-seo.jpg"
-  keywords="SEO agency singapore, SEO services singapore, technical SEO, on-page optimisation, local SEO, Google Business Profile, search engine optimisation, Jraft Creative"
+  keywords="seo agency singapore, seo singapore, seo company singapore, seo services singapore, seo consultant singapore, local seo singapore, Jraft Creative"
   schemaData={schemaData}
   heroLabel="SEO Agency Singapore"
-  heroTitle='SEO Agency &amp; Performance Optimisation <span class="highlight">in Singapore</span>'
-  heroSubtitle="Jraft Creative is a Singapore SEO agency built for how search works now — technical, on-page, and local SEO, plus AI-search (GEO) optimisation. We got our own site cited in Google's AI Overview, and we do the same for clients: measurable rankings, traffic and leads."
+  heroTitle='SEO agency in Singapore that brings you <span class="highlight">enquiries from Google</span>'
+  heroSubtitle="We fix what holds your site back, build pages around what your customers actually search, and get you onto Google Maps for your area. Every month you see the searches, clicks and enquiries it brought in."
   heroImage="/images/service-seo-performance.webp"
-  heroImageAlt="Google search on a screen — SEO agency Singapore for technical SEO, on-page, local SEO and rankings"
-  hideDefaultCta={false}
+  heroImageAlt="Google search results on a laptop screen"
   heroButtons={[
-    { text: "Get a Free SEO Audit", href: "/contact/", class: "btn btn-primary" },
-    { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20enquire%20about%20your%20SEO%20services.", class: "btn btn-secondary" }
+    { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
+    { text: "Chat on WhatsApp", href: wa, class: "btn btn-secondary" }
   ]}
-  whatsappText="Hi Jraft Creative, I'd like to enquire about your SEO services."
-  ctaLabel="Ready to Get Started?"
-  ctaTitle="Boost Your Search Rankings"
-  ctaDescription="Book a free SEO consultation and get a complimentary site audit. We'll get back to you within 24 hours."
+  whatsappText="Hi Jraft Creative, I'd like to know how my business can rank on Google."
+  ctaLabel="Free consultation"
+  ctaTitle='Find out what is stopping you <span class="highlight">ranking on Google</span>'
+  ctaDescription="Send us your website and the area you serve. We'll check how you show up on Google today, which searches your competitors win, and send you a short plan. It's free, with no obligation."
   ctaButtons={[
-    { text: "Get a Free SEO Audit", href: "/contact/", class: "btn btn-primary" },
-    { text: "Chat on WhatsApp", href: "https://wa.me/6582284859?text=Hi%20Jraft%20Creative%2C%20I%27d%20like%20to%20enquire%20about%20your%20SEO%20services.", class: "btn btn-secondary" }
+    { text: "Book Your Consultation", href: "/contact/", class: "btn btn-primary" },
+    { text: "Chat on WhatsApp", href: wa, class: "btn btn-secondary" }
   ]}
 >
 
-  <!-- ========== WHAT IS SEO + OLD vs MODERN TABLE ========== -->
-  <section class="section" id="what-is-seo" style="background: var(--bg-alt);" aria-label="What is SEO and what changed in 2026">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Basics</p>
-        <h2>What Is <span class="highlight">SEO</span> — and What <span class="highlight">Changed in 2026</span>?</h2>
+<style is:global>
+  .animated-bg__grid { display: none; }
+
+  /* Hero: controlled line breaks */
+  .service-hero h1 { max-width: 15ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .service-hero p { text-wrap: balance; }
+
+  /* Closing CTA: panel in the page's own style, not the old centred template */
+  .service-cta-section { padding: 40px 0 96px !important; background: transparent !important; }
+  .service-cta-section .container { max-width: 1160px; padding: 0 32px; }
+  .service-cta-section .section-header {
+    text-align: left; max-width: none; margin: 0;
+    padding: 52px 56px; border-radius: 24px;
+    background: linear-gradient(120deg, rgba(73,184,137,0.16), rgba(73,184,137,0.04) 60%), #101017;
+    border: 1px solid rgba(73,184,137,0.28);
+  }
+  .service-cta-section .section-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; }
+  .service-cta-section .section-header h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 14px; }
+  .service-cta-section .section-header > p { max-width: 60ch; margin: 0; color: var(--text-secondary); }
+  .service-cta-section .hero-buttons { justify-content: flex-start; }
+  @media (max-width: 700px) {
+    .service-cta-section .container { padding: 0 16px; }
+    .service-cta-section .section-header { padding: 32px 22px; }
+  }
+
+  /* ===== Tuition redesign draft: page-scoped tokens ===== */
+  .tp {
+    --tp-surface: #101017;
+    --tp-surface-2: #15151e;
+    --tp-line: rgba(255, 255, 255, 0.09);
+    --tp-muted: #a4a4b4;
+    --tp-seat: #e3b04f;
+    --tp-max: 1160px;
+  }
+  .tp-sec { padding: 88px 0; position: relative; isolation: isolate; overflow: hidden; }
+  /* Depth: soft brand glows, placed differently per section so no two screens look the same */
+  .tp-sec::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(640px 420px at var(--gx1, 88%) var(--gy1, 18%), rgba(73,184,137,0.13), transparent 70%),
+      radial-gradient(560px 420px at var(--gx2, 6%) var(--gy2, 92%), rgba(98,84,220,0.10), transparent 70%); }
+  .tp-sec--alt { background: rgba(13, 13, 20, 0.72); border-top: 1px solid var(--tp-line); border-bottom: 1px solid var(--tp-line); }
+  .tp-wrap { max-width: var(--tp-max); margin: 0 auto; padding: 0 32px; }
+  .tp h2 {
+    font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .tp h3 { font-weight: 700; letter-spacing: -0.015em; }
+  .tp h2 .highlight, .service-cta-section h2 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, #7adeb5 50%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent);
+  }
+  .tp-lede { color: var(--text-secondary); font-size: 1.06rem; line-height: 1.65; max-width: 56ch; margin: 0; text-wrap: pretty; }
+  .tp-lede strong { color: var(--text); }
+  .tp a.tp-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .tp a.tp-link:hover { color: var(--accent-hover); }
+  .tp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  /* ===== 5. FAQ: heading left, answers right ===== */
+  .tp-faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .tp-faq-aside { position: sticky; top: 110px; }
+  .tp-faq-aside p { color: var(--tp-muted); margin: 0; line-height: 1.6; }
+  .tp-faq-list details { border-bottom: 1px solid var(--tp-line); }
+  .tp-faq-list details:first-child { border-top: 1px solid var(--tp-line); }
+  .tp-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; font-weight: 600; font-size: 1.02rem; }
+  .tp-faq-list summary::-webkit-details-marker { display: none; }
+  .tp-faq-list summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+  .tp-faq-list details[open] summary::after { transform: rotate(45deg); }
+  .tp-faq-list .tp-ans { padding: 0 4px 20px; color: var(--text-secondary); line-height: 1.7; max-width: 64ch; }
+  .tp-faq-list .tp-ans a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== 6. Related ===== */
+  .tp-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding: 40px 0; border-top: 1px solid var(--tp-line); }
+  .tp-related h2 { flex-basis: 100%; font-size: 1rem; letter-spacing: 0; margin: 0 0 4px; color: var(--tp-muted); font-weight: 600; }
+  .tp-related a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-accent); padding-bottom: 2px; }
+  .tp-related a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== One section = one screen (desktop) ===== */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .tp > .tp-sec { min-height: calc(100svh - 73px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px !important; padding-bottom: 40px !important; box-sizing: border-box; }
+    .tp > .tp-sec > .tp-wrap { width: 100%; }
+    .tp > #who.tp-sec, .tp > #where-to-advertise.tp-sec, .tp > #why-us.tp-sec { min-height: 0; padding-top: 56px !important; padding-bottom: 56px !important; }
+    .tp > .tp-sec > .tp-phone-cap { width: 100%; }
+  }
+  @media (max-width: 900px) {
+    .tp-sec { padding: 64px 0; }
+    .tp-faq { grid-template-columns: 1fr; }
+    .tp-faq-aside { position: static; }
+  }
+  @media (max-width: 700px) { .tp-wrap { padding: 0 16px; } }
+  .ps-proof-set { list-style: none; margin: 26px 0 30px; padding: 0; display: grid; gap: 12px; }
+  .ps-proof-set li { display: flex; gap: 12px; align-items: baseline; color: var(--text-secondary); line-height: 1.5; }
+  .ps-proof-set li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .ps-proof-set b { color: var(--text); font-weight: 600; }
+  .geo-def { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: start; }
+  .geo-def .tp-lede + .tp-lede { margin-top: 16px; }
+  .geo-note { margin: 22px 0 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: rgba(57,187,157,.07); border-radius: 0 12px 12px 0; color: var(--text-secondary); line-height: 1.6; font-size: .95rem; max-width: 56ch; }
+  .geo-note b { color: var(--text); }
+  .geo-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--tp-line); border-radius: 18px; overflow: hidden; background: rgba(16,16,23,.75); font-size: .95rem; }
+  .geo-table th, .geo-table td { padding: 15px 18px; text-align: left; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--tp-line); }
+  .geo-table tr:last-child td { border-bottom: 0; }
+  .geo-table thead th { font-size: .86rem; font-weight: 700; color: var(--tp-muted); background: rgba(255,255,255,.03); }
+  .geo-table thead th:last-child { color: var(--accent); }
+  .geo-table tbody th { font-weight: 600; color: var(--text); width: 26%; }
+  .geo-table td { color: var(--text-secondary); }
+  .geo-table td:last-child { color: var(--text); background: rgba(57,187,157,.05); }
+
+  .geo-proof { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  .geo-proof .tp-lede { max-width: 46ch; }
+  .geo-shots { display: grid; gap: 18px; }
+  .geo-shot { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--tp-line); background: #202124; box-shadow: 0 34px 80px -34px rgba(0,0,0,.85); }
+  .geo-shot img { display: block; width: 100%; height: auto; }
+  .geo-shot figcaption { padding: 11px 16px; font-size: .82rem; color: var(--tp-muted); background: #15151e; border-top: 1px solid var(--tp-line); }
+  .geo-shot figcaption b { color: var(--text); font-weight: 600; }
+  .geo-own { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+  .geo-own .geo-shot { background: #fff; }
+  .geo-own h3 { font-size: 1.45rem; margin: 0 0 12px; line-height: 1.2; }
+
+  /* Why competitors: header row + four cards side by side, sized to fit one screen */
+  .geo-why-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .geo-why-head h2 { margin: 0; }
+  .geo-why-head .tp-lede { max-width: 52ch; }
+  .geo-reasons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .geo-reason { display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.72); }
+  .geo-reason h3 { font-size: 1.05rem; margin: 0 0 8px; line-height: 1.3; }
+  .geo-reason p { margin: 0; color: var(--text-secondary); line-height: 1.55; font-size: .92rem; }
+  .geo-reason .geo-fix { display: block; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--tp-line); color: var(--text); font-size: .88rem; line-height: 1.5; }
+  .geo-reason p + .geo-fix { margin-top: 16px; }
+  .geo-reason .geo-fix b { color: var(--accent); font-weight: 600; }
+
+  /* How it works: step switcher */
+  .geo-flow { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 2fr); gap: 28px; margin-top: 36px; align-items: stretch; }
+  .geo-flow-tabs { display: grid; gap: 8px; align-content: start; }
+  .geo-flow-tabs button { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.6); color: var(--text-secondary); font: inherit; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+  .geo-flow-tabs button:hover { color: var(--text); border-color: rgba(255,255,255,.18); }
+  .geo-flow-tabs button[aria-selected="true"] { color: var(--text); border-color: rgba(57,187,157,.55); background: linear-gradient(120deg, rgba(57,187,157,.16), rgba(16,16,23,.8)); }
+  .geo-flow-tabs b { display: block; font-size: .98rem; font-weight: 650; color: inherit; }
+  .geo-flow-tabs small { display: block; font-size: .8rem; color: var(--tp-muted); margin-top: 2px; }
+  .geo-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); font-weight: 800; font-size: .88rem; color: var(--text-secondary); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .geo-flow-tabs button[aria-selected="true"] .geo-n { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
+  .geo-flow-panels { border-radius: 20px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.75); padding: 28px; min-height: 100%; }
+  .geo-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: center; animation: geoIn .25s ease; }
+  .geo-panel[hidden] { display: none; }
+  .geo-flow-panels { display: flex; flex-direction: column; justify-content: center; }
+  .geo-flow-cap { margin: 18px 0 0; font-size: .76rem; color: var(--tp-muted); }
+  @keyframes geoIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .geo-panel { animation: none; } }
+  .geo-panel-text h3 { font-size: 1.3rem; margin: 0 0 10px; line-height: 1.25; }
+  .geo-panel-text p { margin: 0; color: var(--text-secondary); line-height: 1.6; font-size: .95rem; }
+  .geo-panel-text ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+  .geo-panel-text li { position: relative; padding-left: 18px; color: var(--text); font-size: .93rem; line-height: 1.45; }
+  .geo-panel-text li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .geo-panel-text .tp-link { display: inline-block; margin-top: 16px; font-size: .92rem; }
+  .geo-mock { background: #fff; color: #202124; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.85); font-size: 12.5px; }
+  .geo-mock-bar { padding: 9px 14px; background: #f1f3f4; color: #5f6368; font-size: 11.5px; }
+  .geo-mock-table { width: 100%; border-collapse: collapse; }
+  .geo-mock-table th, .geo-mock-table td { padding: 7px 12px; text-align: left; border-bottom: 1px solid #eceff1; }
+  .geo-mock-table th { font-size: 11px; color: #5f6368; font-weight: 600; }
+  .geo-mock-table span { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .geo-mock-table .yes { background: #e6f4ea; color: #137333; }
+  .geo-mock-table .no { background: #fce8e6; color: #b3261e; }
+  .geo-mock-foot { margin: 0; padding: 10px 14px 12px; color: #5f6368; font-size: 11.5px; }
+  .geo-mock-foot b { color: #202124; }
+  .geo-mock-code { background: #0f1720; color: #d6dde6; }
+  .geo-mock-code .geo-mock-bar { background: #18222d; color: #8fa3b5; }
+  .geo-mock-code pre { margin: 0; padding: 16px; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+  .geo-mock-code .k { color: #7adeb5; } .geo-mock-code .s { color: #f3c98b; }
+  .geo-mock-page { position: relative; padding: 18px 16px 20px; }
+  .geo-mock-page h4 { margin: 0 0 10px; font-size: 15px; line-height: 1.3; color: #202124; }
+  .geo-mock-page .lift { margin: 0 0 10px; padding: 9px 10px; background: #e6f4ea; border-left: 3px solid #1e8e3e; border-radius: 4px; line-height: 1.5; }
+  .geo-mock-page .dim { margin: 0; color: #80868b; line-height: 1.5; }
+  .geo-mock-tag { display: inline-block; margin-top: 12px; padding: 3px 9px; border-radius: 10px; background: #1e8e3e; color: #fff; font-size: 10.5px; font-weight: 600; }
+  .geo-mock-list { list-style: none; margin: 0; padding: 6px 14px 10px; }
+  .geo-mock-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eceff1; }
+  .geo-mock-list li:last-child { border-bottom: 0; }
+  .geo-mock-list span { color: #5f6368; text-align: right; }
+  .geo-mock-k { margin: 0; padding: 12px 14px 0; } .geo-mock-k small { color: #5f6368; font-size: 11.5px; }
+  .geo-mock-bars { display: flex; align-items: flex-end; gap: 12px; height: 120px; padding: 10px 14px 26px; }
+  .geo-mock-bars span { position: relative; flex: 1; height: var(--h); background: #c8e6d9; border-radius: 4px 4px 0 0; }
+  .geo-mock-bars span.on { background: #1e8e3e; }
+  .geo-mock-bars i { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 10.5px; color: #5f6368; }
+
+  .geo-choose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+  .geo-col { padding: 28px; border-radius: 18px; border: 1px solid var(--tp-line); background: rgba(16,16,23,.72); }
+  .geo-col.ask { border-color: rgba(57,187,157,.4); background: linear-gradient(150deg, rgba(57,187,157,.12), rgba(16,16,23,.8)); }
+  .geo-col h3 { font-size: 1.15rem; margin: 0 0 16px; }
+  .geo-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .geo-col li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-secondary); line-height: 1.55; font-size: .96rem; }
+  .geo-col li b { color: var(--text); font-weight: 600; }
+  .geo-col li svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; margin-top: 1px; }
+  .geo-col.ask li svg { background: var(--accent); color: #0b0f14; }
+  .geo-col.avoid li svg { background: rgba(255,255,255,.1); color: #f08a7e; }
+
+  @media (max-width: 1100px) {
+    .geo-reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .geo-panel { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .geo-def, .geo-proof, .geo-own, .geo-why-head { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .geo-why-head { gap: 16px; }
+    .geo-flow { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .geo-flow-tabs { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+    .geo-flow-tabs button { flex: none; width: auto; padding: 10px 14px; }
+    .geo-flow-tabs small { display: none; }
+    .geo-flow-panels { padding: 20px; }
+    .geo-own { margin-top: 56px; }
+  }
+  @media (max-width: 640px) {
+    .geo-reasons, .geo-choose { grid-template-columns: minmax(0, 1fr); }
+    .geo-table th, .geo-table td { padding: 12px 12px; font-size: .88rem; }
+    .geo-col, .geo-reason { padding: 22px 20px; }
+    .geo-mock-table th, .geo-mock-table td { padding: 7px 7px; font-size: 11px; }
+    .geo-mock-table th:first-child, .geo-mock-table td:first-child { padding-left: 12px; }
+    .geo-mock-table span { padding: 2px 6px; font-size: 10px; }
+    .geo-flow-panels { padding: 18px 16px; }
+  }
+
+  /* ===== SEO page ===== */
+  #what-seo-includes { --gx1: 85%; --gy1: 20%; --gx2: 8%; --gy2: 90%; }
+  #results { --gx1: 10%; --gy1: 30%; --gx2: 90%; --gy2: 80%; }
+  #local-seo { --gx1: 90%; --gy1: 70%; --gx2: 10%; --gy2: 10%; }
+  #how-it-works { --gx1: 15%; --gy1: 15%; --gx2: 85%; --gy2: 90%; }
+  #choose { --gx1: 80%; --gy1: 40%; --gx2: 15%; --gy2: 95%; }
+  #what-seo-includes, #how-it-works { padding: 64px 0; }
+  .seo-proof-table { margin-top: 26px; }
+  .seo-proof-table tbody th { width: 34%; }
+  .seo-proof .tp-lede { max-width: 50ch; }
+  .seo-map-mock .geo-mock-list li { align-items: center; }
+  .seo-map-mock .you { background: #e6f4ea; margin: 0 -14px; padding: 10px 14px; border-left: 3px solid #1e8e3e; }
+  .seo-map-mock small { display: block; color: #5f6368; font-size: 11px; font-weight: 400; }
+  .seo-stars { color: #e37400; font-weight: 600; white-space: nowrap; }
+  .seo-local-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+  .seo-local-list li { position: relative; padding-left: 26px; color: var(--text-secondary); line-height: 1.55; }
+  .seo-local-list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .seo-local-list b { color: var(--text); font-weight: 600; }
+  @media (max-width: 900px) { .seo-proof-table tbody th { width: 40%; } }
+</style>
+
+<div class="tp">
+
+  <!-- ===== WHAT SEO SERVICES INCLUDE (direct answer) ===== -->
+  <section class="tp-sec" id="what-seo-includes" aria-labelledby="seo-inc-h">
+    <div class="tp-wrap">
+      <div class="geo-why-head">
+        <h2 id="seo-inc-h">What do our <span class="highlight">SEO services in Singapore</span> include?</h2>
+        <p class="tp-lede"><strong>SEO is the work of getting your business onto the first page of Google when customers search for what you sell.</strong> For a Singapore business that means four jobs: a site Google can read, pages that match real searches, a strong Google Maps listing, and other websites that mention you.</p>
       </div>
-      <div class="section-content reveal">
-        <p>SEO (Search Engine Optimisation) is the work of getting your website to show up when someone in Singapore searches for what you sell — without paying for the click. Rank on page one and you capture high-intent traffic that compounds month after month. Sit on page two and, for most searches, you may as well not exist.</p>
-        <p>What changed in 2026 is where the answer appears. Google now puts an AI Overview above the ten blue links, and a growing share of buyers ask ChatGPT or Perplexity instead of Googling at all. Modern SEO has to win all three — the classic rankings, the AI Overview, and the AI assistants. Here's the shift:</p>
-      </div>
-      <div class="comparison-table-wrap reveal">
-        <table class="comparison-table">
-          <thead>
-            <tr><th>&nbsp;</th><th>Old-School SEO</th><th>Modern SEO (2026)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Goal</td><td>Rank in the 10 blue links</td><td>Rank in links, AI Overview, and AI assistants</td></tr>
-            <tr><td>Content</td><td>Keyword-stuffed pages</td><td>Genuinely useful, answer-shaped content</td></tr>
-            <tr><td>Wins by</td><td>Backlinks and exact-match keywords</td><td>Authority, entities, topical depth, real UX</td></tr>
-            <tr><td>Speed</td><td>Nice to have</td><td>Core Web Vitals are a ranking factor</td></tr>
-            <tr><td>Measured by</td><td>Rankings alone</td><td>Rankings, traffic, leads, and AI citations</td></tr>
-            <tr><td>Blind spot</td><td>Ignores AI search entirely</td><td>Built for how people actually search now</td></tr>
-          </tbody>
-        </table>
+      <div class="geo-reasons">
+        <article class="geo-reason">
+          <h3>Technical SEO</h3>
+          <p>We fix what stops Google reading your site: slow pages, broken links, pages it can't index, and a site that's hard to use on a phone.</p>
+          <span class="geo-fix"><b>You get:</b> an audit, then the fixes made for you.</span>
+        </article>
+        <article class="geo-reason">
+          <h3>Pages built on real searches</h3>
+          <p>We find the words your customers type into Google, then write or rewrite your pages so each one clearly answers one of those searches.</p>
+          <span class="geo-fix"><b>You get:</b> a keyword plan and pages written to it.</span>
+        </article>
+        <article class="geo-reason">
+          <h3>Local SEO</h3>
+          <p>For "near me" and area searches, Google Maps often decides who gets the call. We build up your Google Business Profile and reviews.</p>
+          <span class="geo-fix"><b>You get:</b> a complete profile and a review routine.</span>
+        </article>
+        <article class="geo-reason">
+          <h3>Links and mentions</h3>
+          <p>Google trusts sites that other sites vouch for. We earn mentions in directories, guides and local media that fit your industry.</p>
+          <span class="geo-fix"><b>You get:</b> relevant mentions, earned and never bought.</span>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ========== THE CHALLENGE ========== -->
-  <section class="section" id="challenge" aria-label="The SEO challenge SG businesses face">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Challenge</p>
-        <h2>Invisible on Google Means <span class="highlight">Invisible to Customers</span> — and Most Sites Are <span class="highlight">Losing Ground Daily</span></h2>
-      </div>
-      <div class="section-content reveal">
-        <p>Most businesses in Singapore invest in a website but never see it appear on the first page of Google. Without proper SEO, your site is effectively invisible — losing qualified organic traffic to competitors who rank higher every single day.</p>
-      </div>
-      <div class="service-details-grid challenge-grid-v2" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Buried Below the Fold</h3>
-            <p>Three-quarters of searchers never click past page one. If your target keywords put you on page two or lower, you are invisible to the customers actively looking for exactly what you sell — no matter how good your offer is.</p>
-          </div>
+  <!-- ===== RESULTS ===== -->
+  <section class="tp-sec tp-sec--alt" id="results" aria-labelledby="seo-res-h">
+    <div class="tp-wrap">
+      <div class="geo-proof seo-proof">
+        <div>
+          <h2 id="seo-res-h">What SEO did for a <span class="highlight">music teacher in Tengah</span></h2>
+          <p class="tp-lede">Music with Pat is a one-person studio teaching piano and violin. Her new website went live in February 2026 and was close to invisible on Google. We took on her SEO alongside the website build.</p>
+          <table class="geo-table seo-proof-table">
+            <caption class="tp-sr">Music with Pat, before and after SEO</caption>
+            <thead><tr><th scope="col"><span class="tp-sr">Measure</span></th><th scope="col">First weeks</th><th scope="col">Today</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Clicks from Google</th><td>5</td><td>85 to 100 a month</td></tr>
+              <tr><th scope="row">Where she ranked</th><td>Page 8</td><td>Top 3 for lessons in her areas</td></tr>
+              <tr><th scope="row">Seen in search</th><td>Close to invisible</td><td>Over 12,000 times a month</td></tr>
+              <tr><th scope="row">Enquiries from Google</th><td><span class="tp-sr">Not recorded</span>–</td><td>5 to 10 a month, with no ads</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:24px 0 0"><a class="btn btn-primary" href="/blog/music-with-pat-seo-case-study/">Read the case study</a></p>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>The Technical Debt Nobody Sees</h3>
-            <p>Slow page speeds, missing meta data, broken schema, and poor site architecture quietly cap your rankings. These are the exact issues search engines penalise — and the exact issues a technical audit surfaces and fixes.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>No Local Footprint</h3>
-            <p>Without Google Business Profile optimisation and local citations, you miss the map pack and every "near me" search in your area — the highest-intent, closest-to-conversion traffic there is.</p>
-          </div>
+        <div class="geo-shots">
+          <figure class="geo-shot">
+            <img src="/images/blog/mwp-google-ai-tengah.webp" width="1200" height="257" loading="lazy" decoding="async" alt="Google's AI answer for piano lessons in Tengah, listing Music With Pat under home studios and private teachers" />
+            <figcaption><b>Google</b>, searched for "piano lessons in tengah"</figcaption>
+          </figure>
+          <p class="geo-note">Good SEO also gets you into AI answers. Google's AI and ChatGPT now recommend Pat when parents ask for a music teacher in Tengah. That side of the work is <a class="tp-link" href="/geo-agency-singapore/">GEO</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== PROOF: WE RANK OUR OWN PAGES ========== -->
-  <section class="section" id="proof" style="background: var(--bg-alt);" aria-label="Jraft Creative's own search rankings as proof">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Receipts</p>
-        <h2>The Real Test of an SEO Agency: <span class="highlight">Does It Rank Its Own Site?</span></h2>
+  <!-- ===== LOCAL SEO ===== -->
+  <section class="tp-sec" id="local-seo" aria-labelledby="seo-local-h">
+    <div class="tp-wrap geo-def">
+      <div>
+        <h2 id="seo-local-h"><span class="highlight">Local SEO in Singapore</span>: getting found on Google Maps</h2>
+        <p class="tp-lede"><strong>When someone searches "dentist near me" or "tuition in Tampines", Google shows a map with three businesses before any website.</strong> Local SEO is the work of making yours one of the three.</p>
+        <ul class="seo-local-list">
+          <li><span><b>A complete Google Business Profile.</b> The right categories, services, hours, photos and a description that says what you do and where.</span></li>
+          <li><span><b>A steady flow of reviews.</b> A simple routine your team can run, and a reply to every review.</span></li>
+          <li><span><b>The same details everywhere.</b> Your name, address and phone number match across your site, Google and directories.</span></li>
+          <li><span><b>Pages for the areas you serve.</b> Only where there are real searches for them, so each page has a reason to exist.</span></li>
+        </ul>
       </div>
-      <div class="section-content reveal">
-        <p>Plenty of agencies promise rankings. Fewer can show you their own. Jraft Creative ranks on page one of Google in Singapore for a range of niche searches — several at #1 — and we got our own site cited in Google's AI Overview. We build for clients exactly what we built for ourselves.</p>
+      <div class="geo-mock seo-map-mock" aria-hidden="true">
+        <div class="geo-mock-bar">google.com: tuition centre near me</div>
+        <ul class="geo-mock-list">
+          <li class="you"><b>Your Centre<small>Tuition centre · Tampines · Open until 9 pm</small></b><span class="seo-stars">4.9 ★ (126)</span></li>
+          <li><b>Competitor A<small>Tuition centre · Tampines · Open until 8 pm</small></b><span class="seo-stars">4.6 ★ (58)</span></li>
+          <li><b>Competitor B<small>Tuition centre · Pasir Ris · Closed</small></b><span class="seo-stars">4.3 ★ (21)</span></li>
+        </ul>
+        <p class="geo-mock-foot">Example screen for illustration. "Your Centre" stands in for your business.</p>
       </div>
-      <div class="service-details-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>#1 on Google</h3>
-            <p>"Marketing agency for gyms" in Singapore — position one, our own page, earned organically.</p>
-          </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS (interactive steps) ===== -->
+  <section class="tp-sec tp-sec--alt" id="how-it-works" aria-labelledby="seo-how-h">
+    <div class="tp-wrap">
+      <div class="geo-why-head">
+        <h2 id="seo-how-h">How we work as your <span class="highlight">SEO company in Singapore</span></h2>
+        <p class="tp-lede">Five steps, in this order. Pick a step to see what we do and what you get from it.</p>
+      </div>
+      <div class="geo-flow" data-geo-flow>
+        <div class="geo-flow-tabs" role="tablist" aria-label="SEO steps" aria-orientation="vertical">
+          <button type="button" role="tab" id="seo-t1" aria-controls="seo-p1" aria-selected="true" tabindex="0"><span class="geo-n">1</span><span><b>Audit your site</b><small>Where you stand today</small></span></button>
+          <button type="button" role="tab" id="seo-t2" aria-controls="seo-p2" aria-selected="false" tabindex="-1"><span class="geo-n">2</span><span><b>Fix the technical issues</b><small>So Google can read you</small></span></button>
+          <button type="button" role="tab" id="seo-t3" aria-controls="seo-p3" aria-selected="false" tabindex="-1"><span class="geo-n">3</span><span><b>Build the right pages</b><small>One page per search</small></span></button>
+          <button type="button" role="tab" id="seo-t4" aria-controls="seo-p4" aria-selected="false" tabindex="-1"><span class="geo-n">4</span><span><b>Earn links and mentions</b><small>Other sites vouching for you</small></span></button>
+          <button type="button" role="tab" id="seo-t5" aria-controls="seo-p5" aria-selected="false" tabindex="-1"><span class="geo-n">5</span><span><b>Report every month</b><small>What moved, and why</small></span></button>
         </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>#1 on Google</h3>
-            <p>"Marketing agency for music schools" — position one, ranked on the same SEO we'd run for you.</p>
+
+        <div class="geo-flow-panels">
+          <div class="geo-panel" role="tabpanel" id="seo-p1" aria-labelledby="seo-t1">
+            <div class="geo-panel-text">
+              <h3>Audit your site</h3>
+              <p>We check how Google sees your site today: what you rank for, which pages are indexed, what's slow or broken, and which searches your competitors win that you don't.</p>
+              <ul><li>Your current rankings and clicks</li><li>Technical issues, ranked by impact</li><li>The searches to go after first</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Audit summary</div>
+              <table class="geo-mock-table">
+                <thead><tr><th>Check</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Pages Google can index</td><td><span class="no">14 of 22</span></td></tr>
+                  <tr><td>Mobile page speed</td><td><span class="no">Slow</span></td></tr>
+                  <tr><td>Google Business Profile</td><td><span class="no">Half complete</span></td></tr>
+                  <tr><td>Title tags</td><td><span class="yes">OK</span></td></tr>
+                </tbody>
+              </table>
+              <p class="geo-mock-foot">Searches competitors win: <b>tuition tampines</b>, <b>psle maths tuition</b></p>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Top 3 on Google</h3>
-            <p>"Marketing agency for interior designers" — page one, top three, in a competitive niche.</p>
+
+          <div class="geo-panel" role="tabpanel" id="seo-p2" aria-labelledby="seo-t2" hidden>
+            <div class="geo-panel-text">
+              <h3>Fix the technical issues</h3>
+              <p>We make the fixes ourselves, starting with whatever blocks Google most. Most sites don't need a rebuild for this.</p>
+              <ul><li>Faster pages on mobile</li><li>Broken links and redirects sorted</li><li>Sitemap, indexing and structured data in place</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Fix list</div>
+              <ul class="geo-mock-list">
+                <li><b>Compress hero images</b><span>Done</span></li>
+                <li><b>Redirect 6 old URLs</b><span>Done</span></li>
+                <li><b>Submit sitemap</b><span>Done</span></li>
+                <li><b>Add LocalBusiness schema</b><span>This week</span></li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Cited by AI</h3>
-            <p>Jraft Creative is named in Google's AI Overview across five SG verticals — the new front line of search. <a href="/blog/how-we-got-cited-in-google-ai-overview-singapore/">See how →</a></p>
+
+          <div class="geo-panel" role="tabpanel" id="seo-p3" aria-labelledby="seo-t3" hidden>
+            <div class="geo-panel-text">
+              <h3>Build the right pages</h3>
+              <p>Each important search gets one page that answers it well. We use Google's own data to pick the searches, then write the page with the answer near the top and the facts that back it up.</p>
+              <ul><li>A keyword plan, agreed with you</li><li>One clear page per search</li><li>Answers and specifics people look for</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Keyword plan</div>
+              <table class="geo-mock-table">
+                <thead><tr><th>Search</th><th>Page</th></tr></thead>
+                <tbody>
+                  <tr><td>psle maths tuition tampines</td><td>/psle-maths/</td></tr>
+                  <tr><td>o level chemistry tuition</td><td>/o-level-chemistry/</td></tr>
+                  <tr><td>tuition centre small classes</td><td>/about/</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
+
+          <div class="geo-panel" role="tabpanel" id="seo-p4" aria-labelledby="seo-t4" hidden>
+            <div class="geo-panel-text">
+              <h3>Earn links and mentions</h3>
+              <p>A few relevant mentions beat hundreds of cheap links, which can hurt you. We go after the sites your customers and Google already trust in your field.</p>
+              <ul><li>A target list of sites in your industry</li><li>Directory and local listings done properly</li><li>No paid link schemes</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Where mentions come from</div>
+              <ul class="geo-mock-list">
+                <li><b>Industry directories</b><span>Listed with full details</span></li>
+                <li><b>"Best of" guides</b><span>The lists your buyers read</span></li>
+                <li><b>Local media and blogs</b><span>Articles that name you</span></li>
+                <li><b>Partners and suppliers</b><span>Links from people you work with</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="geo-panel" role="tabpanel" id="seo-p5" aria-labelledby="seo-t5" hidden>
+            <div class="geo-panel-text">
+              <h3>Report every month</h3>
+              <p>Each month you get the searches you showed up for, your clicks and positions from Google Search Console, and the enquiries Google brought in. Then what we did and what's next.</p>
+              <ul><li>Clicks and enquiries, month by month</li><li>Searches gained and lost</li><li>The plan for next month</li></ul>
+            </div>
+            <div class="geo-mock" aria-hidden="true">
+              <div class="geo-mock-bar">Monthly report</div>
+              <p class="geo-mock-k"><small>Clicks from Google</small></p>
+              <div class="geo-mock-bars"><span style="--h:15%"><i>Jan</i></span><span style="--h:28%"><i>Feb</i></span><span style="--h:42%"><i>Mar</i></span><span style="--h:60%"><i>Apr</i></span><span class="on" style="--h:78%"><i>May</i></span></div>
+              <p class="geo-mock-foot">Plus enquiries from Google and the searches behind them.</p>
+            </div>
+          </div>
+          <p class="geo-flow-cap">Example screens for illustration. "Your Centre" stands in for your business.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== WHAT MAKES THE BEST SEO AGENCY ========== -->
-  <section class="section" id="best-seo-agency" aria-label="What makes the best SEO agency in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Straight Answer</p>
-        <h2>What Makes the <span class="highlight">Best SEO Agency in Singapore</span>?</h2>
+  <!-- ===== HOW TO CHOOSE ===== -->
+  <section class="tp-sec" id="choose" aria-labelledby="seo-choose-h">
+    <div class="tp-wrap">
+      <div class="geo-why-head">
+        <h2 id="seo-choose-h">SEO consultant or SEO agency in Singapore: <span class="highlight">how do you choose?</span></h2>
+        <p class="tp-lede">A freelance SEO consultant suits you if your team can write pages and make site changes. An agency suits you if you want the work done for you. Whichever you pick, ask to see a business they have ranked and how they report it. Use these to compare, us included.</p>
       </div>
-      <div class="section-content reveal">
-        <p>There's no official league table, but the best SEO agency in Singapore for you is the one that can prove it does the job it sells. Four things separate a real SEO partner from a repackaged web-design shop:</p>
-        <p><strong>1. It ranks its own site.</strong> If an agency can't get its own pages onto page one, be sceptical it can get yours there. Ours rank #1 for several Singapore niches — see above.</p>
-        <p><strong>2. It reports honestly.</strong> Rankings, traffic and leads in plain English every month — not vanity metrics, and never a guaranteed-rankings promise no one can keep.</p>
-        <p><strong>3. It works all three levers.</strong> Technical, content, and authority together — not just the easy one.</p>
-        <p><strong>4. It optimises for AI search.</strong> Google's AI Overview and ChatGPT now shape what buyers see; an agency ignoring them is optimising for 2019.</p>
-        <p>Judge any agency — including us — against those four, and ask for a free audit so you can see the thinking before you commit.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== WHAT WE DELIVER ========== -->
-  <section class="section" id="sub-services" style="background: var(--bg-alt);" aria-label="What Jraft Creative delivers as an SEO agency">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">What We Deliver</p>
-        <h2>Six <span class="highlight">SEO Pillars</span> That Move <span class="highlight">Rankings &amp; Traffic</span></h2>
-      </div>
-      <div class="section-content reveal">
-        <p>We build SEO programmes specifically for SG businesses — technical foundation, on-page relevance, local visibility, content strategy, authority building, and the reporting and Core Web Vitals work that keeps it all measurable. Want to go beyond Google? Our <a href="/services/ai-search-optimisation">AI Search Optimisation (GEO)</a> service gets your brand recommended by ChatGPT, Gemini, and Perplexity too.</p>
-      </div>
-      <div class="service-details-grid deliver-grid">
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-seo-audit.webp');">
-          <div class="service-detail-card__content">
-            <h3>Technical SEO Audit</h3>
-            <p>Comprehensive site crawl, indexing fixes, schema markup, canonical and sitemap hygiene, and site architecture improvements so search engines can find, understand, and rank every page you care about.</p>
-          </div>
+      <div class="geo-choose">
+        <div class="geo-col ask">
+          <h3>Ask every SEO company</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Who have you ranked, and for what?</b> A real business, with the searches and the Search Console numbers.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Which searches will you target for me?</b> They should come from Google's data, agreed with you at the start.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>What will you change on my site?</b> You should get a list of pages and fixes, not a general promise.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>How will I know it's working?</b> Clicks and enquiries from Google, reported monthly.</span></li>
+          </ul>
         </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-onpage-seo.webp');">
-          <div class="service-detail-card__content">
-            <h3>On-Page Optimisation</h3>
-            <p>Keyword research, meta tags, heading structure, content optimisation, and internal linking strategy to maximise relevance and topical authority for every target search term.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-copywriting.webp');">
-          <div class="service-detail-card__content">
-            <h3>Content Strategy</h3>
-            <p>Search-intent-led content planning, cluster and pillar mapping, and copy built to rank for commercial and informational queries while staying genuinely useful to the reader.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d1" style="background-image: url('/images/detail-local-seo.webp');">
-          <div class="service-detail-card__content">
-            <h3>Local SEO &amp; Google Business Profile</h3>
-            <p>Google Business Profile optimisation, local citations, review management, and map pack rankings to capture "near me" and location-based search traffic across Singapore.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d2" style="background-image: url('/images/detail-ai.webp');">
-          <div class="service-detail-card__content">
-            <h3>Link Building &amp; Authority</h3>
-            <p>Earned links, digital PR, and directory work across sources Google trusts — the off-page authority signals that separate page-one sites from everyone stuck below. The slow compounding lever, started early.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 deliver-card-with-bg reveal reveal-d3" style="background-image: url('/images/detail-analytics-reporting.webp');">
-          <div class="service-detail-card__content">
-            <h3>Reporting &amp; Core Web Vitals</h3>
-            <p>Google Analytics 4 and Search Console setup, conversion tracking, page speed and Core Web Vitals optimisation, and monthly reports covering rankings, traffic, and next actions.</p>
-          </div>
+        <div class="geo-col avoid">
+          <h3>Be careful if they</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Guarantee page one.</b> Google decides rankings. Nobody outside Google controls them.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Sell links by the hundred.</b> Cheap links can get a site pushed down instead of up.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Only report rankings.</b> A ranking for a search nobody makes brings no customers.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Want to add dozens of pages fast.</b> More pages isn't more visibility. Each one needs a real search behind it.</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== WHY CHOOSE US ========== -->
-  <section class="section" id="why-us" aria-label="Why choose Jraft Creative as your SEO agency">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Why Jraft Creative</p>
-        <h2><span class="highlight">Data, Not Guesswork</span> — SEO Built to Show Up in <span class="highlight">Reporting, Not Just Rankings</span></h2>
+  <!-- ===== FAQ ===== -->
+  <section class="tp-sec tp-sec--alt" id="faq" aria-labelledby="tp-faq-h">
+    <div class="tp-wrap tp-faq">
+      <div class="tp-faq-aside">
+        <h2 id="tp-faq-h">Questions <span class="highlight">business owners</span> ask about SEO</h2>
+        <p>Something else on your mind? <a class="tp-link" href={wa}>Ask us on WhatsApp</a>.</p>
       </div>
-      <div class="section-content reveal">
-        <p>Singapore has one of the highest internet penetration rates in the world, and most high-intent commercial research still starts on Google. Our SEO is measured on organic traffic, keyword movement, and leads — not retainer hours — with transparent monthly reporting so you always see exactly how your investment is performing.</p>
-      </div>
-      <div class="service-details-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d1">
-          <div class="service-detail-card__content">
-            <h3>Technical + Content + Authority</h3>
-            <p>We work all three levers, not just the easy one. Technical fixes remove the ceiling, on-page and content earn relevance, and authority building compounds — the combination is what actually moves rankings over time.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d2">
-          <div class="service-detail-card__content">
-            <h3>Transparent Monthly Reporting</h3>
-            <p>Every engagement includes reporting on keyword rankings, organic traffic, top pages, backlinks, and Core Web Vitals — with plain-English recommendations, not vanity metrics. You see what moved and why.</p>
-          </div>
-        </div>
-        <div class="service-detail-card challenge-card-v2 reveal reveal-d3">
-          <div class="service-detail-card__content">
-            <h3>Industry-Specific Playbooks</h3>
-            <p>The keywords and signals that rank a clinic differ from a tuition centre or a restaurant. We run vertical-specific SEO programmes across aesthetics, tuition, F&amp;B, beauty, fitness, education, and more.</p>
-          </div>
-        </div>
+      <div class="tp-faq-list">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <div class="tp-ans"><p set:html={f.html ?? f.a} /></div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- ========== SEO BUYER FUNNEL ========== -->
-  <section class="section" id="buyer-funnel" style="background: var(--bg-alt);" aria-label="How SG businesses find and hire an SEO agency">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">The Search Funnel</p>
-        <h2>How <span class="highlight">SG Buyers</span> Find You Through <span class="highlight">Organic Search</span></h2>
-      </div>
-      <div class="section-content reveal" style="margin-bottom: 24px;">
-        <p>The path from a search query to a signed quote runs through the results page long before it reaches your inbox. Five stages — and every retainer we run is built to win at each one.</p>
-      </div>
-      <ol class="renovation-funnel reveal">
-        <li class="funnel-stage">
-          <h3>Search</h3>
-          <p>SG buyer types a commercial or "near me" query into Google</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Rank</h3>
-          <p>Your page appears on page one or in the map pack</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Click</h3>
-          <p>A compelling title and meta earn the click over rivals</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Land</h3>
-          <p>A fast, relevant page holds attention and builds trust</p>
-        </li>
-        <li class="funnel-stage">
-          <h3>Convert</h3>
-          <p>Enquiry, booking, or signed contract</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+  <!-- ===== RELATED ===== -->
+  <div class="tp-wrap">
+    <nav class="tp-related" aria-labelledby="tp-rel-h">
+      <h2 id="tp-rel-h">Keep reading</h2>
+      <a href="/blog/seo-cost-singapore-2026/">How much SEO costs in Singapore</a>
+      <a href="/blog/how-long-does-seo-take-singapore/">How long SEO takes</a>
+      <a href="/blog/seo-mistakes-singapore-businesses/">Common SEO mistakes</a>
+      <a href="/blog/music-with-pat-seo-case-study/">Music with Pat case study</a>
+      <a href="/geo-agency-singapore/">GEO agency Singapore</a>
+      <a href="/google-ads-agency-singapore/">Google Ads agency</a>
+      <a href="/digital-marketing-agency-singapore/">Digital marketing agency</a>
+    </nav>
+  </div>
+</div>
 
-  <!-- ========== FAQ ========== -->
-  <section class="section faq-section" id="faq" style="background: var(--bg-alt);" aria-label="Frequently asked questions about SEO in Singapore">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">FAQ</p>
-        <h2><span class="highlight">SEO &amp; Performance</span> — Questions <span class="highlight">Answered</span></h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item reveal reveal-d1">
-          <summary>How long does SEO take to show results?</summary>
-          <div class="faq-answer"><p>SEO is a long-term strategy. Most businesses start seeing noticeable improvements in organic traffic within 3–6 months. Competitive keywords may take longer, but quick wins like fixing technical issues can show results within weeks.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>Can you guarantee first page rankings?</summary>
-          <div class="faq-answer"><p>No legitimate SEO agency can guarantee specific rankings — Google's algorithm considers hundreds of factors. What we guarantee is a data-driven approach, transparent reporting, and continuous optimisation to improve your search visibility over time.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>What's included in the monthly SEO report?</summary>
-          <div class="faq-answer"><p>Our reports cover keyword rankings, organic traffic trends, top-performing pages, backlink profile, Core Web Vitals scores, and actionable recommendations. Reporting cadence and strategy-call frequency are scoped to your engagement on the discovery call.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>How is SEO different from paid ads?</summary>
-          <div class="faq-answer"><p>SEO drives free organic traffic by improving your site's visibility in search results — results compound over time. Paid ads deliver immediate traffic but stop the moment you pause spending. Most businesses benefit from combining both strategies.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>Do I need a new website before starting SEO?</summary>
-          <div class="faq-answer"><p>Not necessarily. We can optimise most existing websites. However, if your site has serious technical issues, slow performance, or an outdated design, we may recommend improvements first. Our technical audit will identify exactly what needs fixing.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>How much does an SEO agency cost in Singapore?</summary>
-          <div class="faq-answer"><p>Pricing depends on your goals, your market, and the scope of work — there's no one-size package. Book a quick consultation and we'll scope exactly what you need and give you a transparent quote. For typical market ranges and what drives the cost, see our guide on <a href="/blog/seo-cost-singapore-2026/">how much SEO costs in Singapore</a>.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>How do I choose the best SEO agency in Singapore?</summary>
-          <div class="faq-answer"><p>Look for four things: a clear, data-driven approach (not guaranteed-rankings promises — no legitimate agency can guarantee positions), transparent monthly reporting, real results you can verify, and whether they optimise for AI search (Google's AI Overview, ChatGPT, Gemini) rather than classic Google rankings alone. Ask for a free audit first so you can judge the thinking before you commit.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>Do you optimise for AI search and Google's AI Overview (GEO)?</summary>
-          <div class="faq-answer"><p>Yes — it is a core part of our SEO. Beyond classic Google rankings, we optimise so your business is cited in AI answers across Google's AI Overview, ChatGPT, Gemini and Perplexity. We practise what we sell: Jraft Creative got its own site cited in Google's AI Overview, and we apply the same <a href="/geo-agency-singapore/">GEO approach</a> for clients — <a href="/blog/how-we-got-cited-in-google-ai-overview-singapore/">here's exactly how we did it</a>.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>What is SEO?</summary>
-          <div class="faq-answer"><p>SEO — Search Engine Optimisation — is the practice of improving your website so it appears higher in unpaid Google results when people search for what you offer. It covers three areas: technical SEO (making the site fast and easy for Google to read), on-page SEO (making each page clearly relevant to a search), and off-page SEO (building the authority and links that earn trust). In 2026 it also means optimising to be cited in AI answers like Google's AI Overview.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>Why is SEO important for a Singapore business?</summary>
-          <div class="faq-answer"><p>Because most buying decisions in Singapore start with a search, and most searchers never look past page one. SEO puts you in front of people at the exact moment they're looking to buy — and unlike ads, the traffic doesn't stop when you stop paying. For local businesses, it also captures the "near me" map-pack searches that drive walk-ins and calls.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>Is SEO a short-term or long-term strategy?</summary>
-          <div class="faq-answer"><p>Long-term. Technical fixes can produce quick wins in weeks, but building rankings and authority for competitive terms takes months and compounds over time. That's the trade-off versus paid ads: SEO is slower to start but keeps working — and getting cheaper per lead — the longer you invest. Anyone promising overnight rankings is selling something that won't last.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>Should I invest in SEO or Google Ads?</summary>
-          <div class="faq-answer"><p>Most businesses benefit from both. Google Ads buys immediate visibility while your SEO builds — useful at launch or for time-sensitive offers. SEO earns durable, compounding traffic that lowers your cost per lead over time. A common approach is ads for speed now, SEO for the long game, then shift the mix as your organic rankings climb. We'll advise the right split on the discovery call.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d1">
-          <summary>Are backlinks still important in 2026?</summary>
-          <div class="faq-answer"><p>Yes — quality backlinks are still one of Google's strongest trust signals, and they increasingly influence which brands AI engines cite too. What's changed is that quality and relevance matter far more than volume. A handful of links from reputable, on-topic Singapore sources beats hundreds of cheap directory links, which can actively harm you. We build authority the durable way, not the spammy way.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d2">
-          <summary>What types of businesses do you do SEO for?</summary>
-          <div class="faq-answer"><p>We run vertical-specific SEO across clinics and aesthetics, tuition and enrichment, preschools, F&amp;B and restaurants, beauty and hair salons, spas, gyms and fitness studios, music schools, interior designers, and more. The signals that rank a clinic differ from those that rank a tuition centre, so we use industry-specific playbooks rather than a one-size template.</p></div>
-        </details>
-        <details class="faq-item reveal reveal-d3">
-          <summary>Do you do local SEO and Google Business Profile?</summary>
-          <div class="faq-answer"><p>Yes. For any business with a physical location or a service area, local SEO is often the fastest win. We optimise your Google Business Profile, build consistent local citations, set up a review strategy, and target the map pack for "near me" and location-based searches — the highest-intent, closest-to-conversion traffic there is.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== RELATED SERVICES ========== -->
-  <section class="section" id="related-services" aria-label="SEO services by industry">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Explore More</p>
-        <h2>SEO Built for <span class="highlight">Your Industry</span></h2>
-      </div>
-      <div class="related-services-grid reveal">
-        <a href="/aesthetics-clinic-seo-singapore/" class="related-service-link">Aesthetics Clinic SEO</a>
-        <a href="/beauty-salon-seo-singapore/" class="related-service-link">Beauty Salon SEO</a>
-        <a href="/cafe-seo-singapore/" class="related-service-link">Cafe SEO</a>
-        <a href="/restaurant-seo-singapore/" class="related-service-link">Restaurant SEO</a>
-        <a href="/gym-seo-singapore/" class="related-service-link">Gym & Fitness SEO</a>
-        <a href="/education-marketing-agency-singapore/" class="related-service-link">Education SEO</a>
-        <a href="/tuition-centre-marketing-singapore/" class="related-service-link">Tuition Centre Marketing</a>
-        <a href="/physiotherapy-seo-singapore/" class="related-service-link">Physiotherapy SEO</a>
-        <a href="/veterinary-clinic-seo-singapore/" class="related-service-link">Vet Clinic SEO</a>
-        <a href="/hair-salon-seo-singapore/" class="related-service-link">Hair Salon SEO</a>
-        <a href="/tcm-clinic-seo-singapore/" class="related-service-link">TCM Clinic SEO</a>
-        <a href="/pilates-seo-singapore/" class="related-service-link">Pilates SEO</a>
-        <a href="/yoga-studio-seo-singapore/" class="related-service-link">Yoga Studio SEO</a>
-        <a href="/martial-arts-seo-singapore/" class="related-service-link">Martial Arts SEO</a>
-        <a href="/wellness-seo-singapore/" class="related-service-link">Wellness SEO</a>
-        <a href="/preschool-marketing-singapore/" class="related-service-link">Preschool Marketing</a>
-        <a href="/interior-designer-seo-singapore/" class="related-service-link">Interior Designer SEO</a>
-        <a href="/services/ai-search-optimisation/" class="related-service-link">AI Search Optimisation (GEO)</a>
-      </div>
-    </div>
-  </section>
+<script>
+  document.querySelectorAll('[data-geo-flow]').forEach((flow) => {
+    const tabs = [...flow.querySelectorAll('[role="tab"]')];
+    const select = (t, focus) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+      t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        let n = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (k === 'Home') n = tabs[0];
+        if (k === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+</script>
 
 </ServiceLayout>
