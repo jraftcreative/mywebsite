@@ -1,5 +1,6 @@
 ---
 title: "How to Tell If Your Marketing Agency Is Actually Working (and When to Switch)"
+seoTitle: "Is Your Marketing Agency Working? When to Switch"
 description: "Paying an agency every month but not sure it's doing anything? How to tell 'be patient' from 'this isn't working' — the signs, and how to switch cleanly."
 date: 2026-05-21
 lastModified: 2026-05-21

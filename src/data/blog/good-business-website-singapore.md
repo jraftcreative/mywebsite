@@ -1,5 +1,6 @@
 ---
 title: "What Makes a Good Business Website? 7 Things Singapore Customers Expect"
+seoTitle: "What Makes a Good Business Website? 7 Things Singaporeans Expect"
 description: "Find out what Singapore customers actually look for in a business website — from fast loading to mobile design, trust signals, and clear pricing."
 date: 2026-02-27
 lastModified: 2026-02-27

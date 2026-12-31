@@ -1,5 +1,6 @@
 ---
 title: "How AI Models Decide Which Brands to Recommend (ChatGPT, Gemini, Claude, Perplexity)"
+seoTitle: "How ChatGPT, Gemini and Perplexity Choose Which Brands to Name"
 description: "Ever wondered why an AI assistant names certain brands? What we found testing hundreds of prompts across ChatGPT, Gemini, Claude, and Perplexity."
 date: 2026-06-17
 author: "Jeremy Cheong"

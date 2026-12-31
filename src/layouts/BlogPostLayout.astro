@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   date: Date;
   lastModified?: Date;
@@ -17,7 +18,7 @@ interface Props {
   faq?: { question: string; answer: string }[];
 }
 
-const { title, description, date, lastModified, author, authorUrl, category, image, imageAlt, imagePosition, keywords, slug, faq } = Astro.props;
+const { title, seoTitle, description, date, lastModified, author, authorUrl, category, image, imageAlt, imagePosition, keywords, slug, faq } = Astro.props;
 
 const canonical = `https://jraftcreative.com/blog/${slug}/`;
 const ogImage = `https://jraftcreative.com${image}`;
@@ -112,7 +113,7 @@ const schemaData = faqSchema
 ---
 
 <BaseLayout
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   canonical={canonical}
   ogTitle={title}

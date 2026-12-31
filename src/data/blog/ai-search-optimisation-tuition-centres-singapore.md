@@ -1,5 +1,6 @@
 ---
 title: "AI Search Optimisation for Tuition Centres in Singapore: What You Need to Know"
+seoTitle: "AI Search Optimisation for Tuition Centres in Singapore"
 description: "Singapore parents use ChatGPT and Gemini to find tuition. How tuition centres can get recommended by AI — strategies for the Singapore education market."
 date: 2026-03-19
 lastModified: 2026-10-08
